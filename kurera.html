@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Kurera bilder</title>
+<title>Kurera kort</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,19 @@
   .tile.new.drop { border-color: transparent; }
   .tile .pic { position: relative; aspect-ratio: 4/3; background: #111 center/cover; cursor: zoom-in; border: 0; padding: 0; width: 100%; display: block; }
   .tile .pic .badge { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.6); border-radius: 6px; padding: 2px 7px; font-size: .72rem; }
+  .tile .textcard { background: var(--paper); color: #2b2b2b; padding: 14px 14px 12px; min-height: 120px; display: grid; gap: 6px; align-content: start; position: relative; }
+  .tile .textcard .kind { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: #8a7b5a; display: flex; justify-content: space-between; align-items: center; }
+  .tile .textcard .peek { border: 0; background: #e8e0cf; color: #4a3b1d; border-radius: 99px; padding: 3px 10px; font-size: .72rem; cursor: pointer; text-transform: none; letter-spacing: 0; }
+  .tile .textcard .note { font-family: Fraunces, Georgia, serif; font-size: 1.12rem; line-height: 1.35; outline: none; border-radius: 4px; }
+  .tile .textcard .act-t { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1.05rem; outline: none; border-radius: 4px; }
+  .tile .textcard .act { font-size: .95rem; line-height: 1.45; outline: none; border-radius: 4px; }
+  .tile .textcard .from { font-style: italic; color: #8a7b5a; font-size: .85rem; outline: none; border-radius: 4px; }
+  .tile .textcard [contenteditable]:focus { background: #fff; box-shadow: 0 0 0 4px #fff; color: #2b2b2b; }
+  .tile .textcard [contenteditable]:empty::before { content: attr(data-ph); color: #b3a88f; }
+  .tile .textcard .badge { background: #4a3b1d; color: #f7f3ea; border-radius: 6px; padding: 1px 6px; }
+  .card .note-text { font-family: Fraunces, Georgia, serif; font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.35; color: #2b2b2b; padding: 26px 4px 10px; }
+  .card .from { margin-top: 12px; font-style: italic; color: #8a7b5a; }
+  .card .bigicon { font-size: 2.4rem; margin-top: 10px; }
   .tile .info { padding: 10px 12px 12px; display: grid; gap: 6px; flex: 1; }
   .tile .t { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1.1rem; outline: none; border-radius: 4px; }
   .tile .d { font-size: .85rem; color: var(--muted); line-height: 1.45; outline: none; border-radius: 4px; }
@@ -100,11 +113,12 @@
 </head>
 <body>
 <main>
-  <h1>Kurera bilder</h1>
-  <p class="lead">Dold sida för att gå igenom bilderna i <code>cards.js</code>. Markera vad som ska bort, ändra stämningar och texter (klicka på texten), och testa nya bilder. Allt sparas bara i den här webbläsaren tills du trycker <b>Exportera</b>.</p>
+  <h1>Kurera kort</h1>
+  <p class="lead">Dold sida för att gå igenom korten i <code>cards.js</code>: bilder, tankar och små saker att göra. Markera vad som ska bort, ändra stämningar och texter (klicka på texten), testa nya bilder och skriv nya kort. Allt sparas bara i den här webbläsaren tills du trycker <b>Exportera</b>.</p>
 
   <div class="bar">
     <button class="btn primary" id="addToggle">+ Testa ny bild</button>
+    <button class="btn primary" id="writeToggle">+ Skriv nytt kort</button>
     <span class="spacer"></span>
     <button class="btn" id="exportBtn">Exportera</button>
     <button class="btn" id="resetBtn">Återställ</button>
@@ -127,6 +141,21 @@
         <div><button class="btn primary" id="foundAdd">Lägg till som kandidat</button></div>
       </div>
     </div>
+  </div>
+
+  <div class="add" id="write">
+    <div class="row" id="writeKind">
+      <button class="btn on" data-k="note">✉ Tanke / fakta</button>
+      <button class="btn" data-k="action">✧ Något att göra</button>
+    </div>
+    <div class="fields" style="display:grid;gap:8px;margin-top:10px">
+      <input type="text" id="writeTitle" placeholder="Rubrik (valfri)" style="display:none">
+      <textarea id="writeText" placeholder="Skriv kortet här…"></textarea>
+      <input type="text" id="writeFrom" placeholder="Signatur (valfri), t.ex. ett namn">
+      <div class="moods" id="writeMoods"></div>
+      <div><button class="btn primary" id="writeAdd">Lägg till</button></div>
+    </div>
+    <div class="err" id="writeErr"></div>
   </div>
 
   <div class="bar" id="filters"></div>
@@ -166,14 +195,17 @@ function imgUrl(c, w) {
   return `https://images.unsplash.com/photo-${c.img}?w=${w}&q=80&auto=format&fit=crop`;
 }
 const isPhoto = c => c.img || c.commons;
+const kind = c => isPhoto(c) ? "photo" : c.action !== undefined ? "action" : "note";
+const KIND_LABEL = { photo: "Bild", note: "✉ Tanke", action: "✧ Gör så här" };
+const nameOf = c => c.title || c.note || c.action || "";
 const SHORT = { trott: "trött", gratt: "grått", sommar: "sommar", skratta: "skratta", knuff: "knuff" };
 const moodLabel = id => (MOODS.find(m => m.id === id) || {}).label || id;
 
-// Original photos (ids from the untouched content) + locally added candidates
-const originals = CARDS.filter(isPhoto).map(c => ({ ...c, id: cardId(c) }));
+// All cards (ids from the untouched content) + suggested photos + locally added cards
+const originals = CARDS.map(c => ({ ...c, id: cardId(c) }));
 const known = new Set(originals.map(c => c.id));
 const suggestions = (typeof CANDIDATES === "undefined" ? [] : CANDIDATES).map(c => ({ ...c, id: cardId(c) })).filter(c => !known.has(c.id));
-function photos() {
+function cards() {
   const withEdits = (c, extra) => ({ ...c, ...(state.edits[c.id] || {}), id: c.id, ...extra });
   return originals.map(c => withEdits(c, { isNew: false }))
     .concat(suggestions.map(c => withEdits(c, { isNew: false, isSuggestion: true })))
@@ -188,23 +220,25 @@ const verdictOf = c => c.verdict || (c.isSuggestion ? "pending" : "keep");
 const inSite = c => ["keep", "maybe"].includes(verdictOf(c)); // what the export will contain
 
 // ---------- filters + balance ----------
-let filter = "alla", source = "alla";
-const SOURCES = [["alla", "Alla bilder"], ["nu", "Nuvarande"], ["forslag", "Förslag"], ["new", "Egna nya"]];
+let filter = "alla", source = "alla", type = "alla";
+const TYPES = [["alla", "Alla kort"], ["photo", "Bilder"], ["note", "✉ Tankar"], ["action", "✧ Göra"]];
+const SOURCES = [["alla", "Alla"], ["nu", "Nuvarande"], ["forslag", "Förslag"], ["new", "Egna nya"]];
 const FILTERS = [["alla", "Alla"], ...MOODS.map(m => [m.id, m.icon + " " + SHORT[m.id]]), ["keep", "✓ Med"], ["maybe", "? Kanske"], ["drop", "✕ Bort"], ["pending", "Ej bedömda"]];
 const btns = (list, cur, attr) => list.map(([id, l]) => `<button class="btn ${cur === id ? "on" : ""}" data-${attr}="${id}">${esc(l)}</button>`).join("");
 function renderFilters() {
-  $("filters").innerHTML = `<span class="lbl">Källa</span>${btns(SOURCES, source, "s")}<span class="break"></span><span class="lbl">Visa</span>${btns(FILTERS, filter, "f")}`;
+  $("filters").innerHTML = `<span class="lbl">Typ</span>${btns(TYPES, type, "k")}<span class="break"></span><span class="lbl">Källa</span>${btns(SOURCES, source, "s")}<span class="break"></span><span class="lbl">Visa</span>${btns(FILTERS, filter, "f")}`;
 }
 $("filters").onclick = e => {
-  const f = e.target.closest("[data-f]"), s = e.target.closest("[data-s]");
-  if (f) filter = f.dataset.f; else if (s) source = s.dataset.s; else return;
+  const f = e.target.closest("[data-f]"), s = e.target.closest("[data-s]"), k = e.target.closest("[data-k]");
+  if (f) filter = f.dataset.f; else if (s) source = s.dataset.s; else if (k) type = k.dataset.k; else return;
   render();
 };
 function renderBalance(list) {
-  const kept = list.filter(inSite);
+  const kept = list.filter(c => inSite(c) && (type === "alla" || kind(c) === type));
   const n = id => kept.filter(c => c.moods.includes(id)).length;
-  const pending = list.filter(c => verdictOf(c) === "pending").length;
-  $("balance").innerHTML = `<span>Med på sidan: <b>${kept.length}</b></span>${pending ? `<span>Förslag kvar att bedöma: <b>${pending}</b></span>` : ""}` +
+  const pending = list.filter(c => verdictOf(c) === "pending" && (type === "alla" || kind(c) === type)).length;
+  const what = { alla: "Kort", photo: "Bilder", note: "Tankar", action: "Göra-kort" }[type];
+  $("balance").innerHTML = `<span>${what} med på sidan: <b>${kept.length}</b></span>${pending ? `<span>Förslag kvar att bedöma: <b>${pending}</b></span>` : ""}` +
     MOODS.map(m => `<span class="${n(m.id) < 4 ? "low" : ""}">${m.icon} ${esc(m.label.replace("…", ""))}: <b>${n(m.id)}</b></span>`).join("");
 }
 
@@ -212,36 +246,49 @@ function renderBalance(list) {
 let shown = [];
 function render() {
   renderFilters();
-  const all = photos();
+  const all = cards();
   renderBalance(all);
   const fromSource = c => source === "alla" ? true : source === "forslag" ? c.isSuggestion : source === "new" ? c.isNew : !c.isSuggestion && !c.isNew;
   const VERDICTS = ["keep", "maybe", "drop", "pending"];
-  shown = all.filter(c => fromSource(c) && (
+  shown = all.filter(c => fromSource(c) && (type === "alla" || kind(c) === type) && (
     filter === "alla" ? true :
     VERDICTS.includes(filter) ? verdictOf(c) === filter : c.moods.includes(filter)));
-  $("grid").innerHTML = shown.length ? shown.map(tile).join("") : `<div class="empty">Inga bilder här.</div>`;
+  $("grid").innerHTML = shown.length ? shown.map(tile).join("") : `<div class="empty">Inga kort här.</div>`;
 }
+const ed = (field, cls, val, ph) => `<div class="${cls}" contenteditable="plaintext-only" data-field="${field}" data-ph="${esc(ph)}">${esc(val || "")}</div>`;
 function tile(c, i) {
   const v = verdictOf(c);
   const badge = c.isNew ? "Egen ny" : c.isSuggestion ? "Förslag" : "";
+  const k = kind(c);
+  if (k !== "photo") return `<div class="tile ${v} ${c.isNew ? "new" : ""}" data-id="${c.id}">
+    <div class="textcard">
+      <div class="kind"><span>${KIND_LABEL[k]} ${badge ? `<span class="badge">${badge}</span>` : ""}</span><button class="peek" data-i="${i}">Visa kort</button></div>
+      ${k === "note"
+        ? ed("note", "note", c.note, "Skriv något…") + ed("from", "from", c.from, "Signatur (valfri)")
+        : ed("title", "act-t", c.title, "Rubrik (valfri)") + ed("action", "act", c.action, "Vad ska hon göra?")}
+    </div>
+    <div class="info">${moodAndVerdict(c, v)}</div></div>`;
   return `<div class="tile ${v} ${c.isNew || c.isSuggestion ? "new" : ""}" data-id="${c.id}">
     <button class="pic" data-i="${i}" style="background-image:url('${esc(imgUrl(c, 500))}')">${badge ? `<span class="badge">${badge}</span>` : ""}</button>
     <div class="info">
       <div class="t" contenteditable="plaintext-only" data-field="title">${esc(c.title)}</div>
       <div class="d" contenteditable="plaintext-only" data-field="text">${esc(c.text)}</div>
       ${c.credit ? `<div class="credit">${esc(c.credit)}</div>` : ""}
-      <div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
+      ${moodAndVerdict(c, v)}
+    </div></div>`;
+}
+function moodAndVerdict(c, v) {
+  return `<div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
       <div class="verdict">
         <button data-v="keep" class="${v === "keep" ? "on" : ""}">✓ ${c.isSuggestion ? "Ta med" : "Behåll"}</button>
         <button data-v="maybe" class="${v === "maybe" ? "on" : ""}">? Kanske</button>
         <button data-v="drop" class="${v === "drop" ? "on" : ""}">✕ ${c.isNew ? "Släng" : c.isSuggestion ? "Nej" : "Ta bort"}</button>
-      </div>
-    </div></div>`;
+      </div>`;
 }
 $("grid").onclick = e => {
   const t = e.target.closest(".tile"); if (!t) return;
-  const id = t.dataset.id, c = photos().find(x => x.id === id);
-  const pic = e.target.closest(".pic");
+  const id = t.dataset.id, c = cards().find(x => x.id === id);
+  const pic = e.target.closest("[data-i]");
   if (pic) return preview(+pic.dataset.i);
   const mb = e.target.closest("[data-mood]");
   if (mb) {
@@ -260,18 +307,27 @@ $("grid").addEventListener("focusout", e => {
   const f = e.target.dataset && e.target.dataset.field; if (!f) return;
   const id = e.target.closest(".tile").dataset.id;
   const val = e.target.innerText.trim();
-  const c = photos().find(x => x.id === id);
-  if (val !== c[f]) edit(id, { [f]: val });
+  const c = cards().find(x => x.id === id);
+  if (val !== (c[f] || "")) edit(id, { [f]: val });
 });
-$("grid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.field === "title") { e.preventDefault(); e.target.blur(); } });
+$("grid").addEventListener("keydown", e => { if (e.key === "Enter" && ["title", "from"].includes(e.target.dataset.field)) { e.preventDefault(); e.target.blur(); } });
 
 // ---------- preview, looks like the real card ----------
 let cur = 0;
 function preview(i) {
   cur = (i + shown.length) % shown.length;
   const c = shown[cur];
-  const credit = c.commons ? `<div class="credit">Foto: ${esc(c.credit)} · Wikimedia Commons</div>` : /^\d/.test(c.img) && !c.img.includes(".") ? `<div class="credit">Foto från Unsplash</div>` : "";
-  $("overlayContent").innerHTML = `<div class="card"><img onload="if (this.naturalHeight > this.naturalWidth) this.classList.add('tall')" src="${esc(imgUrl(c, 1400))}" alt=""><div class="body"><div class="kicker">Öppna när ${esc(moodLabel(c.moods[0]).replace("…", ""))}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p>${credit}</div></div><span class="phone">${cur + 1} / ${shown.length} · ← → för att bläddra</span>`;
+  const kicker = `Öppna när ${esc(moodLabel(c.moods[0]).replace("…", ""))}`;
+  let body;
+  if (kind(c) === "photo") {
+    const credit = c.commons ? `<div class="credit">Foto: ${esc(c.credit)} · Wikimedia Commons</div>` : /^\d/.test(c.img) && !c.img.includes(".") ? `<div class="credit">Foto från Unsplash</div>` : "";
+    body = `<img onload="if (this.naturalHeight > this.naturalWidth) this.classList.add('tall')" src="${esc(imgUrl(c, 1400))}" alt=""><div class="body"><div class="kicker">${kicker}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p>${credit}</div>`;
+  } else if (kind(c) === "note") {
+    body = `<div class="body"><div class="kicker">${kicker}</div><div class="note-text">${esc(c.note)}</div>${c.from ? `<div class="from">– ${esc(c.from)}</div>` : ""}</div>`;
+  } else {
+    body = `<div class="body"><div class="kicker">Gör så här</div><div class="bigicon">✧</div><h2>${esc(c.title || "En liten sak")}</h2><p style="font-size:1.15rem">${esc(c.action)}</p></div>`;
+  }
+  $("overlayContent").innerHTML = `<div class="card">${body}</div><span class="phone">${cur + 1} / ${shown.length} · ← → för att bläddra</span>`;
   ["prevBtn", "nextBtn"].forEach(b => $(b).style.display = "");
   $("overlay").classList.add("show");
 }
@@ -343,32 +399,65 @@ $("foundAdd").onclick = () => {
   source = "new"; filter = "alla"; render();
 };
 
+// ---------- write a new note / action ----------
+let writeKind = "note";
+$("writeToggle").onclick = () => { $("write").classList.toggle("show"); $("writeText").focus(); };
+$("writeMoods").innerHTML = MOODS.map(m => `<button data-mood="${m.id}">${m.icon} ${esc(m.label.replace("…", ""))}</button>`).join("");
+$("writeMoods").onclick = e => { const b = e.target.closest("[data-mood]"); if (b) b.classList.toggle("on"); };
+$("writeKind").onclick = e => {
+  const b = e.target.closest("[data-k]"); if (!b) return;
+  writeKind = b.dataset.k;
+  $("writeKind").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("writeTitle").style.display = writeKind === "action" ? "" : "none";
+  $("writeFrom").style.display = writeKind === "note" ? "" : "none";
+};
+$("writeAdd").onclick = () => {
+  const text = $("writeText").value.trim();
+  const moods = [...$("writeMoods").querySelectorAll(".on")].map(b => b.dataset.mood);
+  if (!text) { $("writeErr").textContent = "Skriv något först."; return; }
+  if (!moods.length) { $("writeErr").textContent = "Välj minst en stämning."; return; }
+  const c = writeKind === "note"
+    ? { moods, note: text, ...($("writeFrom").value.trim() ? { from: $("writeFrom").value.trim() } : {}) }
+    : { moods, ...($("writeTitle").value.trim() ? { title: $("writeTitle").value.trim() } : {}), action: text };
+  c.id = "n" + Date.now().toString(36);
+  state.added.push(c); save();
+  ["writeText", "writeTitle", "writeFrom"].forEach(id => $(id).value = "");
+  $("writeMoods").querySelectorAll(".on").forEach(b => b.classList.remove("on"));
+  $("writeErr").textContent = "";
+  source = "new"; filter = "alla"; type = writeKind; render();
+};
+
 // ---------- export ----------
+const J = JSON.stringify;
 function line(c) {
-  const src = c.commons ? `commons: ${JSON.stringify(c.commons)}, credit: ${JSON.stringify(c.credit || "")}` : `img: ${JSON.stringify(c.img)}`;
-  return `  { moods: [${c.moods.map(m => JSON.stringify(m)).join(", ")}], ${src}, title: ${JSON.stringify(c.title)}, text: ${JSON.stringify(c.text)} },`;
+  const moods = `moods: [${c.moods.map(m => J(m)).join(", ")}]`;
+  if (kind(c) === "note") return `  { ${moods}, note: ${J(c.note)}${c.from ? `, from: ${J(c.from)}` : ""} },`;
+  if (kind(c) === "action") return `  { ${moods}, ${c.title ? `title: ${J(c.title)}, ` : ""}action: ${J(c.action)} },`;
+  const src = c.commons ? `commons: ${J(c.commons)}, credit: ${J(c.credit || "")}` : `img: ${J(c.img)}`;
+  return `  { ${moods}, ${src}, title: ${J(c.title)}, text: ${J(c.text)} },`;
 }
 $("exportBtn").onclick = () => {
-  const all = photos();
+  const all = cards();
   const kept = all.filter(inSite);
   const changes = [];
+  const FIELDS = { photo: [["title", "Ny rubrik"], ["text", "Ny text"]], note: [["note", "Ny text"], ["from", "Ny signatur"]], action: [["title", "Ny rubrik"], ["action", "Ny text"]] };
   all.forEach(c => {
     const o = originals.find(x => x.id === c.id);
-    if (c.isNew) changes.push(`Ny: ${c.title}`);
+    if (c.isNew) changes.push(`Ny: ${nameOf(c)}`);
     else if (c.isSuggestion) { if (inSite(c)) changes.push(`Nytt förslag med: ${c.title}`); }
-    else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${o.title}`);
+    else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${nameOf(o)}`);
     else {
-      if (c.title !== o.title) changes.push(`Ny rubrik: ${o.title} → ${c.title}`);
-      if (c.text !== o.text) changes.push(`Ny text: ${c.title}`);
-      if (c.moods.join() !== o.moods.join()) changes.push(`Stämningar: ${c.title} (${c.moods.join(", ")})`);
+      FIELDS[kind(c)].forEach(([f, l]) => { if ((c[f] || "") !== (o[f] || "")) changes.push(`${l}: ${nameOf(c)}`); });
+      if (c.moods.join() !== o.moods.join()) changes.push(`Stämningar: ${nameOf(c)} (${c.moods.join(", ")})`);
     }
   });
-  const maybes = kept.filter(c => verdictOf(c) === "maybe").map(c => c.title);
-  const code = "  // ---- Photos ----\n" + kept.map(line).join("\n");
+  const maybes = kept.filter(c => verdictOf(c) === "maybe").map(nameOf);
+  const section = (k, head) => { const l = kept.filter(c => kind(c) === k); return l.length ? `  // ---- ${head} ----\n` + l.map(line).join("\n") : ""; };
+  const code = "const CARDS = [\n" + [section("photo", "Photos"), section("note", "Notes"), section("action", "Small actions")].filter(Boolean).join("\n\n") + "\n];";
   $("overlayContent").innerHTML = `<div class="export">
     <h2>Exportera</h2>
-    <p>Ersätt bildraderna i <code>cards.js</code> (allt under <code>// ---- Photos …</code> fram till <code>// ---- Notes ----</code>) med texten nedan. Eller klistra in den till Claude.</p>
-    <ul>${changes.length ? changes.map(x => `<li>${esc(x)}</li>`).join("") : "<li>Inga ändringar än.</li>"}${maybes.length ? `<li>Fortfarande ”kanske” (följer med): ${esc(maybes.join(", "))}</li>` : ""}</ul>
+    <p>Ersätt hela <code>const CARDS = [ … ];</code> i <code>cards.js</code> med texten nedan. Eller klistra in den till Claude.</p>
+    <ul>${changes.length ? changes.map(x => `<li>${esc(x)}</li>`).join("") : "<li>Inga ändringar än.</li>"}${maybes.length ? `<li>Fortfarande ”kanske” (följer med): ${esc(maybes.map(m => m.length > 40 ? m.slice(0, 40) + "…" : m).join(", "))}</li>` : ""}</ul>
     <textarea readonly id="exportText">${esc(code)}</textarea>
     <div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="copyBtn">Kopiera</button></div></div>`;
   ["prevBtn", "nextBtn"].forEach(b => $(b).style.display = "none");
@@ -379,8 +468,8 @@ $("exportBtn").onclick = () => {
   };
 };
 $("resetBtn").onclick = () => {
-  if (!confirm("Glöm alla markeringar, ändringar och nya kandidater i den här webbläsaren?")) return;
-  state.edits = {}; state.added = []; save(); filter = "alla"; source = "alla"; render();
+  if (!confirm("Glöm alla markeringar, ändringar och nya kort i den här webbläsaren?")) return;
+  state.edits = {}; state.added = []; save(); filter = "alla"; source = "alla"; type = "alla"; render();
 };
 
 render();
