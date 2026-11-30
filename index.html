@@ -202,17 +202,30 @@ function kind(c) { return c.img || c.commons ? "photo" : c.action ? "action" : "
 
 // ---------- drawing cards: a shuffled "bag" per mood, so nothing repeats until all are seen ----------
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function pool(mood) { return CARDS.filter(c => (mood === "alla" || c.moods.includes(mood)) && fitsNow(c)).map(c => c.id); }
-let lastShown = null;
+function pool(mood) { return CARDS.filter(c => mood === "alla" || c.moods.includes(mood)).map(c => c.id); }
+
+// A shuffled pile per mood: nothing repeats until the pile is used up. The pile remembers which
+// cards existed when it was dealt, so cards added later go straight to the top and show up soon.
+// Day/night cards stay in the pile and are just skipped while they don't fit the time of day.
 function draw(mood) {
-  const valid = new Set(pool(mood));
-  let bag = store.get("oppna-bag-" + mood, []).filter(id => valid.has(id));
-  if (!bag.length) {
-    bag = shuffle([...valid]);
-    if (bag.length > 1 && bag[bag.length - 1] === lastShown) bag.unshift(bag.pop());
+  const all = pool(mood), allSet = new Set(all), key = "oppna-pile-" + mood;
+  const saved = store.get(key, null) || { bag: [], known: [] };
+  const known = new Set(saved.known);
+  const bag = saved.bag.filter(id => allSet.has(id));
+  bag.push(...shuffle(all.filter(id => !known.has(id) && !bag.includes(id)).filter(id => known.size)));
+  const topFitting = b => { for (let i = b.length - 1; i >= 0; i--) if (fitsNow(byId[b[i]])) return i; return -1; };
+  let pile = bag, i = topFitting(pile);
+  if (i < 0) { // pile used up (for this time of day): deal a fresh one
+    pile = shuffle([...all]);
+    i = topFitting(pile);
+    if (i >= 0 && pile[i] === lastShown) { // avoid showing the same card twice in a row
+      const j = pile.slice(0, i).findLastIndex(id => fitsNow(byId[id]));
+      if (j >= 0) i = j;
+    }
+    if (i < 0) i = pile.length - 1;
   }
-  const id = bag.pop();
-  store.set("oppna-bag-" + mood, bag);
+  const id = pile.splice(i, 1)[0];
+  store.set(key, { bag: pile, known: all });
   lastShown = id;
   return byId[id];
 }
