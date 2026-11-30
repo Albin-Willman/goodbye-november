@@ -3,18 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öppna när…</title>
+<title>Hejdå november</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-top: #3b4352;
     --bg-bottom: #1d222b;
-    --paper: #f7f3ea;
-    --env: #e6d6b4;
-    --env-dark: #cdb88c;
-    --env-ink: #4a3b1d;
-    --seal: #b5483b;
+    --door: #c9b48a;
+    --door-dark: #a8925f;
+    --door-text: #4a3b1d;
     --ink: #f3efe6;
     --muted: #aab2c0;
     --accent: #ffcf6e;
@@ -22,130 +20,124 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
   body {
-    font-family: Inter, system-ui, sans-serif; color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--ink);
     background: linear-gradient(var(--bg-top), var(--bg-bottom)) fixed;
     overflow-x: hidden;
   }
+
+  /* November rain */
   #rain { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  main { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 36px 16px 56px; }
 
-  header { text-align: center; margin-bottom: 30px; }
-  h1 { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: clamp(2.4rem, 8vw, 3.8rem); margin: 0 0 8px; }
-  .sub { color: var(--muted); margin: 0 auto 18px; font-size: 1.05rem; max-width: 34em; }
-  .daylight {
-    display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 99px;
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: .92rem;
-  }
-  .daylight .sun { color: var(--accent); font-size: 1.1rem; }
-  .toolbar { margin-top: 16px; }
-  .chip {
-    background: none; border: 1px solid rgba(255,255,255,.2); color: var(--ink); border-radius: 99px;
-    padding: 7px 14px; font: inherit; font-size: .9rem; cursor: pointer;
-  }
-  .chip:hover { background: rgba(255,255,255,.08); }
+  main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
 
-  /* Envelopes */
-  .envelopes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 720px) { .envelopes { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
-  .env {
-    position: relative; aspect-ratio: 1.45; border: 0; padding: 0; cursor: pointer; font: inherit;
-    background: linear-gradient(160deg, var(--env), var(--env-dark)); border-radius: 8px;
-    box-shadow: 0 8px 22px rgba(0,0,0,.35); color: var(--env-ink); perspective: 800px;
-    transition: transform .25s;
+  header { text-align: center; margin-bottom: 28px; }
+  h1 {
+    font-family: Fraunces, Georgia, serif; font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 6px; letter-spacing: -0.01em;
   }
-  .env:hover { transform: translateY(-3px) rotate(-.6deg); }
-  .env:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-  .env::before { /* the lower folds */
-    content: ""; position: absolute; inset: 0; border-radius: 8px;
+  .sub { color: var(--muted); margin: 0 0 22px; font-size: 1.05rem; }
+
+  .countdown { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .unit {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 10px 14px; min-width: 76px; backdrop-filter: blur(4px);
+  }
+  .unit b { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.9rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  @media (max-width: 460px) {
+    .countdown { gap: 6px; flex-wrap: nowrap; }
+    .unit { min-width: 0; flex: 1; padding: 8px 6px; }
+    .unit b { font-size: 1.5rem; }
+    .unit span { font-size: 0.62rem; letter-spacing: 0.04em; }
+  }
+  .unit span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+  .progress { margin: 22px auto 0; max-width: 420px; }
+  .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7fb3d5, var(--accent)); border-radius: 99px; transition: width 1s ease; }
+  .progress small { display: block; margin-top: 6px; color: var(--muted); }
+
+  /* Calendar grid */
+  .grid {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-flow: dense;
+  }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 460px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+
+  .hatch {
+    position: relative; aspect-ratio: 1; perspective: 900px;
+    border-radius: 10px; cursor: pointer; border: 0; padding: 0; background: none;
+    font: inherit; color: inherit;
+  }
+  .hatch.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .hatch .inside {
+    position: absolute; inset: 0; border-radius: 10px; overflow: hidden;
+    background: #111 center/cover no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 6px 18px rgba(0,0,0,0.6);
+  }
+  .hatch .door {
+    position: absolute; inset: 0; border-radius: 10px;
     background:
-      linear-gradient(to top right, rgba(0,0,0,.07) 50%, transparent 50.5%) left bottom / 50% 62% no-repeat,
-      linear-gradient(to top left, rgba(0,0,0,.07) 50%, transparent 50.5%) right bottom / 50% 62% no-repeat;
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 60%),
+      linear-gradient(145deg, var(--door), var(--door-dark));
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(255,255,255,0.18);
+    transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(.3,.7,.3,1), box-shadow 0.9s;
+    display: grid; place-items: center;
+    backface-visibility: hidden;
   }
-  .env .flap {
-    position: absolute; left: 0; right: 0; top: 0; height: 50%;
-    background: linear-gradient(180deg, #efe2c4, var(--env));
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform-origin: top center; transition: transform .6s cubic-bezier(.3,.7,.3,1);
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,.15));
+  .hatch .door::after { /* little knob */
+    content: ""; position: absolute; right: 9px; top: 50%; width: 7px; height: 7px; margin-top: -3px;
+    border-radius: 50%; background: var(--door-text); opacity: .45;
   }
-  .env .seal {
-    position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px;
-    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d0675a, var(--seal));
-    color: #fbe9dd; display: grid; place-items: center; font-size: 1.15rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,.3); transition: opacity .3s;
+  .hatch .num {
+    font-family: Fraunces, Georgia, serif; font-weight: 700;
+    font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--door-text);
   }
-  .env .label {
-    position: absolute; left: 8px; right: 8px; bottom: 9%;
-    font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(.95rem, 2.6vw, 1.2rem);
-    line-height: 1.2;
+  .hatch.big .num { font-size: clamp(2.4rem, 8vw, 4rem); }
+  .hatch.open .door { transform: rotateY(-105deg); box-shadow: none; }
+  .hatch.locked { cursor: not-allowed; }
+  .hatch.locked .door { filter: grayscale(.6) brightness(.72); }
+  .hatch.today .door { animation: glow 2s ease-in-out infinite; }
+  @keyframes glow {
+    0%,100% { box-shadow: 0 0 0 2px var(--accent), 0 0 12px 2px rgba(255,207,110,.4); }
+    50%     { box-shadow: 0 0 0 2px var(--accent), 0 0 26px 8px rgba(255,207,110,.65); }
   }
-  .env .label small { display: block; font-family: Inter, sans-serif; font-style: normal; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin-bottom: 2px; }
-  @media (max-width: 720px) {
-    .env { aspect-ratio: 1.3; }
-    .env .flap { height: 44%; }
-    .env .seal { top: 44%; width: 32px; height: 32px; margin: -16px 0 0 -16px; font-size: .95rem; }
-    .env .label small { display: none; }
-    .env .label { bottom: 10%; font-size: .98rem; }
-  }
-  .env.opening .flap { transform: rotateX(180deg); }
-  .env.opening .seal { opacity: 0; }
-  .env.surprise { background: linear-gradient(160deg, #e9c9c0, #cf9f93); }
-  .env.surprise .flap { background: linear-gradient(180deg, #f2d9d2, #e9c9c0); }
+  .hatch.shake .door { animation: shake .4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  .hatch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-  /* Card modal */
-  .overlay {
-    position: fixed; inset: 0; z-index: 20; display: none; place-items: center; padding: 16px;
-    background: rgba(10,12,16,.82); backdrop-filter: blur(6px); overflow-y: auto;
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px);
+    background: #2a303b; border: 1px solid rgba(255,255,255,.15); color: var(--ink);
+    padding: 12px 18px; border-radius: 12px; transition: transform .35s; z-index: 30; max-width: calc(100% - 32px); text-align: center;
   }
-  .overlay.show { display: grid; }
-  #overlayContent { width: 100%; max-width: 720px; }
-  .card {
-    width: 100%; max-width: 720px; background: var(--paper); color: #2b2b2b; border-radius: 14px; overflow: hidden;
-    box-shadow: 0 24px 70px rgba(0,0,0,.55); animation: rise .5s cubic-bezier(.2,.8,.3,1);
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 20; display: none; place-items: center;
+    background: rgba(10,12,16,.85); padding: 16px; backdrop-filter: blur(6px);
   }
-  @keyframes rise { from { transform: translateY(60px) scale(.96); opacity: 0; } }
-  .card img { display: block; width: 100%; max-height: 62vh; object-fit: cover; background: #ddd; }
-  .card .body { padding: 18px 22px 20px; }
-  .card .kicker { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: #8a7b5a; }
-  .card h2 { font-family: Fraunces, Georgia, serif; margin: 4px 0 8px; font-size: 1.6rem; }
-  .card p { margin: 0; line-height: 1.55; color: #4a4a4a; }
-  .card .note-text { font-family: Fraunces, Georgia, serif; font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.35; color: #2b2b2b; padding: 26px 4px 10px; }
-  .card .from { margin-top: 12px; font-style: italic; color: #8a7b5a; }
-  .card .bigicon { font-size: 2.4rem; margin-top: 10px; }
+  .lightbox.show { display: grid; animation: fade .3s; }
+  @keyframes fade { from { opacity: 0 } }
+  .card { max-width: 900px; width: 100%; background: #f7f3ea; color: #2b2b2b; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .card img { display: block; width: 100%; max-height: 68vh; object-fit: cover; }
+  .card .text { padding: 16px 20px 20px; }
+  .card .day { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: #8a7b5a; }
+  .card h2 { font-family: Fraunces, Georgia, serif; margin: 4px 0 6px; font-size: 1.6rem; }
+  .card p { margin: 0; color: #555; line-height: 1.5; }
   .card .credit { margin-top: 10px; font-size: .75rem; color: #999; }
   .card .credit a { color: inherit; }
-  .card .listen {
-    display: inline-block; margin-top: 14px; background: #1db954; color: #fff; text-decoration: none;
-    padding: 9px 16px; border-radius: 99px; font-weight: 600; font-size: .9rem;
-  }
-  .card .actions { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 0 22px 18px; flex-wrap: wrap; }
-  .btn {
-    border: 0; border-radius: 99px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer;
-    background: #e8e0cf; color: #4a3b1d;
-  }
-  .btn.primary { background: #4a3b1d; color: #f7f3ea; }
-  .btn.heart { background: none; font-size: 1.5rem; padding: 4px 8px; color: #b5483b; line-height: 1; }
   .close {
-    position: fixed; top: 14px; right: 16px; background: rgba(255,255,255,.14); color: #fff; z-index: 21;
+    position: fixed; top: 14px; right: 16px; background: rgba(255,255,255,.12); color: #fff;
     border: 0; width: 42px; height: 42px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
   }
 
-  /* Saved list */
-  .saved { width: 100%; max-width: 720px; background: var(--paper); color: #2b2b2b; border-radius: 14px; padding: 20px; }
-  .saved h2 { font-family: Fraunces, Georgia, serif; margin: 0 0 12px; }
-  .saved ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .saved li button {
-    width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; border: 0; background: #efe8d8;
-    border-radius: 10px; padding: 8px; font: inherit; color: inherit; cursor: pointer;
-  }
-  .saved .thumb { width: 64px; height: 48px; border-radius: 6px; background: #d8ccb0 center/cover; flex: none; display: grid; place-items: center; font-size: 1.3rem; }
-  .saved .empty { color: #777; }
-
-  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 40px; }
-  footer a { color: inherit; }
-  .motto { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 1.1rem; color: var(--ink); margin: 0 0 12px; }
-  .archive { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; }
-  .archive:hover { text-decoration: underline; }
+  .motto { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--ink); margin: 0 0 14px; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 36px; }
 </style>
 </head>
 <body>
@@ -153,185 +145,235 @@
 
 <main>
   <header>
-    <h1>Öppna när…</h1>
-    <p class="sub">Välj ett kuvert efter hur dagen känns. Det finns alltid något fint inuti.</p>
-    <div class="daylight" id="daylight"><span class="sun">☀</span><span id="daylightText"></span></div>
-    <div class="toolbar"><button class="chip" id="savedBtn">♥ Sparade</button></div>
+    <h1 id="title">November är snart slut</h1>
+    <p class="sub" id="sub">En lucka om dagen tills november är över. Bakom varje lucka: något som inte är november.</p>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="unit"><b id="d">–</b><span>dagar</span></div>
+      <div class="unit"><b id="h">–</b><span>timmar</span></div>
+      <div class="unit"><b id="m">–</b><span>minuter</span></div>
+      <div class="unit"><b id="s">–</b><span>sekunder</span></div>
+    </div>
+    <div class="progress">
+      <div class="bar"><i id="barFill"></i></div>
+      <small id="barText"></small>
+    </div>
   </header>
 
-  <section class="envelopes" id="envelopes" aria-label="Kuvert"></section>
+  <section class="grid" id="grid" aria-label="Kalenderluckor"></section>
 
-  <footer>
-    <p class="motto">För övrigt anser jag att november borde avskaffas.</p>
-    <a class="archive" href="november/">Novemberkalendern 2026 →</a><br>
-    Foton från <a href="https://unsplash.com">Unsplash</a> och <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.
-  </footer>
+  <footer><p class="motto">För övrigt anser jag att november borde avskaffas.</p>Foton från <a href="https://unsplash.com" style="color:inherit">Unsplash</a> och <a href="https://commons.wikimedia.org" style="color:inherit">Wikimedia Commons</a>.</footer>
 </main>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true">
-  <button class="close" id="closeBtn" aria-label="Stäng">×</button>
-  <div id="overlayContent"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <button class="close" id="lbClose" aria-label="Stäng">×</button>
+  <div class="card">
+    <img id="lbImg" alt="">
+    <div class="text">
+      <div class="day" id="lbDay"></div>
+      <h2 id="lbTitle"></h2>
+      <p id="lbText"></p>
+      <div class="credit"><a id="lbLink" target="_blank" rel="noopener">Visa på Unsplash</a></div>
+    </div>
+  </div>
 </div>
 
-<script src="cards.js"></script>
+<div class="toast" id="toast"></div>
+
 <script>
-// Latitude used for the daylight line (Göteborg). Stockholm ≈ 59.3.
-const LATITUDE = 57.7;
+// ---- Content: one entry per day of November. Swap `img` for any Unsplash photo id or full URL. ----
+const DAYS = [
+  { img: "1613395877344-13d4a8e0d49e", title: "Santorinis blå", text: "Vita väggar, blå kupoler och ett hav som aldrig tar slut. Inte ett grått moln i sikte." },
+  { img: "1515238152791-8216bfdf89a7", title: "Palmstrand", text: "Kritvit sand, turkost vatten och en palm som ger lagom med skugga." },
+  { img: "1551524559-8af4e6624178", title: "Puderdag", text: "Snö som faktiskt förblir vit, under en knallblå himmel." },
+  { img: "1473116763249-2faaef81ccda", title: "Sommarkväll vid havet", text: "Den där sena sommarkvällen när solen inte vill gå ner och vattnet fortfarande är varmt efter dagen." },
+  { img: "1462275646964-a0e3386b89fa", title: "Körsbärsblom", text: "Våren är på väg. Rosa kronblad överallt." },
+  { img: "1468413253725-0d5181091126", title: "En gömd strand", text: "Palmer, mjuk sand och ingen annan i närheten." },
+  { img: "1476514525535-07fb3b4ae5f1", title: "Ut och ro", text: "En träbåt på en smaragdgrön sjö, och ingenstans du måste vara." },
+  { img: "1533105079780-92b9be482077", title: "En grekisk trappa", text: "Kliv ut och där ligger Egeiska havet. Blommor i krukor, sol på väggarna." },
+  { commons: "2/2e/Fj%C3%A4llbacka_von_oben.jpg", credit: "F.A.E., CC BY-SA 3.0", title: "Fjällbacka", text: "Röda tak, kyrktornet och skärgården som breder ut sig åt alla håll. Upp på Vetteberget och bara titta." },
+  { img: "1490730141103-6cac27aaab94", title: "Ljusa nätter", text: "När himlen brinner och natten aldrig riktigt blir mörk." },
+  { img: "1507525428034-b723cf961d3e", title: "Morgondopp", text: "Första ljuset över ett turkost hav. Vattnet är perfekt." },
+  { img: "1500382017468-9049fed747ef", title: "Midsommarljus", text: "Solen som hänger lågt över fälten klockan tio på kvällen." },
+  { img: "1605540436563-5bca919ae766", title: "Åka med vänner", text: "Hela gänget i backen, nysnö, sol och fjäll så långt ögat når. Sen afterski." },
+  { img: "1499678329028-101435549a4e", title: "Kväll vid kusten", text: "En liten hamnby som tänds i skymningen." },
+  { img: "1544551763-46a013bb70d5", title: "Under ytan", text: "Varmt blått vatten och ett helt fiskstim att simma med." },
+  { img: "1501785888041-af3ef285b470", title: "Turkos sjö", text: "Berg, tallar och vatten så klart att man ser botten." },
+  { commons: "d/d7/Early_sunset%2C_Vedhall_Sweden.jpg", credit: "Nina Hautanen, CC BY-SA 4.0", title: "Solnedgång vid Marstrand", text: "Solen sjunker ner bakom kobbarna och havet blir guld. En riktig västkustkväll." },
+  { commons: "e/e7/Grundsund_2015%2C_4.JPG", credit: "I99pema, CC BY-SA 4.0", title: "Grundsund", text: "Paddla kajak genom kanalen mellan röda sjöbodar och vita kaptenshus. Solen glittrar i vattnet och någon grillar makrill på bryggan." },
+  { img: "1490806843957-31f4c9a91c65", title: "Vår i Japan", text: "Körsbärsblom runt en snöklädd topp." },
+  { commons: "b/b4/Horseback_Riding_at_Sunset%2C_Houlgate_Beach.jpg", credit: "Benjamin Bellamy, CC BY-SA 4.0", title: "Ridtur i solnedgången", text: "Tre hästar i skritt längs vattenbrynet, sanden blänker och solen sjunker över havet. Houlgate, Normandie." },
+  { commons: "e/e8/Sm%C3%B6genbryggan_at_sunset.jpg", credit: "Thomas Fabian, CC BY-SA 2.0", title: "Smögenbryggan", text: "Färgglada sjöbodar som speglar sig i vattnet en ljus sommarkväll. Räkmacka någon?" },
+  { img: "1570077188670-e3a8d69ac5ff", title: "Oia i gyllene timmen", text: "Vitkalkade hus som rinner nedför klippan mot havet." },
+  { img: "1511300636408-a63a89df3482", title: "Spegelblankt", text: "Rosa himmel, svarta stränder och bergen som speglar sig i sanden. Island en ljus sommarnatt." },
+  { commons: "3/3e/Blue_Lagoon_and_Cominotto.JPG", credit: "Erik1980, CC BY-SA 3.0", title: "Blå lagunen, Malta", text: "Turkost vatten mellan Comino och Cominotto. Hoppa i från båten och flyt omkring i solen." },
+  { commons: "8/8d/View_from_Balc%C3%B3n_de_Europa_in_Nerja_2014.jpg", credit: "Tuxyso, CC BY-SA 3.0", title: "Nerja", text: "Utsikten från Balcón de Europa: små vikar, fiskebåtar på sanden och bergen i ryggen. Andalusisk sol hela dagen." },
+  { img: "1495954484750-af469f2f9be5", title: "Stigen till stranden", text: "Trätrappor, strandgräs och ljudet av vågor precis framför dig." },
+  { img: "1506905925346-21bda4d32df4", title: "Ovanför molnen", text: "Det grå stannar där nere. Här uppe är det bara sol." },
+  { img: "1504681869696-d977211a5f4c", title: "Turkos från ovan", text: "Grunt vatten, vit sand och en grön kustlinje." },
+  { img: "1464822759023-fed622ff2c3b", title: "Fjällsommar", text: "Oändlig skog, snöiga toppar och långa ljusa dagar." },
+  { commons: "e/ee/Herman%C3%B6.jpg", credit: "Västkuststiftelsen, CC BY-SA 4.0", title: "Du klarade det!", text: "November är över. Fira med att klättra upp på Härmanöhuvud: varma hällar, blommande ljung och hela havet framför dig." },
+];
 
-// ---------- helpers ----------
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-};
-function cardId(c) { // stable id from content, so editing the list doesn't need manual ids
-  const s = JSON.stringify([c.img, c.commons, c.note, c.action, c.song, c.title]);
-  let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return "c" + (h >>> 0).toString(36);
-}
-CARDS.forEach(c => c.id = cardId(c));
-const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
+// Scrambled hatch order (like a real advent calendar). Day 30 gets the big hatch.
+const ORDER = [7,22,1,15,28,11,4,19,26,9,13,30,2,24,17,6,21,10,27,3,14,25,8,18,29,12,5,23,16,20];
 
-function imgUrl(c, w) {
-  if (c.commons) {
-    const cw = w <= 500 ? 500 : 1280;
-    return `https://upload.wikimedia.org/wikipedia/commons/thumb/${c.commons}/${cw}px-${c.commons.split("/").pop()}`;
+// Each entry uses either `img` (an Unsplash photo id or a full URL) or `commons` (a Wikimedia Commons path).
+function imgUrl(e, w) {
+  if (e.commons) {
+    const cw = w <= 500 ? 500 : 1280; // Commons serves standard thumbnail widths
+    return `https://upload.wikimedia.org/wikipedia/commons/thumb/${e.commons}/${cw}px-${e.commons.split("/").pop()}`;
   }
-  if (/^https?:|\//.test(c.img) || /\.(jpe?g|png|webp|gif)$/i.test(c.img)) return c.img;
-  return `https://images.unsplash.com/photo-${c.img}?w=${w}&q=80&auto=format&fit=crop`;
+  if (e.img.startsWith("http")) return e.img;
+  return `https://images.unsplash.com/photo-${e.img}?w=${w}&q=80&auto=format&fit=crop`;
 }
-function kind(c) { return c.img || c.commons ? "photo" : c.song ? "song" : c.action ? "action" : "note"; }
+function sourceLink(e) {
+  if (e.commons) return { href: `https://commons.wikimedia.org/wiki/File:${e.commons.split("/").pop()}`, text: `Foto: ${e.credit} · Wikimedia Commons` };
+  if (e.img.startsWith("http")) return null;
+  return { href: `https://unsplash.com/photos/${e.img}`, text: "Visa på Unsplash" };
+}
 
-// ---------- drawing cards: a shuffled "bag" per mood, so nothing repeats until all are seen ----------
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function pool(mood) { return CARDS.filter(c => mood === "alla" || c.moods.includes(mood)).map(c => c.id); }
-let lastShown = null;
-function draw(mood) {
-  const valid = new Set(pool(mood));
-  let bag = store.get("oppna-bag-" + mood, []).filter(id => valid.has(id));
-  if (!bag.length) {
-    bag = shuffle([...valid]);
-    if (bag.length > 1 && bag[bag.length - 1] === lastShown) bag.unshift(bag.pop());
+// ?preview  -> all hatches unlocked (for testing)
+// ?date=2026-11-15 -> pretend it's that date
+const params = new URLSearchParams(location.search);
+const PREVIEW = params.has("preview");
+function now() {
+  if (params.get("date")) {
+    const d = new Date(params.get("date") + "T12:00:00");
+    if (!isNaN(d)) return d;
   }
-  const id = bag.pop();
-  store.set("oppna-bag-" + mood, bag);
-  lastShown = id;
-  return byId[id];
+  return new Date();
 }
 
-// ---------- favourites ----------
-let favs = new Set(store.get("oppna-favs", []));
-function toggleFav(id) { favs.has(id) ? favs.delete(id) : favs.add(id); store.set("oppna-favs", [...favs]); updateSavedBtn(); }
-function updateSavedBtn() { $("savedBtn").textContent = `♥ Sparade${favs.size ? " (" + favs.size + ")" : ""}`; }
+// Calendar targets November of the current year (or the year after, once December has passed).
+const today0 = now();
+const YEAR = today0.getFullYear();
+const END = new Date(YEAR, 11, 1); // Dec 1, 00:00 local time
 
-// ---------- envelopes ----------
-const ALL = { id: "alla", label: "…du vill bli överraskad", icon: "✦" };
-[...MOODS, ALL].forEach(m => {
-  const b = document.createElement("button");
-  b.className = "env" + (m.id === "alla" ? " surprise" : "");
-  b.innerHTML = `<div class="flap"></div><div class="seal">${esc(m.icon)}</div><div class="label"><small>Öppna när</small>${esc(m.label)}</div>`;
-  b.addEventListener("click", () => {
-    b.classList.add("opening");
-    setTimeout(() => { showCard(draw(m.id), m); b.classList.remove("opening"); }, 550);
+function unlockedUpTo(d) {
+  if (PREVIEW) return 30;
+  if (d >= END) return 30;
+  if (d.getMonth() !== 10 || d.getFullYear() !== YEAR) return 0;
+  return d.getDate();
+}
+
+const STORE_KEY = `nov-cal-${YEAR}`;
+function loadOpened() {
+  try { return new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch { return new Set(); }
+}
+function saveOpened(set) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify([...set])); } catch {}
+}
+const opened = loadOpened();
+
+const grid = document.getElementById("grid");
+const hatches = {};
+
+function build() {
+  const upTo = unlockedUpTo(now());
+  ORDER.forEach(day => {
+    const entry = DAYS[day - 1];
+    const b = document.createElement("button");
+    b.className = "hatch" + (day === 30 ? " big" : "");
+    b.setAttribute("aria-label", `${day} november`);
+    b.innerHTML = `<div class="inside"></div><div class="door"><span class="num">${day}</span></div>`;
+    const inside = b.querySelector(".inside");
+    if (day <= upTo) {
+      // Only load the image once it's allowed, so peeking via devtools isn't too easy.
+      inside.style.backgroundImage = `url("${imgUrl(entry, day === 30 ? 800 : 400)}")`;
+    } else {
+      b.classList.add("locked");
+    }
+    if (day === upTo && !PREVIEW && now() < END && !opened.has(day)) b.classList.add("today");
+    if ((PREVIEW || opened.has(day)) && day <= upTo) b.classList.add("open");
+    b.addEventListener("click", () => onHatch(day));
+    grid.appendChild(b);
+    hatches[day] = b;
   });
-  $("envelopes").appendChild(b);
-});
+}
 
-// ---------- card view ----------
-let currentMood = null;
-function showCard(c, mood) {
-  currentMood = mood;
-  const k = kind(c);
-  let html = "";
-  if (k === "photo") {
-    const src = c.commons
-      ? `<div class="credit"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${c.commons.split("/").pop()}">Foto: ${esc(c.credit)} · Wikimedia Commons</a></div>`
-      : /^\d/.test(c.img) && !c.img.includes(".") ? `<div class="credit"><a target="_blank" rel="noopener" href="https://unsplash.com/photos/${esc(c.img)}">Foto från Unsplash</a></div>` : "";
-    html = `<img src="${esc(imgUrl(c, 1400))}" alt="${esc(c.title)}"><div class="body"><div class="kicker">Öppna när ${esc(mood.label.replace("…", ""))}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p>${src}</div>`;
-  } else if (k === "note") {
-    html = `<div class="body"><div class="kicker">Öppna när ${esc(mood.label.replace("…", ""))}</div><div class="note-text">${esc(c.note)}</div>${c.from ? `<div class="from">– ${esc(c.from)}</div>` : ""}</div>`;
-  } else if (k === "action") {
-    html = `<div class="body"><div class="kicker">Gör så här</div><div class="bigicon">✧</div><h2>${esc(c.title || "En liten sak")}</h2><p style="font-size:1.15rem">${esc(c.action)}</p></div>`;
+function onHatch(day) {
+  const b = hatches[day];
+  const upTo = unlockedUpTo(now());
+  if (day > upTo) {
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+    const wait = day - upTo;
+    toast(upTo === 0 ? "Tålamod – kalendern börjar den 1 november." :
+          `Inte än! ${wait} ${wait === 1 ? "dag" : "dagar"} till av november först.`);
+    return;
+  }
+  if (!b.classList.contains("open")) {
+    b.classList.add("open");
+    b.classList.remove("today");
+    if (!PREVIEW) { opened.add(day); saveOpened(opened); }
+    setTimeout(() => showLightbox(day), 700);
   } else {
-    const link = c.link || `https://open.spotify.com/search/${encodeURIComponent(c.song + " " + c.artist)}`;
-    html = `<div class="body"><div class="kicker">Sätt på den här</div><div class="bigicon">♫</div><h2>${esc(c.song)}</h2><p><strong>${esc(c.artist)}</strong>${c.text ? "<br>" + esc(c.text) : ""}</p><a class="listen" target="_blank" rel="noopener" href="${esc(link)}">Lyssna</a></div>`;
+    showLightbox(day);
   }
-  const fav = favs.has(c.id);
-  $("overlayContent").innerHTML = `<div class="card">${html}
-    <div class="actions">
-      <button class="btn heart" id="favBtn" aria-pressed="${fav}" aria-label="Spara">${fav ? "♥" : "♡"}</button>
-      <button class="btn primary" id="againBtn">Ett till</button>
-    </div></div>`;
-  $("favBtn").onclick = () => { toggleFav(c.id); const on = favs.has(c.id); $("favBtn").textContent = on ? "♥" : "♡"; $("favBtn").setAttribute("aria-pressed", on); };
-  $("againBtn").onclick = () => showCard(draw(mood.id), mood);
-  openOverlay();
-  clearSkies();
+  updateProgress();
 }
 
-function showSaved() {
-  const items = [...favs].map(id => byId[id]).filter(Boolean);
-  const icon = c => ({ note: "✉", action: "✧", song: "♫" }[kind(c)]);
-  const name = c => c.title || c.song || (c.note || "").slice(0, 60) + ((c.note || "").length > 60 ? "…" : "");
-  $("overlayContent").innerHTML = `<div class="saved"><h2>Sparade</h2>${items.length
-    ? `<ul>${items.map(c => `<li><button data-id="${c.id}"><span class="thumb" style="${kind(c) === "photo" ? `background-image:url('${esc(imgUrl(c, 400))}')` : ""}">${kind(c) === "photo" ? "" : icon(c)}</span><span>${esc(name(c))}</span></button></li>`).join("")}</ul>`
-    : `<p class="empty">Inget sparat än. Tryck på ♡ på ett kort du gillar så hamnar det här.</p>`}</div>`;
-  $("overlayContent").querySelectorAll("button[data-id]").forEach(b =>
-    b.onclick = () => showCard(byId[b.dataset.id], { id: "alla", label: "…du vill se något du sparat" }));
-  openOverlay();
+const lb = document.getElementById("lightbox");
+function showLightbox(day) {
+  const e = DAYS[day - 1];
+  document.getElementById("lbImg").src = imgUrl(e, 1400);
+  document.getElementById("lbImg").alt = e.title;
+  document.getElementById("lbDay").textContent = `${day} november`;
+  document.getElementById("lbTitle").textContent = e.title;
+  document.getElementById("lbText").textContent = e.text;
+  const src = sourceLink(e), link = document.getElementById("lbLink");
+  link.style.display = src ? "" : "none";
+  if (src) { link.href = src.href; link.textContent = src.text; }
+  lb.classList.add("show");
+  document.getElementById("lbClose").focus();
 }
-$("savedBtn").onclick = showSaved;
+function hideLightbox() { lb.classList.remove("show"); }
+lb.addEventListener("click", e => { if (e.target === lb) hideLightbox(); });
+document.getElementById("lbClose").addEventListener("click", hideLightbox);
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideLightbox(); });
 
-function openOverlay() { $("overlay").classList.add("show"); $("overlay").scrollTop = 0; $("closeBtn").focus(); }
-function closeOverlay() { $("overlay").classList.remove("show"); }
-$("closeBtn").onclick = closeOverlay;
-$("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeOverlay(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlay(); });
-
-// ---------- daylight ----------
-function dayLengthMinutes(date) {
-  // Sun's declination from its ecliptic longitude (accurate to a minute or so)
-  const rad = Math.PI / 180;
-  const d = date / 864e5 - 10957.5; // days since J2000
-  const g = (357.529 + 0.98560028 * d) * rad;
-  const L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;
-  const decl = Math.asin(Math.sin(23.439 * rad) * Math.sin(L));
-  const lat = LATITUDE * rad;
-  const cosH = (Math.sin(-0.833 * rad) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
-  const H = Math.acos(Math.max(-1, Math.min(1, cosH)));
-  return (2 * H / rad / 15) * 60;
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
-function fmt(min) { const h = Math.floor(min / 60), m = Math.round(min % 60); return `${h} h ${m} min`; }
-function updateDaylight() {
-  const today = new Date(); today.setHours(12, 0, 0, 0);
-  const yest = new Date(today); yest.setDate(yest.getDate() - 1);
-  const len = dayLengthMinutes(today), diff = len - dayLengthMinutes(yest);
-  const m = today.getMonth(), d = today.getDate();
-  const afterWinter = (m === 11 && d >= 22) || m <= 5 && !(m === 5 && d > 21);
-  let text = `Idag är det ljust i ${fmt(len)}.`;
-  if (afterWinter) {
-    const gained = Math.round(diff);
-    text += gained >= 1 ? ` ${gained} min mer än igår.` : " Ljuset har vänt – nu blir dagarna längre.";
-  } else if (m >= 9) {
-    const sol = new Date(today.getFullYear(), 11, 21, 12);
-    const days = Math.round((sol - today) / 864e5);
-    text += days > 0 ? ` Om ${days} ${days === 1 ? "dag" : "dagar"} vänder det.` : " Idag vänder det!";
+
+function updateProgress() {
+  const n = PREVIEW ? 30 : [...opened].filter(d => d <= unlockedUpTo(now())).length;
+  document.getElementById("barText").textContent = `${n} av 30 luckor öppnade`;
+  document.getElementById("barFill").style.width = (n / 30 * 100) + "%";
+}
+
+function tick() {
+  const t = now();
+  const ms = Math.max(0, END - t);
+  const s = Math.floor(ms / 1000);
+  document.getElementById("d").textContent = Math.floor(s / 86400);
+  document.getElementById("h").textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0");
+  document.getElementById("m").textContent = String(Math.floor(s / 60) % 60).padStart(2, "0");
+  document.getElementById("s").textContent = String(s % 60).padStart(2, "0");
+  if (ms === 0) {
+    document.getElementById("title").textContent = "November är över!";
+    document.getElementById("sub").textContent = "Du klarade det! Alla luckor är öppna nu – njut av dem.";
+    document.getElementById("countdown").style.display = "none";
   }
-  $("daylightText").textContent = text;
 }
 
-// ---------- rain that clears for a while each time a card is opened ----------
-const cv = $("rain"), ctx = cv.getContext("2d");
-let drops = [], intensity = 0.55, target = 0.55, clearUntil = 0;
+// ---- Rain that slowly eases off as November ends ----
+const cv = document.getElementById("rain"), ctx = cv.getContext("2d");
+let drops = [];
 function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
 addEventListener("resize", resize); resize();
-function clearSkies() { clearUntil = Date.now() + 25000; }
+function rainAmount() {
+  const upTo = unlockedUpTo(now());
+  if (now() >= END) return 0;
+  return Math.max(0.15, 1 - upTo / 32); // heaviest early in the month
+}
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rainLoop() {
-  target = Date.now() < clearUntil ? 0 : 0.55;
-  intensity += (target - intensity) * (target < intensity ? 0.03 : 0.004);
-  const want = Math.round(160 * intensity);
-  while (drops.length < want) drops.push({ x: Math.random() * cv.width, y: Math.random() * -cv.height, v: 7 + Math.random() * 7, l: 10 + Math.random() * 14 });
-  if (drops.length > want) drops.length = want;
+  const target = Math.round(160 * rainAmount());
+  while (drops.length < target) drops.push({ x: Math.random() * cv.width, y: Math.random() * -cv.height, v: 7 + Math.random() * 7, l: 10 + Math.random() * 14 });
+  if (drops.length > target) drops.length = target;
   ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.strokeStyle = "rgba(180,195,215,0.28)"; ctx.lineWidth = devicePixelRatio;
   ctx.beginPath();
@@ -343,10 +385,11 @@ function rainLoop() {
   ctx.stroke();
   requestAnimationFrame(rainLoop);
 }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) rainLoop();
+if (!reduceMotion) rainLoop();
 
-updateDaylight();
-updateSavedBtn();
+build();
+updateProgress();
+tick(); setInterval(tick, 1000);
 </script>
 </body>
 </html>
