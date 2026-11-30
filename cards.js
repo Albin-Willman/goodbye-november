@@ -79,6 +79,7 @@ const CARDS = [
   { moods: ["skratta", "knuff"], img: "photos/herrljunga-cider.jpg", title: "Ansvarig ciderflaska", text: "Skyll på flaskan." },
   { moods: ["knuff", "sommar"], commons: "a/a5/Clarion_Hotel_Draken_July_2024_01.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Hotel Draken i kvällsljus", text: "Solen går ner och hela glasfasaden lyser i guld och blått. Göteborg från sin bästa sida." },
   { moods: ["knuff", "sommar"], commons: "1/19/Clarion_hotel_Draken_June_2026_02.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Draken över hamnen", text: "Tornet som sticker upp över älven, knallblå himmel och Göteborg som glittrar nedanför." },
+  { moods: ["skratta"], commons: "a/a1/Moosheide_im_herbstlichen_Morgenlicht_%281%29.jpg", credit: "GZagatta, CC BY-SA 4.0", title: "Novemberbesvikelse", text: "När du tittar ut i november och solen fortfarande skiner." },
 
   // ---- Notes ----
   { moods: ["trott"], note: "Du behöver inte göra något mer idag. Det räcker precis som det är." },
