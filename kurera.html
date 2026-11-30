@@ -84,6 +84,7 @@
   .nav.prev { left: 12px; } .nav.next { right: 12px; }
   .card { width: 100%; max-width: 720px; background: var(--paper); color: #2b2b2b; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
   .card img { display: block; width: 100%; max-height: 62vh; object-fit: cover; background: #ddd; }
+  .card img.tall { object-fit: contain; background: #e8e0cf; }
   .card .body { padding: 18px 22px 20px; }
   .card .kicker { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: #8a7b5a; }
   .card h2 { font-family: Fraunces, Georgia, serif; margin: 4px 0 8px; font-size: 1.6rem; }
@@ -270,7 +271,7 @@ function preview(i) {
   cur = (i + shown.length) % shown.length;
   const c = shown[cur];
   const credit = c.commons ? `<div class="credit">Foto: ${esc(c.credit)} · Wikimedia Commons</div>` : /^\d/.test(c.img) && !c.img.includes(".") ? `<div class="credit">Foto från Unsplash</div>` : "";
-  $("overlayContent").innerHTML = `<div class="card"><img src="${esc(imgUrl(c, 1400))}" alt=""><div class="body"><div class="kicker">Öppna när ${esc(moodLabel(c.moods[0]).replace("…", ""))}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p>${credit}</div></div><span class="phone">${cur + 1} / ${shown.length} · ← → för att bläddra</span>`;
+  $("overlayContent").innerHTML = `<div class="card"><img onload="if (this.naturalHeight > this.naturalWidth) this.classList.add('tall')" src="${esc(imgUrl(c, 1400))}" alt=""><div class="body"><div class="kicker">Öppna när ${esc(moodLabel(c.moods[0]).replace("…", ""))}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p>${credit}</div></div><span class="phone">${cur + 1} / ${shown.length} · ← → för att bläddra</span>`;
   ["prevBtn", "nextBtn"].forEach(b => $(b).style.display = "");
   $("overlay").classList.add("show");
 }
