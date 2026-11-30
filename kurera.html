@@ -29,6 +29,8 @@
 
   .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
   .bar .spacer { flex: 1; }
+  .bar .lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); width: 54px; }
+  .bar .break { flex-basis: 100%; height: 0; }
   .balance { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
   .balance span { background: var(--panel); border-radius: 8px; padding: 6px 10px; font-size: .85rem; color: var(--muted); }
   .balance b { color: var(--ink); }
@@ -185,12 +187,18 @@ const verdictOf = c => c.verdict || (c.isSuggestion ? "pending" : "keep");
 const inSite = c => ["keep", "maybe"].includes(verdictOf(c)); // what the export will contain
 
 // ---------- filters + balance ----------
-let filter = "alla";
-const FILTERS = [["alla", "Alla"], ...MOODS.map(m => [m.id, m.icon + " " + m.label.replace("…", "")]), ["maybe", "Kanske"], ["drop", "Ta bort"], ["forslag", "Förslag"], ["pending", "Ej bedömda"], ["new", "Egna nya"]];
+let filter = "alla", source = "alla";
+const SOURCES = [["alla", "Alla bilder"], ["nu", "Nuvarande"], ["forslag", "Förslag"], ["new", "Egna nya"]];
+const FILTERS = [["alla", "Alla"], ...MOODS.map(m => [m.id, m.icon + " " + SHORT[m.id]]), ["keep", "✓ Med"], ["maybe", "? Kanske"], ["drop", "✕ Bort"], ["pending", "Ej bedömda"]];
+const btns = (list, cur, attr) => list.map(([id, l]) => `<button class="btn ${cur === id ? "on" : ""}" data-${attr}="${id}">${esc(l)}</button>`).join("");
 function renderFilters() {
-  $("filters").innerHTML = FILTERS.map(([id, l]) => `<button class="btn ${filter === id ? "on" : ""}" data-f="${id}">${esc(l)}</button>`).join("");
+  $("filters").innerHTML = `<span class="lbl">Källa</span>${btns(SOURCES, source, "s")}<span class="break"></span><span class="lbl">Visa</span>${btns(FILTERS, filter, "f")}`;
 }
-$("filters").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } };
+$("filters").onclick = e => {
+  const f = e.target.closest("[data-f]"), s = e.target.closest("[data-s]");
+  if (f) filter = f.dataset.f; else if (s) source = s.dataset.s; else return;
+  render();
+};
 function renderBalance(list) {
   const kept = list.filter(inSite);
   const n = id => kept.filter(c => c.moods.includes(id)).length;
@@ -205,11 +213,11 @@ function render() {
   renderFilters();
   const all = photos();
   renderBalance(all);
-  shown = all.filter(c =>
+  const fromSource = c => source === "alla" ? true : source === "forslag" ? c.isSuggestion : source === "new" ? c.isNew : !c.isSuggestion && !c.isNew;
+  const VERDICTS = ["keep", "maybe", "drop", "pending"];
+  shown = all.filter(c => fromSource(c) && (
     filter === "alla" ? true :
-    filter === "maybe" || filter === "drop" || filter === "pending" ? verdictOf(c) === filter :
-    filter === "forslag" ? c.isSuggestion :
-    filter === "new" ? c.isNew : c.moods.includes(filter));
+    VERDICTS.includes(filter) ? verdictOf(c) === filter : c.moods.includes(filter)));
   $("grid").innerHTML = shown.length ? shown.map(tile).join("") : `<div class="empty">Inga bilder här.</div>`;
 }
 function tile(c, i) {
@@ -331,7 +339,7 @@ $("foundAdd").onclick = () => {
   c.id = "n" + Date.now().toString(36);
   state.added.push(c); save();
   $("found").classList.remove("show"); $("addUrl").value = ""; $("addErr").textContent = "";
-  filter = "new"; render();
+  source = "new"; filter = "alla"; render();
 };
 
 // ---------- export ----------
@@ -371,7 +379,7 @@ $("exportBtn").onclick = () => {
 };
 $("resetBtn").onclick = () => {
   if (!confirm("Glöm alla markeringar, ändringar och nya kandidater i den här webbläsaren?")) return;
-  state.edits = {}; state.added = []; save(); filter = "alla"; render();
+  state.edits = {}; state.added = []; save(); filter = "alla"; source = "alla"; render();
 };
 
 render();
