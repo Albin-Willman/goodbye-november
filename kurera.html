@@ -261,7 +261,7 @@ function tile(c, i) {
   const v = verdictOf(c);
   const badge = c.isNew ? "Egen ny" : c.isSuggestion ? "Förslag" : "";
   const k = kind(c);
-  if (k !== "photo") return `<div class="tile ${v} ${c.isNew ? "new" : ""}" data-id="${c.id}">
+  if (k !== "photo") return `<div class="tile ${v} ${c.isNew || c.isSuggestion ? "new" : ""}" data-id="${c.id}">
     <div class="textcard">
       <div class="kind"><span>${KIND_LABEL[k]} ${badge ? `<span class="badge">${badge}</span>` : ""}</span><button class="peek" data-i="${i}">Visa kort</button></div>
       ${k === "note"

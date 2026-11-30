@@ -62,4 +62,18 @@ const CANDIDATES = [
   { moods: ["knuff", "sommar"], commons: "c/c6/RioChillar3.JPG", credit: "Er Komandante, CC BY 2.5", title: "Río Chíllar", text: "Vandra upp genom floden med vattnet till knäna, mellan höga klippväggar. Svalt och vackert." },
   { moods: ["sommar"], commons: "c/cf/Nerja_plage_de_calahonda_2.JPG", credit: "Delbarre Cédric, Public domain", title: "Strandliv i Nerja", text: "Turkost vatten, varm sand och klippor att klättra på. En hel dag som inte behöver mer." },
   { moods: ["trott", "sommar"], commons: "8/88/Playa_de_la_Caleta_Maro.jpg", credit: "BjørnN, CC BY-SA 4.0", title: "Playa de la Caleta, Maro", text: "En nästan tom strand, vågor som rullar in och klippor på rad mot horisonten." },
+
+  // Nattuggle-humor (text cards). when: "night" = only drawn after sunset in Göteborg.
+  { moods: ["skratta"], when: "night", note: "Dagens horoskop för nattugglor: Klockan är mycket. Du har rätt ändå." },
+  { moods: ["skratta"], when: "night", note: "Det är mitt i natten. Perfekt tid att ha väldigt starka åsikter om saker som inte spelar någon roll." },
+  { moods: ["skratta", "trott"], note: "Morgonmänniskor tror att de vinner något på att gå upp tidigt. De har aldrig sett hur fint det är klockan två på natten." },
+  { moods: ["skratta", "trott"], when: "night", note: "”Bara ett avsnitt till” är inte en lögn. Det är en livsstil." },
+  { moods: ["skratta"], when: "night", note: "Enligt ingen forskning alls kommer de bästa idéerna efter midnatt. De sämsta också. Spännande, va?" },
+  { moods: ["skratta", "trott"], when: "night", note: "Ugglor har inget dåligt samvete för att de är vakna. Det ska inte du heller ha." },
+  { moods: ["skratta"], note: "DIPLOM. Härmed utnämns du till Årets nattuggla, för enastående insatser i att vara vaken när alla andra sover.", from: "Juryn (en uggla)" },
+  { moods: ["skratta"], note: "Officiellt besked från Nattugglornas riksförbund: förmiddagar är frivilliga." },
+  { moods: ["skratta", "trott"], when: "night", note: "Klockan är sent. Kylskåpet lyser. Ett perfekt ögonblick." },
+  { moods: ["skratta", "trott"], when: "day", note: "Om du läser det här före lunch: imponerande. Ta det lugnt resten av dagen, du har redan överpresterat." },
+  { moods: ["skratta", "trott"], when: "night", title: "Midnattsmacka", action: "Gör den godaste mackan du kan av det som finns i kylen. Ät den stående i köket. Det är tradition." },
+  { moods: ["skratta", "gratt"], when: "night", title: "Nattfönstret", action: "Släck lampan, ställ dig vid fönstret och räkna hur många andra fönster som fortfarande lyser. Det är dina kollegor." },
 ];
