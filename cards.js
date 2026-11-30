@@ -24,13 +24,12 @@ const MOODS = [
 ];
 
 const CARDS = [
-  // ---- Photos (from the November calendar) ----
+  // ---- Photos ----
   { moods: ["gratt", "sommar"], img: "1613395877344-13d4a8e0d49e", title: "Santorinis blå", text: "Vita väggar, blå kupoler och ett hav som aldrig tar slut. Inte ett grått moln i sikte." },
   { moods: ["gratt", "sommar"], img: "1515238152791-8216bfdf89a7", title: "Palmstrand", text: "Kritvit sand, turkost vatten och en palm som ger lagom med skugga." },
   { moods: ["knuff", "gratt"], img: "1551524559-8af4e6624178", title: "Puderdag", text: "Snö som faktiskt förblir vit, under en knallblå himmel." },
   { moods: ["sommar", "trott"], img: "1473116763249-2faaef81ccda", title: "Sommarkväll vid havet", text: "Den där sena sommarkvällen när solen inte vill gå ner och vattnet fortfarande är varmt efter dagen." },
   { moods: ["gratt"], img: "1462275646964-a0e3386b89fa", title: "Körsbärsblom", text: "Våren kommer. Det gör den alltid. Rosa kronblad överallt." },
-  { moods: ["sommar", "trott"], img: "1468413253725-0d5181091126", title: "En gömd strand", text: "Palmer, mjuk sand och ingen annan i närheten." },
   { moods: ["trott"], img: "1476514525535-07fb3b4ae5f1", title: "Ut och ro", text: "En träbåt på en smaragdgrön sjö, och ingenstans du måste vara." },
   { moods: ["sommar", "gratt"], img: "1533105079780-92b9be482077", title: "En grekisk trappa", text: "Kliv ut och där ligger Egeiska havet. Blommor i krukor, sol på väggarna." },
   { moods: ["sommar"], commons: "2/2e/Fj%C3%A4llbacka_von_oben.jpg", credit: "F.A.E., CC BY-SA 3.0", title: "Fjällbacka", text: "Röda tak, kyrktornet och skärgården som breder ut sig åt alla håll. Upp på Vetteberget och bara titta." },
@@ -55,6 +54,27 @@ const CARDS = [
   { moods: ["gratt"], img: "1504681869696-d977211a5f4c", title: "Turkos från ovan", text: "Grunt vatten, vit sand och en grön kustlinje." },
   { moods: ["knuff", "sommar"], img: "1464822759023-fed622ff2c3b", title: "Fjällsommar", text: "Oändlig skog, snöiga toppar och långa ljusa dagar." },
   { moods: ["knuff", "sommar"], commons: "e/ee/Herman%C3%B6.jpg", credit: "Västkuststiftelsen, CC BY-SA 4.0", title: "Härmanö", text: "Klättra upp på Härmanöhuvud: varma hällar, blommande ljung och hela havet framför dig." },
+  { moods: ["trott", "sommar"], commons: "b/b1/Rowboats_available_to_cross_L%C3%A1jt%C3%A1vrre_on_the_Kungsleden_%28DSCF2846%29.jpg", credit: "Trougnouf (Benoit Brummer), CC BY 4.0", title: "Roddbåtar vid Kungsleden", text: "Sen kväll vid en fjällsjö. Båtarna ligger och väntar, himlen vägrar bli mörk." },
+  { moods: ["trott", "sommar"], commons: "5/52/Suobbattj%C3%A5hk%C3%A5_stream_and_the_Tjakkeli_mountain_during_golden_hour%2C_Sarek_National_Park_%28DSCF2833%29.jpg", credit: "Trougnouf (Benoit Brummer), CC BY 4.0", title: "Midnattsljus i Sarek", text: "Rosa himmel klockan midnatt och vattnet blankt som en spegel. Ingen har bråttom att sova." },
+  { moods: ["trott", "gratt"], commons: "3/3e/Norderney%2C_Fischerboot_--_2025_--_2772.jpg", credit: "Dietmar Rabich, CC BY-SA 4.0", title: "Skymning vid havet", text: "Den blå timmen när ljusen tänds ute på vattnet och det enda ljudet är vågorna." },
+  { moods: ["trott", "knuff"], commons: "2/23/018_Human_looking_at_the_stars_during_Perseids_with_the_Milky_Way_in_the_background_Photo_by_Giles_Laurent.jpg", credit: "Giles Laurent, CC BY-SA 4.0", title: "Under stjärnorna", text: "Vintergatan rakt ovanför, och man inser hur stort allt är. Och hur små bekymren blir." },
+  { moods: ["trott"], commons: "8/8e/Llyn_Ogwen_Milky_Way.jpg", credit: "John Badham, CC BY-SA 4.0", title: "Vintergatan över sjön", text: "En stilla natt vid en fjällsjö, stjärnor ända ner till horisonten." },
+  { moods: ["gratt", "knuff"], commons: "f/fa/Church_of_light.jpg", credit: "AstroAnthony, CC BY 4.0", title: "Norrsken", text: "När himlen börjar dansa i grönt. Vintern har sina fördelar ändå." },
+  { moods: ["sommar", "trott"], commons: "4/44/Casco_viejo_de_Dubrovnik%2C_Croacia%2C_2014-04-13%2C_DD_03.JPG", credit: "Diego Delso, CC BY-SA 3.0", title: "Dubrovnik om natten", text: "Varm kvällsluft, gamla stadsmurar i gult ljus och båtar som gungar i hamnen." },
+  { moods: ["trott", "gratt"], commons: "3/32/Vaxholms_kastell_November_2013.jpg", credit: "Arild Vågen, CC BY-SA 3.0", title: "Vaxholms kastell i blå timmen", text: "Skärgårdskväll, kastellet lyser och speglar sig i vattnet." },
+  { moods: ["trott", "gratt"], commons: "7/7e/Fire%2C_Fireplace%2C_Rostov-on-Don%2C_Russia.jpg", credit: "Vyacheslav Argenberg, CC BY 4.0", title: "Brasan", text: "Mörkt i rummet, bara elden som sprakar. Inget mer behövs." },
+  { moods: ["trott"], commons: "7/7a/Campfire_at_Dewey_Lake_in_William_O_Douglas_Wilderness_near_Tipsoo_Lake_%28945ee44cd21c4cd690fa4adca026683d%29.JPG", credit: "Steve Redman (MORA), Public domain", title: "Eld i mörkret", text: "Lägereld vid en fjällsjö. Varma händer, kall näsa, perfekt." },
+  { moods: ["knuff", "trott"], commons: "f/fc/Vierhouterbos_%28Staatsbosbeheer%29._14-02-2023._%28actm.%29_19.jpg", credit: "Agnes Monkelbaan, CC BY-SA 4.0", title: "Promenad i bokskogen", text: "Lågt solljus mellan stammarna och prasslande löv under fötterna." },
+  { moods: ["knuff", "gratt"], commons: "c/cc/Haltern_am_See%2C_Naturpark_Hohe_Mark%2C_Waldweg_--_2022_--_0939.jpg", credit: "Dietmar Rabich, CC BY-SA 4.0", title: "Vårskog", text: "Den där veckan i maj när allt blir grönt på en gång. Den kommer." },
+  { moods: ["trott", "knuff"], commons: "1/1e/Estonia_Endla_Nature_Reserve_07_Forest.jpg", credit: "Cayambe, CC BY-SA 4.0", title: "Spången genom skogen", text: "Tallar, mossa och en spång som leder någonstans fint." },
+  { moods: ["knuff", "trott"], commons: "2/21/D%C3%BClmen%2C_Wildpark_--_2015_--_8871-7.jpg", credit: "Dietmar Rabich, CC BY-SA 4.0", title: "Morgonpromenad", text: "Solen tittar fram mellan ekarna och daggen glittrar i gräset." },
+  { moods: ["skratta"], commons: "a/aa/Papageitaucher_Fratercula_arctica.jpg", credit: "Richard Bartz, CC BY-SA 3.0", title: "Lunnefågel", text: "Han har bestämt sig för att se allvarlig ut. Det går sådär." },
+  { moods: ["skratta"], commons: "f/f7/Northern_sea_otters_%28Enhydra_lutris_kenyoni%29_Tofino.jpg", credit: "Charles J. Sharp, CC BY-SA 4.0", title: "Havsuttrar", text: "Ett gäng uttrar som flyter runt och har det bra. Ingen av dem har en enda plan för dagen." },
+  { moods: ["skratta", "trott"], commons: "b/b4/Harbour_seal_breast_feeding_1150144.jpg", credit: "Nevit Dilmen, CC BY-SA 3.0", title: "Nöjd säl", text: "Ligga på en sten och vara helt tillfreds med livet. Inspiration." },
+  { moods: ["sommar"], commons: "9/91/Gotland_F%C3%A5r%C3%B6-Raukar_Gamlehamn.jpg", credit: "Jürgen Howaldt, CC BY-SA 2.0 de", title: "Raukarna på Fårö", text: "Kalkstensfigurer i vattenbrynet och Gotlandssol som aldrig tar slut." },
+  { moods: ["sommar", "trott"], commons: "7/71/People_in_hammocks_at_the_beach_of_the_Holbox_Island%2C_Mexico.jpg", credit: "Bruno Rijsman, CC BY-SA 2.0", title: "Hängmatta i solnedgången", text: "Ett ställe att hänga och ingenting annat att göra." },
+  { moods: ["sommar", "gratt"], commons: "b/bd/Positano_%28Italy%29_03.jpg", credit: "Bernard Gagnon, CC BY 4.0", title: "Positano", text: "Pastellhus som klättrar uppför klippan och ett hav som är för blått för att vara sant." },
+  { moods: ["sommar", "knuff"], commons: "8/8d/Bled_Lake_and_Bled_Castle%2C_Slovenia%2C_20240504_1052_8421.jpg", credit: "Jakub Hałun, CC BY 4.0", title: "Kanot på Bledsjön", text: "Turkost vatten, ett slott på klippan och Alperna i bakgrunden." },
 
   // ---- Notes ----
   { moods: ["trott"], note: "Du behöver inte göra något mer idag. Det räcker precis som det är." },
