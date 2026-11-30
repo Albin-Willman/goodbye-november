@@ -207,6 +207,7 @@ function pool(mood) { return CARDS.filter(c => mood === "alla" || c.moods.includ
 // A shuffled pile per mood: nothing repeats until the pile is used up. The pile remembers which
 // cards existed when it was dealt, so cards added later go straight to the top and show up soon.
 // Day/night cards stay in the pile and are just skipped while they don't fit the time of day.
+let lastShown = null;
 function draw(mood) {
   const all = pool(mood), allSet = new Set(all), key = "oppna-pile-" + mood;
   const saved = store.get(key, null) || { bag: [], known: [] };
