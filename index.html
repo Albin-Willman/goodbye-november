@@ -115,10 +115,6 @@
   .card .bigicon { font-size: 2.4rem; margin-top: 10px; }
   .card .credit { margin-top: 10px; font-size: .75rem; color: #999; }
   .card .credit a { color: inherit; }
-  .card .listen {
-    display: inline-block; margin-top: 14px; background: #1db954; color: #fff; text-decoration: none;
-    padding: 9px 16px; border-radius: 99px; font-weight: 600; font-size: .9rem;
-  }
   .card .actions { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 0 22px 18px; flex-wrap: wrap; }
   .btn {
     border: 0; border-radius: 99px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer;
@@ -202,7 +198,7 @@ function imgUrl(c, w) {
   if (/^https?:|\//.test(c.img) || /\.(jpe?g|png|webp|gif)$/i.test(c.img)) return c.img;
   return `https://images.unsplash.com/photo-${c.img}?w=${w}&q=80&auto=format&fit=crop`;
 }
-function kind(c) { return c.img || c.commons ? "photo" : c.song ? "song" : c.action ? "action" : "note"; }
+function kind(c) { return c.img || c.commons ? "photo" : c.action ? "action" : "note"; }
 
 // ---------- drawing cards: a shuffled "bag" per mood, so nothing repeats until all are seen ----------
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -252,11 +248,8 @@ function showCard(c, mood) {
     html = `<img onload="if (this.naturalHeight > this.naturalWidth) this.classList.add('tall')" src="${esc(imgUrl(c, 1400))}" alt="${esc(c.title)}"><div class="body"><div class="kicker">Öppna när ${esc(mood.label.replace("…", ""))}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p>${src}</div>`;
   } else if (k === "note") {
     html = `<div class="body"><div class="kicker">Öppna när ${esc(mood.label.replace("…", ""))}</div><div class="note-text">${esc(c.note)}</div>${c.from ? `<div class="from">– ${esc(c.from)}</div>` : ""}</div>`;
-  } else if (k === "action") {
-    html = `<div class="body"><div class="kicker">Gör så här</div><div class="bigicon">✧</div><h2>${esc(c.title || "En liten sak")}</h2><p style="font-size:1.15rem">${esc(c.action)}</p></div>`;
   } else {
-    const link = c.link || `https://open.spotify.com/search/${encodeURIComponent(c.song + " " + c.artist)}`;
-    html = `<div class="body"><div class="kicker">Sätt på den här</div><div class="bigicon">♫</div><h2>${esc(c.song)}</h2><p><strong>${esc(c.artist)}</strong>${c.text ? "<br>" + esc(c.text) : ""}</p><a class="listen" target="_blank" rel="noopener" href="${esc(link)}">Lyssna</a></div>`;
+    html = `<div class="body"><div class="kicker">Gör så här</div><div class="bigicon">✧</div><h2>${esc(c.title || "En liten sak")}</h2><p style="font-size:1.15rem">${esc(c.action)}</p></div>`;
   }
   const fav = favs.has(c.id);
   $("overlayContent").innerHTML = `<div class="card">${html}
@@ -272,8 +265,8 @@ function showCard(c, mood) {
 
 function showSaved() {
   const items = [...favs].map(id => byId[id]).filter(Boolean);
-  const icon = c => ({ note: "✉", action: "✧", song: "♫" }[kind(c)]);
-  const name = c => c.title || c.song || (c.note || "").slice(0, 60) + ((c.note || "").length > 60 ? "…" : "");
+  const icon = c => ({ note: "✉", action: "✧" }[kind(c)]);
+  const name = c => c.title || (c.note || "").slice(0, 60) + ((c.note || "").length > 60 ? "…" : "");
   $("overlayContent").innerHTML = `<div class="saved"><h2>Sparade</h2>${items.length
     ? `<ul>${items.map(c => `<li><button data-id="${c.id}"><span class="thumb" style="${kind(c) === "photo" ? `background-image:url('${esc(imgUrl(c, 400))}')` : ""}">${kind(c) === "photo" ? "" : icon(c)}</span><span>${esc(name(c))}</span></button></li>`).join("")}</ul>`
     : `<p class="empty">Inget sparat än. Tryck på ♡ på ett kort du gillar så hamnar det här.</p>`}</div>`;

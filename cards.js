@@ -8,8 +8,6 @@
 //            { moods: [...], commons: "<wikimedia path>", credit: "Name, licence", title, text }
 //    Note:   { moods: [...], note: "Text written to her", from: "optional signature" }
 //    Action: { moods: [...], action: "Something small to do right now", title: "optional" }
-//    Song:   { moods: [...], song: "Song title", artist: "Artist", text: "optional", link: "optional URL" }
-//            (without `link`, it opens a Spotify search for the song)
 //
 //  Your own photos: put the file next to index.html (e.g. photos/fika.jpg)
 //  and use  img: "photos/fika.jpg".
@@ -98,11 +96,4 @@ const CARDS = [
   { moods: ["gratt"], title: "Ljus", action: "Tänd ett ljus. Eller tre." },
   { moods: ["skratta"], title: "Dansa", action: "Sätt på en låt du inte kan låta bli att röra dig till och dansa i köket. Ingen tittar." },
   { moods: ["sommar"], title: "Planera", action: "Skriv ner en sak du ska göra nästa sommar. Lägg lappen någonstans där du ser den." },
-
-  // ---- Songs ----
-  { moods: ["sommar"], song: "Sol, vind och vatten", artist: "Ted Gärdestad", text: "Svensk sommar på tre och en halv minut." },
-  { moods: ["sommar", "skratta"], song: "Sommaren är kort", artist: "Tomas Ledin", text: "Och den kommer tillbaka. Det lovar han." },
-  { moods: ["gratt", "knuff"], song: "Here Comes the Sun", artist: "The Beatles", text: "It's been a long cold lonely winter." },
-  { moods: ["skratta", "knuff"], song: "Walking on Sunshine", artist: "Katrina and the Waves", text: "Omöjlig att lyssna på med sur min." },
-  { moods: ["knuff"], song: "Känn ingen sorg för mig Göteborg", artist: "Håkan Hellström" },
 ];
