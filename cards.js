@@ -73,9 +73,9 @@ const CARDS = [
   { moods: ["sommar", "trott"], commons: "7/71/People_in_hammocks_at_the_beach_of_the_Holbox_Island%2C_Mexico.jpg", credit: "Bruno Rijsman, CC BY-SA 2.0", title: "Hängmatta i solnedgången", text: "Ett ställe att hänga och ingenting annat att göra." },
   { moods: ["sommar", "gratt"], commons: "b/bd/Positano_%28Italy%29_03.jpg", credit: "Bernard Gagnon, CC BY 4.0", title: "Positano", text: "Pastellhus som klättrar uppför klippan och ett hav som är för blått för att vara sant." },
   { moods: ["sommar", "knuff"], commons: "8/8d/Bled_Lake_and_Bled_Castle%2C_Slovenia%2C_20240504_1052_8421.jpg", credit: "Jakub Hałun, CC BY 4.0", title: "Kanot på Bledsjön", text: "Turkost vatten, ett slott på klippan och Alperna i bakgrunden." },
-
-  // ---- Own photos ----
-  { moods: ["skratta"], img: "photos/herrljunga-cider.jpg", title: "Ansvarig ciderflaska", text: "Skyll på flaskan." },
+  { moods: ["skratta", "knuff"], img: "photos/herrljunga-cider.jpg", title: "Ansvarig ciderflaska", text: "Skyll på flaskan." },
+  { moods: ["knuff", "sommar"], commons: "a/a5/Clarion_Hotel_Draken_July_2024_01.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Hotel Draken i kvällsljus", text: "Solen går ner och hela glasfasaden lyser i guld och blått. Göteborg från sin bästa sida." },
+  { moods: ["knuff", "sommar"], commons: "1/19/Clarion_hotel_Draken_June_2026_02.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Draken över hamnen", text: "Tornet som sticker upp över älven, knallblå himmel och Göteborg som glittrar nedanför." },
 
   // ---- Notes ----
   { moods: ["trott"], note: "Du behöver inte göra något mer idag. Det räcker precis som det är." },
@@ -84,16 +84,12 @@ const CARDS = [
   { moods: ["knuff"], note: "Du har tagit dig igenom varenda tung dag hittills. Alla. Det är ett ganska bra facit." },
   { moods: ["knuff"], note: "Det behöver inte bli bra. Det räcker att det blir gjort. Börja med det minsta lilla steget." },
   { moods: ["skratta"], note: "November är slut. Officiellt. Du vann." },
-  { moods: ["skratta"], note: "Fakta: en sengångare kan hålla andan längre än en delfin. Ingen vet varför den skulle behöva det." },
-  { moods: ["skratta", "gratt"], note: "Kom ihåg: grått väder är bara himlen som inte har bestämt sig för vilken färg den ska ha ännu." },
   { moods: ["sommar"], note: "Om ungefär sex månader är det midsommarafton. Sill, jordgubbar och en blomkrans som kliar lite." },
 
   // ---- Small actions ----
   { moods: ["gratt", "trott"], title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
   { moods: ["trott"], title: "Paus", action: "Gör en kopp te, sätt dig någonstans mjukt och gör ingenting förrän den är slut." },
   { moods: ["knuff"], title: "Ett litet steg", action: "Välj en sak du har skjutit upp och gör bara de första två minuterna av den." },
-  { moods: ["knuff", "skratta"], title: "Ring någon", action: "Skicka ett meddelande till någon du gillar och fråga hur de har det." },
   { moods: ["gratt"], title: "Ljus", action: "Tänd ett ljus. Eller tre." },
-  { moods: ["skratta"], title: "Dansa", action: "Sätt på en låt du inte kan låta bli att röra dig till och dansa i köket. Ingen tittar." },
   { moods: ["sommar"], title: "Planera", action: "Skriv ner en sak du ska göra nästa sommar. Lägg lappen någonstans där du ser den." },
 ];
