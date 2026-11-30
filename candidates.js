@@ -30,4 +30,9 @@ const CANDIDATES = [
   { moods: ["sommar", "gratt"], commons: "b/bd/Positano_%28Italy%29_03.jpg", credit: "Bernard Gagnon, CC BY 4.0", title: "Positano", text: "Pastellhus som klättrar uppför klippan och ett hav som är för blått för att vara sant." },
   { moods: ["sommar", "knuff"], commons: "8/8d/Bled_Lake_and_Bled_Castle%2C_Slovenia%2C_20240504_1052_8421.jpg", credit: "Jakub Hałun, CC BY 4.0", title: "Kanot på Bledsjön", text: "Turkost vatten, ett slott på klippan och Alperna i bakgrunden." },
   { moods: ["gratt", "knuff"], commons: "5/52/Hot_air_balloon_start_in_Cappadocia_2014.jpg", credit: "Wolfgang Moroder, CC BY-SA 3.0", title: "Ballonger över Kappadokien", text: "Hundratals luftballonger som stiger i soluppgången." },
+
+  // Hotel Draken, Göteborg
+  { moods: ["knuff", "sommar"], commons: "a/a5/Clarion_Hotel_Draken_July_2024_01.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Hotel Draken i kvällsljus", text: "Solen går ner och hela glasfasaden lyser i guld och blått. Göteborg från sin bästa sida." },
+  { moods: ["knuff", "sommar"], commons: "0/0b/Clarion_Hotel_Draken_July_2024_02.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Draken och spårvagnen", text: "Gyllene kvällsljus över Järntorget, en blå spårvagn som rullar förbi och tornet som reser sig över allt." },
+  { moods: ["knuff", "sommar"], commons: "1/19/Clarion_hotel_Draken_June_2026_02.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Draken över hamnen", text: "Tornet som sticker upp över älven, knallblå himmel och Göteborg som glittrar nedanför." },
 ];
