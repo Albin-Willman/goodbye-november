@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kurera bilder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Hidden curation page: not linked from anywhere. Changes are kept in this browser only
+     until you export them and paste the result into cards.js. */
+  :root {
+    --bg: #1d222b; --panel: #2a313d; --line: rgba(255,255,255,.12);
+    --ink: #f3efe6; --muted: #aab2c0; --accent: #ffcf6e;
+    --paper: #f7f3ea; --keep: #6fbf73; --maybe: #e6b84a; --drop: #d0604f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow-x: hidden; }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-family: Fraunces, Georgia, serif; margin: 0 0 4px; font-size: 2.2rem; }
+  .lead { color: var(--muted); margin: 0 0 18px; max-width: 46em; line-height: 1.5; }
+  button, input, textarea { font: inherit; color: inherit; }
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 7px 14px; cursor: pointer; font-size: .9rem; }
+  .btn:hover { border-color: rgba(255,255,255,.3); }
+  .btn.primary { background: var(--accent); color: #2b2416; border-color: var(--accent); font-weight: 600; }
+  .btn.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .bar .spacer { flex: 1; }
+  .balance { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .balance span { background: var(--panel); border-radius: 8px; padding: 6px 10px; font-size: .85rem; color: var(--muted); }
+  .balance b { color: var(--ink); }
+  .balance .low b { color: var(--drop); }
+
+  /* add form */
+  .add { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 20px; display: none; }
+  .add.show { display: block; }
+  .add .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .add input[type=text], .add textarea { flex: 1; min-width: 0; width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+  .add textarea { min-height: 60px; resize: vertical; }
+  .add .hint { color: var(--muted); font-size: .8rem; margin: 6px 0 0; line-height: 1.5; }
+  .add .hint code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  .add .found { display: none; grid-template-columns: 260px 1fr; gap: 14px; margin-top: 14px; }
+  .add .found.show { display: grid; }
+  .add .found img { width: 100%; border-radius: 8px; aspect-ratio: 4/3; object-fit: cover; background: #111; }
+  .add .found .fields { display: grid; gap: 8px; align-content: start; }
+  .add .err { color: var(--drop); font-size: .85rem; margin-top: 8px; }
+  @media (max-width: 640px) { .add .found { grid-template-columns: 1fr; } }
+
+  /* grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .tile { background: var(--panel); border: 2px solid transparent; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .tile.maybe { border-color: var(--maybe); }
+  .tile.drop { opacity: .38; }
+  .tile.new { border-color: var(--accent); }
+  .tile .pic { position: relative; aspect-ratio: 4/3; background: #111 center/cover; cursor: zoom-in; border: 0; padding: 0; width: 100%; display: block; }
+  .tile .pic .badge { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.6); border-radius: 6px; padding: 2px 7px; font-size: .72rem; }
+  .tile .info { padding: 10px 12px 12px; display: grid; gap: 6px; flex: 1; }
+  .tile .t { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1.1rem; outline: none; border-radius: 4px; }
+  .tile .d { font-size: .85rem; color: var(--muted); line-height: 1.45; outline: none; border-radius: 4px; }
+  .tile [contenteditable]:focus { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
+  .tile .credit { font-size: .72rem; color: #7d8696; }
+  .moods { display: flex; flex-wrap: wrap; gap: 5px; }
+  .moods button { border: 1px solid var(--line); background: none; border-radius: 99px; padding: 2px 9px; font-size: .78rem; cursor: pointer; color: var(--muted); }
+  .moods button.on { background: var(--accent); border-color: var(--accent); color: #2b2416; }
+  .verdict { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .verdict button { flex: 1; border: 1px solid var(--line); background: none; border-radius: 8px; padding: 6px; cursor: pointer; font-size: .82rem; color: var(--muted); }
+  .verdict button.on[data-v=keep] { background: var(--keep); border-color: var(--keep); color: #10240f; }
+  .verdict button.on[data-v=maybe] { background: var(--maybe); border-color: var(--maybe); color: #2b2416; }
+  .verdict button.on[data-v=drop] { background: var(--drop); border-color: var(--drop); color: #fff; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; grid-column: 1 / -1; }
+
+  /* overlays: card preview + export */
+  .overlay { position: fixed; inset: 0; z-index: 20; display: none; place-items: center; padding: 16px; background: rgba(10,12,16,.85); backdrop-filter: blur(6px); overflow-y: auto; }
+  .overlay.show { display: grid; }
+  .close { position: fixed; top: 14px; right: 16px; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 42px; height: 42px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; z-index: 21; }
+  .nav { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.14); color: #fff; border: 0; width: 42px; height: 42px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; z-index: 21; }
+  .nav.prev { left: 12px; } .nav.next { right: 12px; }
+  .card { width: 100%; max-width: 720px; background: var(--paper); color: #2b2b2b; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+  .card img { display: block; width: 100%; max-height: 62vh; object-fit: cover; background: #ddd; }
+  .card .body { padding: 18px 22px 20px; }
+  .card .kicker { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: #8a7b5a; }
+  .card h2 { font-family: Fraunces, Georgia, serif; margin: 4px 0 8px; font-size: 1.6rem; }
+  .card p { margin: 0; line-height: 1.55; color: #4a4a4a; }
+  .card .credit { margin-top: 10px; font-size: .75rem; color: #999; }
+  .phone { display: block; margin: 12px auto 0; color: var(--muted); font-size: .8rem; text-align: center; }
+  .export { width: 100%; max-width: 900px; background: var(--panel); border-radius: 14px; padding: 18px; }
+  .export h2 { margin: 0 0 6px; font-family: Fraunces, Georgia, serif; }
+  .export p { color: var(--muted); margin: 0 0 10px; font-size: .9rem; line-height: 1.5; }
+  .export ul { color: var(--muted); font-size: .85rem; margin: 0 0 12px; padding-left: 18px; }
+  .export textarea { width: 100%; height: 50vh; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: .78rem/1.5 ui-monospace, monospace; white-space: pre; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kurera bilder</h1>
+  <p class="lead">Dold sida för att gå igenom bilderna i <code>cards.js</code>. Markera vad som ska bort, ändra stämningar och texter (klicka på texten), och testa nya bilder. Allt sparas bara i den här webbläsaren tills du trycker <b>Exportera</b>.</p>
+
+  <div class="bar">
+    <button class="btn primary" id="addToggle">+ Testa ny bild</button>
+    <span class="spacer"></span>
+    <button class="btn" id="exportBtn">Exportera</button>
+    <button class="btn" id="resetBtn">Återställ</button>
+  </div>
+
+  <div class="add" id="add">
+    <div class="row">
+      <input type="text" id="addUrl" placeholder="Klistra in bildlänk…">
+      <button class="btn primary" id="addFetch">Hämta</button>
+    </div>
+    <p class="hint">Fungerar med Wikimedia Commons / Wikipedia-fil (<code>commons.wikimedia.org/wiki/File:…</code>, <code>sv.wikipedia.org/wiki/Fil:…</code>), Unsplash-bildadress (högerklicka på bilden → <i>Kopiera bildadress</i>, <code>images.unsplash.com/photo-…</code>), eller valfri direktlänk till en bild.</p>
+    <div class="err" id="addErr"></div>
+    <div class="found" id="found">
+      <img id="foundImg" alt="">
+      <div class="fields">
+        <input type="text" id="foundTitle" placeholder="Rubrik">
+        <textarea id="foundText" placeholder="Text"></textarea>
+        <div class="moods" id="foundMoods"></div>
+        <div class="credit" id="foundCredit" style="color:var(--muted);font-size:.8rem"></div>
+        <div><button class="btn primary" id="foundAdd">Lägg till som kandidat</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar" id="filters"></div>
+  <div class="balance" id="balance"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="overlay" id="overlay">
+  <button class="close" id="closeBtn" aria-label="Stäng">×</button>
+  <button class="nav prev" id="prevBtn" aria-label="Föregående">‹</button>
+  <button class="nav next" id="nextBtn" aria-label="Nästa">›</button>
+  <div id="overlayContent"></div>
+</div>
+
+<script src="cards.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const KEY = "oppna-kurera";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const state = Object.assign({ edits: {}, added: [] }, load());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+// Same id and URL rules as index.html
+function cardId(c) {
+  const s = JSON.stringify([c.img, c.commons, c.note, c.action, c.song, c.title]);
+  let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return "c" + (h >>> 0).toString(36);
+}
+function imgUrl(c, w) {
+  if (c.commons) {
+    const cw = w <= 500 ? 500 : 1280;
+    return `https://upload.wikimedia.org/wikipedia/commons/thumb/${c.commons}/${cw}px-${c.commons.split("/").pop()}`;
+  }
+  if (/^https?:|\//.test(c.img) || /\.(jpe?g|png|webp|gif)$/i.test(c.img)) return c.img;
+  return `https://images.unsplash.com/photo-${c.img}?w=${w}&q=80&auto=format&fit=crop`;
+}
+const isPhoto = c => c.img || c.commons;
+const SHORT = { trott: "trött", gratt: "grått", sommar: "sommar", skratta: "skratta", knuff: "knuff" };
+const moodLabel = id => (MOODS.find(m => m.id === id) || {}).label || id;
+
+// Original photos (ids from the untouched content) + locally added candidates
+const originals = CARDS.filter(isPhoto).map(c => ({ ...c, id: cardId(c) }));
+function photos() {
+  const list = originals.map(c => ({ ...c, ...(state.edits[c.id] || {}), id: c.id, isNew: false }));
+  return list.concat(state.added.map(c => ({ ...c, isNew: true })));
+}
+function edit(id, patch) {
+  const a = state.added.find(c => c.id === id);
+  if (a) Object.assign(a, patch); else state.edits[id] = { ...(state.edits[id] || {}), ...patch };
+  save();
+}
+const verdictOf = c => c.verdict || "keep";
+
+// ---------- filters + balance ----------
+let filter = "alla";
+const FILTERS = [["alla", "Alla"], ...MOODS.map(m => [m.id, m.icon + " " + m.label.replace("…", "")]), ["maybe", "Kanske"], ["drop", "Ta bort"], ["new", "Nya"]];
+function renderFilters() {
+  $("filters").innerHTML = FILTERS.map(([id, l]) => `<button class="btn ${filter === id ? "on" : ""}" data-f="${id}">${esc(l)}</button>`).join("");
+}
+$("filters").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } };
+function renderBalance(list) {
+  const kept = list.filter(c => verdictOf(c) !== "drop");
+  const n = id => kept.filter(c => c.moods.includes(id)).length;
+  $("balance").innerHTML = `<span>Bilder kvar: <b>${kept.length}</b> av ${list.length}</span>` +
+    MOODS.map(m => `<span class="${n(m.id) < 4 ? "low" : ""}">${m.icon} ${esc(m.label.replace("…", ""))}: <b>${n(m.id)}</b></span>`).join("");
+}
+
+// ---------- grid ----------
+let shown = [];
+function render() {
+  renderFilters();
+  const all = photos();
+  renderBalance(all);
+  shown = all.filter(c =>
+    filter === "alla" ? true :
+    filter === "maybe" || filter === "drop" ? verdictOf(c) === filter :
+    filter === "new" ? c.isNew : c.moods.includes(filter));
+  $("grid").innerHTML = shown.length ? shown.map(tile).join("") : `<div class="empty">Inga bilder här.</div>`;
+}
+function tile(c, i) {
+  const v = verdictOf(c);
+  return `<div class="tile ${v} ${c.isNew ? "new" : ""}" data-id="${c.id}">
+    <button class="pic" data-i="${i}" style="background-image:url('${esc(imgUrl(c, 500))}')">${c.isNew ? '<span class="badge">Ny</span>' : ""}</button>
+    <div class="info">
+      <div class="t" contenteditable="plaintext-only" data-field="title">${esc(c.title)}</div>
+      <div class="d" contenteditable="plaintext-only" data-field="text">${esc(c.text)}</div>
+      ${c.credit ? `<div class="credit">${esc(c.credit)}</div>` : ""}
+      <div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
+      <div class="verdict">
+        <button data-v="keep" class="${v === "keep" ? "on" : ""}">✓ Behåll</button>
+        <button data-v="maybe" class="${v === "maybe" ? "on" : ""}">? Kanske</button>
+        <button data-v="drop" class="${v === "drop" ? "on" : ""}">✕ ${c.isNew ? "Släng" : "Ta bort"}</button>
+      </div>
+    </div></div>`;
+}
+$("grid").onclick = e => {
+  const t = e.target.closest(".tile"); if (!t) return;
+  const id = t.dataset.id, c = photos().find(x => x.id === id);
+  const pic = e.target.closest(".pic");
+  if (pic) return preview(+pic.dataset.i);
+  const mb = e.target.closest("[data-mood]");
+  if (mb) {
+    const m = mb.dataset.mood;
+    const moods = c.moods.includes(m) ? c.moods.filter(x => x !== m) : MOODS.map(x => x.id).filter(x => x === m || c.moods.includes(x));
+    if (!moods.length) return; // a card needs at least one mood
+    edit(id, { moods }); return render();
+  }
+  const vb = e.target.closest("[data-v]");
+  if (vb) {
+    if (c.isNew && vb.dataset.v === "drop") { state.added = state.added.filter(x => x.id !== id); save(); return render(); }
+    edit(id, { verdict: vb.dataset.v }); render();
+  }
+};
+$("grid").addEventListener("focusout", e => {
+  const f = e.target.dataset && e.target.dataset.field; if (!f) return;
+  const id = e.target.closest(".tile").dataset.id;
+  const val = e.target.innerText.trim();
+  const c = photos().find(x => x.id === id);
+  if (val !== c[f]) edit(id, { [f]: val });
+});
+$("grid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.field === "title") { e.preventDefault(); e.target.blur(); } });
+
+// ---------- preview, looks like the real card ----------
+let cur = 0;
+function preview(i) {
+  cur = (i + shown.length) % shown.length;
+  const c = shown[cur];
+  const credit = c.commons ? `<div class="credit">Foto: ${esc(c.credit)} · Wikimedia Commons</div>` : /^\d/.test(c.img) && !c.img.includes(".") ? `<div class="credit">Foto från Unsplash</div>` : "";
+  $("overlayContent").innerHTML = `<div class="card"><img src="${esc(imgUrl(c, 1400))}" alt=""><div class="body"><div class="kicker">Öppna när ${esc(moodLabel(c.moods[0]).replace("…", ""))}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p>${credit}</div></div><span class="phone">${cur + 1} / ${shown.length} · ← → för att bläddra</span>`;
+  ["prevBtn", "nextBtn"].forEach(b => $(b).style.display = "");
+  $("overlay").classList.add("show");
+}
+function closeOverlay() { $("overlay").classList.remove("show"); }
+$("closeBtn").onclick = closeOverlay;
+$("prevBtn").onclick = () => preview(cur - 1);
+$("nextBtn").onclick = () => preview(cur + 1);
+$("overlay").onclick = e => { if (e.target === $("overlay")) closeOverlay(); };
+document.addEventListener("keydown", e => {
+  if (!$("overlay").classList.contains("show")) return;
+  if (e.key === "Escape") closeOverlay();
+  if ($("prevBtn").style.display === "none") return;
+  if (e.key === "ArrowLeft") preview(cur - 1);
+  if (e.key === "ArrowRight") preview(cur + 1);
+});
+
+// ---------- add a candidate ----------
+let candidate = null;
+$("addToggle").onclick = () => { $("add").classList.toggle("show"); $("addUrl").focus(); };
+$("foundMoods").innerHTML = MOODS.map(m => `<button data-mood="${m.id}">${m.icon} ${esc(m.label.replace("…", ""))}</button>`).join("");
+$("foundMoods").onclick = e => { const b = e.target.closest("[data-mood]"); if (b) b.classList.toggle("on"); };
+$("addUrl").addEventListener("keydown", e => { if (e.key === "Enter") $("addFetch").click(); });
+const stripHtml = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.trim().replace(/\s+/g, " "); };
+
+async function resolve(url) {
+  url = url.trim();
+  const un = url.match(/photo-(\d+-[0-9a-f]+)/) || url.match(/^(\d{10,}-[0-9a-f]{6,})$/);
+  if (un) return { img: un[1] };
+  if (/unsplash\.com\/photos\//.test(url)) throw new Error("Det där är Unsplash-sidan, inte bilden. Högerklicka på bilden och välj Kopiera bildadress.");
+  let file = null;
+  const page = url.match(/\/wiki\/(?:File|Fil|Datei|Fichier|Bild):([^?#]+)/i) || url.match(/[?&#]title=(?:File|Fil):([^&#]+)/i) || url.match(/#\/media\/(?:File|Fil):([^?#]+)/i);
+  if (page) file = decodeURIComponent(page[1]);
+  const up = url.match(/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/);
+  if (up) file = decodeURIComponent(up[1]);
+  if (file) {
+    const api = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&titles=File:${encodeURIComponent(file.replace(/_/g, " "))}`;
+    const j = await (await fetch(api)).json();
+    const p = Object.values(j.query.pages)[0];
+    if (!p.imageinfo) throw new Error("Hittade inte filen på Wikimedia Commons. (Filer som bara finns på svenska Wikipedia går inte att använda så här.)");
+    const info = p.imageinfo[0], meta = info.extmetadata || {};
+    const commons = info.url.split("?")[0].split("/wikipedia/commons/")[1];
+    const artist = stripHtml(meta.Artist && meta.Artist.value), lic = meta.LicenseShortName && meta.LicenseShortName.value;
+    return { commons, credit: [artist, lic].filter(Boolean).join(", "), title: stripHtml(meta.ObjectName && meta.ObjectName.value) };
+  }
+  if (/^https?:\/\//.test(url)) return { img: url };
+  throw new Error("Känner inte igen länken.");
+}
+$("addFetch").onclick = async () => {
+  $("addErr").textContent = ""; $("found").classList.remove("show");
+  try {
+    const r = await resolve($("addUrl").value);
+    candidate = r;
+    $("foundImg").src = imgUrl(r, 500);
+    $("foundTitle").value = ""; $("foundText").value = "";
+    $("foundTitle").placeholder = r.title ? `Rubrik (filen heter: ${r.title})` : "Rubrik";
+    $("foundCredit").textContent = r.commons ? `Foto: ${r.credit || "okänd, fyll i i cards.js"}` : r.img && !r.img.startsWith("http") ? "Unsplash" : "Egen länk, kontrollera att du får använda bilden";
+    $("foundMoods").querySelectorAll("button").forEach(b => b.classList.remove("on"));
+    $("found").classList.add("show");
+    $("foundImg").onerror = () => { $("addErr").textContent = "Bilden gick inte att ladda."; };
+  } catch (err) { $("addErr").textContent = err.message || "Något gick fel."; }
+};
+$("foundAdd").onclick = () => {
+  const moods = [...$("foundMoods").querySelectorAll(".on")].map(b => b.dataset.mood);
+  if (!moods.length) { $("addErr").textContent = "Välj minst en stämning."; return; }
+  const c = { moods, ...(candidate.commons ? { commons: candidate.commons, credit: candidate.credit } : { img: candidate.img }), title: $("foundTitle").value.trim() || "Utan rubrik", text: $("foundText").value.trim() };
+  c.id = "n" + Date.now().toString(36);
+  state.added.push(c); save();
+  $("found").classList.remove("show"); $("addUrl").value = ""; $("addErr").textContent = "";
+  filter = "new"; render();
+};
+
+// ---------- export ----------
+function line(c) {
+  const src = c.commons ? `commons: ${JSON.stringify(c.commons)}, credit: ${JSON.stringify(c.credit || "")}` : `img: ${JSON.stringify(c.img)}`;
+  return `  { moods: [${c.moods.map(m => JSON.stringify(m)).join(", ")}], ${src}, title: ${JSON.stringify(c.title)}, text: ${JSON.stringify(c.text)} },`;
+}
+$("exportBtn").onclick = () => {
+  const all = photos();
+  const kept = all.filter(c => verdictOf(c) !== "drop");
+  const changes = [];
+  all.forEach(c => {
+    const o = originals.find(x => x.id === c.id);
+    if (c.isNew) changes.push(`Ny: ${c.title}`);
+    else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${o.title}`);
+    else {
+      if (c.title !== o.title) changes.push(`Ny rubrik: ${o.title} → ${c.title}`);
+      if (c.text !== o.text) changes.push(`Ny text: ${c.title}`);
+      if (c.moods.join() !== o.moods.join()) changes.push(`Stämningar: ${c.title} (${c.moods.join(", ")})`);
+    }
+  });
+  const maybes = kept.filter(c => verdictOf(c) === "maybe").map(c => c.title);
+  const code = "  // ---- Photos ----\n" + kept.map(line).join("\n");
+  $("overlayContent").innerHTML = `<div class="export">
+    <h2>Exportera</h2>
+    <p>Ersätt bildraderna i <code>cards.js</code> (allt under <code>// ---- Photos …</code> fram till <code>// ---- Notes ----</code>) med texten nedan. Eller klistra in den till Claude.</p>
+    <ul>${changes.length ? changes.map(x => `<li>${esc(x)}</li>`).join("") : "<li>Inga ändringar än.</li>"}${maybes.length ? `<li>Fortfarande ”kanske” (följer med): ${esc(maybes.join(", "))}</li>` : ""}</ul>
+    <textarea readonly id="exportText">${esc(code)}</textarea>
+    <div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="copyBtn">Kopiera</button></div></div>`;
+  ["prevBtn", "nextBtn"].forEach(b => $(b).style.display = "none");
+  $("overlay").classList.add("show");
+  $("copyBtn").onclick = async () => {
+    try { await navigator.clipboard.writeText(code); } catch { $("exportText").select(); document.execCommand("copy"); }
+    $("copyBtn").textContent = "Kopierat ✓";
+  };
+};
+$("resetBtn").onclick = () => {
+  if (!confirm("Glöm alla markeringar, ändringar och nya kandidater i den här webbläsaren?")) return;
+  state.edits = {}; state.added = []; save(); filter = "alla"; render();
+};
+
+render();
+</script>
+</body>
+</html>
