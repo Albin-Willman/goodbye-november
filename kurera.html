@@ -55,6 +55,8 @@
   .tile.maybe { border-color: var(--maybe); }
   .tile.drop { opacity: .38; }
   .tile.new { border-color: var(--accent); }
+  .tile.new.keep { border-color: var(--keep); }
+  .tile.new.drop { border-color: transparent; }
   .tile .pic { position: relative; aspect-ratio: 4/3; background: #111 center/cover; cursor: zoom-in; border: 0; padding: 0; width: 100%; display: block; }
   .tile .pic .badge { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.6); border-radius: 6px; padding: 2px 7px; font-size: .72rem; }
   .tile .info { padding: 10px 12px 12px; display: grid; gap: 6px; flex: 1; }
@@ -137,6 +139,7 @@
 </div>
 
 <script src="cards.js"></script>
+<script src="candidates.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -165,28 +168,34 @@ const moodLabel = id => (MOODS.find(m => m.id === id) || {}).label || id;
 
 // Original photos (ids from the untouched content) + locally added candidates
 const originals = CARDS.filter(isPhoto).map(c => ({ ...c, id: cardId(c) }));
+const known = new Set(originals.map(c => c.id));
+const suggestions = (typeof CANDIDATES === "undefined" ? [] : CANDIDATES).map(c => ({ ...c, id: cardId(c) })).filter(c => !known.has(c.id));
 function photos() {
-  const list = originals.map(c => ({ ...c, ...(state.edits[c.id] || {}), id: c.id, isNew: false }));
-  return list.concat(state.added.map(c => ({ ...c, isNew: true })));
+  const withEdits = (c, extra) => ({ ...c, ...(state.edits[c.id] || {}), id: c.id, ...extra });
+  return originals.map(c => withEdits(c, { isNew: false }))
+    .concat(suggestions.map(c => withEdits(c, { isNew: false, isSuggestion: true })))
+    .concat(state.added.map(c => ({ ...c, isNew: true })));
 }
 function edit(id, patch) {
   const a = state.added.find(c => c.id === id);
   if (a) Object.assign(a, patch); else state.edits[id] = { ...(state.edits[id] || {}), ...patch };
   save();
 }
-const verdictOf = c => c.verdict || "keep";
+const verdictOf = c => c.verdict || (c.isSuggestion ? "pending" : "keep");
+const inSite = c => ["keep", "maybe"].includes(verdictOf(c)); // what the export will contain
 
 // ---------- filters + balance ----------
 let filter = "alla";
-const FILTERS = [["alla", "Alla"], ...MOODS.map(m => [m.id, m.icon + " " + m.label.replace("…", "")]), ["maybe", "Kanske"], ["drop", "Ta bort"], ["new", "Nya"]];
+const FILTERS = [["alla", "Alla"], ...MOODS.map(m => [m.id, m.icon + " " + m.label.replace("…", "")]), ["maybe", "Kanske"], ["drop", "Ta bort"], ["forslag", "Förslag"], ["pending", "Ej bedömda"], ["new", "Egna nya"]];
 function renderFilters() {
   $("filters").innerHTML = FILTERS.map(([id, l]) => `<button class="btn ${filter === id ? "on" : ""}" data-f="${id}">${esc(l)}</button>`).join("");
 }
 $("filters").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } };
 function renderBalance(list) {
-  const kept = list.filter(c => verdictOf(c) !== "drop");
+  const kept = list.filter(inSite);
   const n = id => kept.filter(c => c.moods.includes(id)).length;
-  $("balance").innerHTML = `<span>Bilder kvar: <b>${kept.length}</b> av ${list.length}</span>` +
+  const pending = list.filter(c => verdictOf(c) === "pending").length;
+  $("balance").innerHTML = `<span>Med på sidan: <b>${kept.length}</b></span>${pending ? `<span>Förslag kvar att bedöma: <b>${pending}</b></span>` : ""}` +
     MOODS.map(m => `<span class="${n(m.id) < 4 ? "low" : ""}">${m.icon} ${esc(m.label.replace("…", ""))}: <b>${n(m.id)}</b></span>`).join("");
 }
 
@@ -198,23 +207,25 @@ function render() {
   renderBalance(all);
   shown = all.filter(c =>
     filter === "alla" ? true :
-    filter === "maybe" || filter === "drop" ? verdictOf(c) === filter :
+    filter === "maybe" || filter === "drop" || filter === "pending" ? verdictOf(c) === filter :
+    filter === "forslag" ? c.isSuggestion :
     filter === "new" ? c.isNew : c.moods.includes(filter));
   $("grid").innerHTML = shown.length ? shown.map(tile).join("") : `<div class="empty">Inga bilder här.</div>`;
 }
 function tile(c, i) {
   const v = verdictOf(c);
-  return `<div class="tile ${v} ${c.isNew ? "new" : ""}" data-id="${c.id}">
-    <button class="pic" data-i="${i}" style="background-image:url('${esc(imgUrl(c, 500))}')">${c.isNew ? '<span class="badge">Ny</span>' : ""}</button>
+  const badge = c.isNew ? "Egen ny" : c.isSuggestion ? "Förslag" : "";
+  return `<div class="tile ${v} ${c.isNew || c.isSuggestion ? "new" : ""}" data-id="${c.id}">
+    <button class="pic" data-i="${i}" style="background-image:url('${esc(imgUrl(c, 500))}')">${badge ? `<span class="badge">${badge}</span>` : ""}</button>
     <div class="info">
       <div class="t" contenteditable="plaintext-only" data-field="title">${esc(c.title)}</div>
       <div class="d" contenteditable="plaintext-only" data-field="text">${esc(c.text)}</div>
       ${c.credit ? `<div class="credit">${esc(c.credit)}</div>` : ""}
       <div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
       <div class="verdict">
-        <button data-v="keep" class="${v === "keep" ? "on" : ""}">✓ Behåll</button>
+        <button data-v="keep" class="${v === "keep" ? "on" : ""}">✓ ${c.isSuggestion ? "Ta med" : "Behåll"}</button>
         <button data-v="maybe" class="${v === "maybe" ? "on" : ""}">? Kanske</button>
-        <button data-v="drop" class="${v === "drop" ? "on" : ""}">✕ ${c.isNew ? "Släng" : "Ta bort"}</button>
+        <button data-v="drop" class="${v === "drop" ? "on" : ""}">✕ ${c.isNew ? "Släng" : c.isSuggestion ? "Nej" : "Ta bort"}</button>
       </div>
     </div></div>`;
 }
@@ -330,11 +341,12 @@ function line(c) {
 }
 $("exportBtn").onclick = () => {
   const all = photos();
-  const kept = all.filter(c => verdictOf(c) !== "drop");
+  const kept = all.filter(inSite);
   const changes = [];
   all.forEach(c => {
     const o = originals.find(x => x.id === c.id);
     if (c.isNew) changes.push(`Ny: ${c.title}`);
+    else if (c.isSuggestion) { if (inSite(c)) changes.push(`Nytt förslag med: ${c.title}`); }
     else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${o.title}`);
     else {
       if (c.title !== o.title) changes.push(`Ny rubrik: ${o.title} → ${c.title}`);
