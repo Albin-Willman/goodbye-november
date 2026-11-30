@@ -9,6 +9,9 @@
 //    Note:   { moods: [...], note: "Text written to her", from: "optional signature" }
 //    Action: { moods: [...], action: "Something small to do right now", title: "optional" }
 //
+//  Optional on any card:  when: "day"  or  when: "night"  (only drawn while the
+//  sun is up / down in Göteborg). Good for things like "go out in the daylight".
+//
 //  Your own photos: put the file next to index.html (e.g. photos/fika.jpg)
 //  and use  img: "photos/fika.jpg".
 // ============================================================================
@@ -87,9 +90,10 @@ const CARDS = [
   { moods: ["sommar"], note: "Om ungefär sex månader är det midsommarafton. Sill, jordgubbar och en blomkrans som kliar lite." },
 
   // ---- Small actions ----
-  { moods: ["gratt", "trott"], title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
+  { moods: ["gratt", "trott"], when: "day", title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
   { moods: ["trott"], title: "Paus", action: "Gör en kopp te, sätt dig någonstans mjukt och gör ingenting förrän den är slut." },
   { moods: ["knuff"], title: "Ett litet steg", action: "Välj en sak du har skjutit upp och gör bara de första två minuterna av den." },
   { moods: ["gratt"], title: "Ljus", action: "Tänd ett ljus. Eller tre." },
+  { moods: ["gratt", "trott"], when: "night", title: "Nattpromenad", action: "Ta en kvällspromenad. Tysta gator, gatlyktor och kall frisk luft. Inget mål, bara ut." },
   { moods: ["sommar"], title: "Planera", action: "Skriv ner en sak du ska göra nästa sommar. Lägg lappen någonstans där du ser den." },
 ];

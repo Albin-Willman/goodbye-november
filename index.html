@@ -173,7 +173,7 @@
 <script src="cards.js"></script>
 <script>
 // Latitude used for the daylight line (Göteborg). Stockholm ≈ 59.3.
-const LATITUDE = 57.7;
+const LATITUDE = 57.7, LONGITUDE = 11.97; // Göteborg
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
@@ -202,7 +202,7 @@ function kind(c) { return c.img || c.commons ? "photo" : c.action ? "action" : "
 
 // ---------- drawing cards: a shuffled "bag" per mood, so nothing repeats until all are seen ----------
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function pool(mood) { return CARDS.filter(c => mood === "alla" || c.moods.includes(mood)).map(c => c.id); }
+function pool(mood) { return CARDS.filter(c => (mood === "alla" || c.moods.includes(mood)) && fitsNow(c)).map(c => c.id); }
 let lastShown = null;
 function draw(mood) {
   const valid = new Set(pool(mood));
@@ -283,13 +283,28 @@ $("overlay").addEventListener("click", e => { if (e.target === $("overlay")) clo
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlay(); });
 
 // ---------- daylight ----------
-function dayLengthMinutes(date) {
-  // Sun's declination from its ecliptic longitude (accurate to a minute or so)
-  const rad = Math.PI / 180;
+const rad = Math.PI / 180;
+function sun(date) {
+  // Sun's position from its ecliptic longitude (accurate to a minute or so)
   const d = date / 864e5 - 10957.5; // days since J2000
   const g = (357.529 + 0.98560028 * d) * rad;
   const L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;
-  const decl = Math.asin(Math.sin(23.439 * rad) * Math.sin(L));
+  const eps = 23.439 * rad;
+  return { d, decl: Math.asin(Math.sin(eps) * Math.sin(L)), ra: Math.atan2(Math.cos(eps) * Math.sin(L), Math.cos(L)) };
+}
+// Is the sun above the horizon in Göteborg right now? (?sol=uppe / ?sol=nere overrides, for testing)
+function sunIsUp(date = new Date()) {
+  const o = new URLSearchParams(location.search).get("sol");
+  if (o) return o === "uppe";
+  const { d, decl, ra } = sun(date), lat = LATITUDE * rad;
+  const ha = (280.46061837 + 360.98564736629 * d + LONGITUDE) * rad - ra; // local sidereal time minus right ascension
+  const alt = Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha));
+  return alt > -0.833 * rad;
+}
+// Cards can say when they make sense: when: "day" or when: "night"
+const fitsNow = c => !c.when || (c.when === "day") === sunIsUp();
+function dayLengthMinutes(date) {
+  const { decl } = sun(date);
   const lat = LATITUDE * rad;
   const cosH = (Math.sin(-0.833 * rad) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
   const H = Math.acos(Math.max(-1, Math.min(1, cosH)));

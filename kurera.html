@@ -81,6 +81,7 @@
   .tile .credit { font-size: .72rem; color: #7d8696; }
   .moods { display: flex; flex-wrap: wrap; gap: 5px; }
   .moods button { border: 1px solid var(--line); background: none; border-radius: 99px; padding: 2px 9px; font-size: .78rem; cursor: pointer; color: var(--muted); }
+  .moods.when span { font-size: .75rem; color: var(--muted); align-self: center; }
   .moods button.on { background: var(--accent); border-color: var(--accent); color: #2b2416; }
   .verdict { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
   .verdict button { flex: 1; border: 1px solid var(--line); background: none; border-radius: 8px; padding: 6px; cursor: pointer; font-size: .82rem; color: var(--muted); }
@@ -277,8 +278,10 @@ function tile(c, i) {
       ${moodAndVerdict(c, v)}
     </div></div>`;
 }
+const WHEN = [["", "Alltid"], ["day", "☀ Dag"], ["night", "☾ Natt"]];
 function moodAndVerdict(c, v) {
-  return `<div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
+  return `<div class="moods when"><span>När:</span>${WHEN.map(([w, l]) => `<button class="${(c.when || "") === w ? "on" : ""}" data-when="${w}">${l}</button>`).join("")}</div>
+      <div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
       <div class="verdict">
         <button data-v="keep" class="${v === "keep" ? "on" : ""}">✓ ${c.isSuggestion ? "Ta med" : "Behåll"}</button>
         <button data-v="maybe" class="${v === "maybe" ? "on" : ""}">? Kanske</button>
@@ -290,6 +293,8 @@ $("grid").onclick = e => {
   const id = t.dataset.id, c = cards().find(x => x.id === id);
   const pic = e.target.closest("[data-i]");
   if (pic) return preview(+pic.dataset.i);
+  const wb = e.target.closest("[data-when]");
+  if (wb) { edit(id, { when: wb.dataset.when }); return render(); }
   const mb = e.target.closest("[data-mood]");
   if (mb) {
     const m = mb.dataset.mood;
@@ -430,7 +435,7 @@ $("writeAdd").onclick = () => {
 // ---------- export ----------
 const J = JSON.stringify;
 function line(c) {
-  const moods = `moods: [${c.moods.map(m => J(m)).join(", ")}]`;
+  const moods = `moods: [${c.moods.map(m => J(m)).join(", ")}]` + (c.when ? `, when: ${J(c.when)}` : "");
   if (kind(c) === "note") return `  { ${moods}, note: ${J(c.note)}${c.from ? `, from: ${J(c.from)}` : ""} },`;
   if (kind(c) === "action") return `  { ${moods}, ${c.title ? `title: ${J(c.title)}, ` : ""}action: ${J(c.action)} },`;
   const src = c.commons ? `commons: ${J(c.commons)}, credit: ${J(c.credit || "")}` : `img: ${J(c.img)}`;
@@ -448,6 +453,7 @@ $("exportBtn").onclick = () => {
     else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${nameOf(o)}`);
     else {
       FIELDS[kind(c)].forEach(([f, l]) => { if ((c[f] || "") !== (o[f] || "")) changes.push(`${l}: ${nameOf(c)}`); });
+      if ((c.when || "") !== (o.when || "")) changes.push(`När: ${nameOf(c)} (${c.when === "day" ? "bara dag" : c.when === "night" ? "bara natt" : "alltid"})`);
       if (c.moods.join() !== o.moods.join()) changes.push(`Stämningar: ${nameOf(c)} (${c.moods.join(", ")})`);
     }
   });
