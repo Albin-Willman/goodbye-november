@@ -10,7 +10,7 @@
 //    Action: { moods: [...], action: "Something small to do right now", title: "optional" }
 //
 //  Optional on any card:  when: "day"  or  when: "night"  (only drawn while the
-//  sun is up / down in Göteborg). Good for things like "go out in the daylight".
+//  sun is up / down in Oslo). Good for things like "go out in the daylight".
 //
 //  Your own photos: put the file next to index.html (e.g. photos/fika.jpg)
 //  and use  img: "photos/fika.jpg".

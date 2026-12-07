@@ -172,8 +172,8 @@
 
 <script src="cards.js"></script>
 <script>
-// Latitude used for the daylight line (Göteborg). Stockholm ≈ 59.3.
-const LATITUDE = 57.7, LONGITUDE = 11.97; // Göteborg
+// Where the daylight line and day/night cards are computed for (Oslo).
+const LATITUDE = 59.91, LONGITUDE = 10.75; // Oslo
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
@@ -306,7 +306,7 @@ function sun(date) {
   const eps = 23.439 * rad;
   return { d, decl: Math.asin(Math.sin(eps) * Math.sin(L)), ra: Math.atan2(Math.cos(eps) * Math.sin(L), Math.cos(L)) };
 }
-// Is the sun above the horizon in Göteborg right now? (?sol=uppe / ?sol=nere overrides, for testing)
+// Is the sun above the horizon in Oslo right now? (?sol=uppe / ?sol=nere overrides, for testing)
 function sunIsUp(date = new Date()) {
   const o = new URLSearchParams(location.search).get("sol");
   if (o) return o === "uppe";
