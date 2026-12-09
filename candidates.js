@@ -54,7 +54,7 @@ const CANDIDATES = [
   { moods: ["skratta"], when: "night", note: "Det är mitt i natten. Perfekt tid att ha väldigt starka åsikter om saker som inte spelar någon roll." },
   { moods: ["skratta", "trott"], note: "Morgonmänniskor tror att de vinner något på att gå upp tidigt. De har aldrig sett hur fint det är klockan två på natten." },
   { moods: ["skratta", "trott"], when: "night", note: "Ugglor har inget dåligt samvete för att de är vakna. Det ska inte du heller ha." },
-  { moods: ["skratta"], note: "Officiellt besked från Nattugglornas riksförbund: förmiddagar är frivilliga." },
+  { moods: ["skratta"], note: "Officiellt besked från de tidszonsvarierades riksförbund: förmiddagar är frivilliga." },
   { moods: ["skratta", "trott"], when: "day", note: "Om du läser det här före lunch: imponerande. Ta det lugnt resten av dagen, du har redan överpresterat." },
   // ---- Vinterbad ----
   { moods: ["knuff", "gratt"], commons: "5/59/Avannolle.jpg", credit: "valokuvaaja Sonja Lahtinen, CC BY-SA 4.0", title: "På väg till vaken", text: "Baddräkt, mössa och snö upp till anklarna. Tre personer som vet precis vad de gör, och fnissar ändå." },
