@@ -98,6 +98,14 @@ const CARDS = [
   { moods: ["sommar", "gratt"], commons: "c/c6/Frigiliana_v_l%C3%A9t%C4%9B.jpg", credit: "Jaroslav Polacek, CC BY-SA 4.0", title: "Bougainvillea i Frigiliana", text: "Rosa blommor över de vita taken och havet längst bort. Andalusien när det är som bäst." },
   { moods: ["knuff", "sommar"], commons: "c/c6/RioChillar3.JPG", credit: "Er Komandante, CC BY 2.5", title: "Río Chíllar", text: "Vandra upp genom floden med vattnet till knäna, mellan höga klippväggar. Svalt och vackert." },
   { moods: ["trott", "sommar"], commons: "8/88/Playa_de_la_Caleta_Maro.jpg", credit: "BjørnN, CC BY-SA 4.0", title: "Playa de la Caleta, Maro", text: "En nästan tom strand, vågor som rullar in och klippor på rad mot horisonten." },
+  { moods: ["trott", "knuff"], commons: "d/d5/Hole_in_the_ice_on_Vatioja_in_Muonio%2C_Finland%2C_2019_January.jpg", credit: "Ximonic (Simo Räsänen), CC BY-SA 3.0", title: "Vak i Lappland", text: "En trätrappa ner i svart vatten, och solen som precis når trädtopparna. Kallt, stilla och alldeles perfekt." },
+  { moods: ["knuff", "gratt"], commons: "9/9e/Winter_swimming_at_Katajanokka_in_Helsinki%2C_Finland%2C_2022_February.jpg", credit: "Annette Helander, CC BY 4.0", title: "Ett steg i taget", text: "Blå himmel, is på vattnet och någon som sakta kliver ner. Det svåraste är de första stegen." },
+  { moods: ["trott", "gratt"], commons: "7/7b/Bathing_ladder_with_thermometer_in_Govik_1.jpg", credit: "W.carter, CC BY-SA 4.0", title: "Frost på bryggan", text: "Rimfrost på plankorna och klart, stilla vatten under stegen. Termometern säger nej, du säger ja." },
+  { moods: ["trott", "gratt"], commons: "b/bc/%C3%85rets_v%C3%A4xlingar_vid_R%C3%B6ra_Rump%2C_Tj%C3%B6rn%2C_Stigfjorden-43.jpg", credit: "LeffeJ, CC BY-SA 4.0", title: "Vintersol på Tjörn", text: "Solen tittar fram under molnen och lägger guld över isen mellan stenarna. Snart mörkt igen, men just nu: det här." },
+  { moods: ["trott", "sommar"], commons: "8/8e/Sunset_over_the_ice_of_Brofjorden_1.jpg", credit: "W.carter, CC BY-SA 4.0", title: "Solnedgång över Brofjorden", text: "Isiga klippor, en sol som sjunker orange över fjorden. Kallt i luften, varmt i färgerna." },
+  { moods: ["gratt", "knuff"], commons: "b/b7/Fj%C3%A4llbacka_in_winter_-_panoramio.jpg", credit: "Olof Lagerkvist, CC BY 3.0", title: "Fjällbacka i vinterljus", text: "Vetteberget med snö i skrevorna, bryggan ut i det isiga vattnet och husen som lyser i solen." },
+  { moods: ["gratt", "trott"], commons: "8/8b/2005_baking_of_saffron_buns_04.jpg", credit: "Tomhe, CC BY 2.0", title: "Nybakade lussekatter", text: "En hel hög, fortfarande varma. Saffran, smör och ett russin i varje ögla. Mörkret utanför gör ingenting just nu." },
+  { moods: ["knuff", "gratt"], commons: "1/16/2005_baking_of_saffron_buns_02.jpg", credit: "Tomhe, CC BY 2.0", title: "Snart i ugnen", text: "Plåten full av gula S, russinen på plats. Om en kvart doftar hela huset jul." },
 
   // ---- Notes ----
   { moods: ["trott"], note: "Du behöver inte göra något mer idag. Det räcker precis som det är." },
@@ -113,6 +121,12 @@ const CARDS = [
   { moods: ["skratta", "trott"], when: "night", note: "Ugglor har inget dåligt samvete för att de är vakna. Det ska inte du heller ha." },
   { moods: ["skratta"], note: "Officiellt besked från de tidszonsvarierades riksförbund: förmiddagar är frivilliga." },
   { moods: ["skratta", "trott"], when: "day", note: "Om du läser det här före lunch: imponerande. Ta det lugnt resten av dagen, du har redan överpresterat." },
+  { moods: ["skratta"], note: "Officiellt besked från Nattugglornas riksförbund: förmiddagar är frivilliga." },
+  { moods: ["trott", "knuff"], note: "De första sekunderna skriker hela kroppen. Sedan blir det tyst. Det är där, i tystnaden, det händer något." },
+  { moods: ["skratta", "gratt"], note: "November försöker vara kall och otäck. Du går och badar i den. Vem vinner, egentligen?" },
+  { moods: ["skratta"], note: "Vinterbadare är de enda som tittar på en termometer som visar två grader och tänker: perfekt." },
+  { moods: ["trott", "gratt"], note: "Kroppen efter ett vinterdopp: rosa, pirrig, klarvaken och fånigt nöjd. Den känslan finns kvar därute och väntar." },
+  { moods: ["gratt", "trott"], note: "Den mörkaste delen av året har ändå en fördel: det är helt okej att äta lussekatter till frukost, lunch och kvällsfika." },
 
   // ---- Small actions ----
   { moods: ["gratt", "trott"], when: "day", title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
@@ -121,4 +135,6 @@ const CARDS = [
   { moods: ["gratt"], title: "Ljus", action: "Tänd ett ljus. Eller tre." },
   { moods: ["gratt", "trott"], when: "night", title: "Nattpromenad", action: "Ta en kvällspromenad. Tysta gator, gatlyktor och kall frisk luft. Inget mål, bara ut." },
   { moods: ["sommar"], title: "Planera", action: "Skriv ner en sak du ska göra nästa sommar. Lägg lappen någonstans där du ser den." },
+  { moods: ["knuff", "gratt"], title: "Ett dopp", action: "Gå ut i kallt vatten och stanna kvar en stund. Andas lugnt, räkna långsamt och gå upp när du känner dig klarvaken." },
+  { moods: ["knuff", "gratt"], title: "Saffransdoft", action: "Baka lussekatter, eller köp några på närmaste bageri. Ät minst en medan den fortfarande är varm." },
 ];
