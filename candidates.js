@@ -85,4 +85,13 @@ const CANDIDATES = [
   { moods: ["gratt", "skratta"], commons: "6/6f/Gullvagn2.jpg", credit: "Matmamman, CC BY-SA 4.0", title: "Lussekatt, avancerad nivå", text: "När ett vanligt S inte räcker längre. Någon har gått all in på degen, och det syns." },
   { moods: ["gratt", "trott"], note: "Det mörkaste året har ändå en fördel: det är helt okej att äta lussekatter till frukost, lunch och kvällsfika." },
   { moods: ["knuff", "gratt"], title: "Saffransdoft", action: "Baka lussekatter, eller köp några på närmaste bageri. Ät minst en medan den fortfarande är varm." },
+  // ---- Yrrol ----
+  { moods: ["skratta"], note: "Jag har ätit pannkaka!", from: "Yrrol" },
+  { moods: ["skratta"], note: "Blanda inte in mig i vårt förhållande!", from: "Yrrol" },
+  { moods: ["skratta"], note: "Ja man kan ju göra så… Men det är ju inte rätt.", from: "Yrrol" },
+  { moods: ["skratta", "knuff"], note: "Se aldrig bakåt, känn aldrig inåt, var alltid uppåt. Pass på!", from: "Yrrol" },
+  { moods: ["skratta"], note: "Vi vill köpa en tv. En text-tv.", from: "Yrrol" },
+  { moods: ["skratta"], note: "Trevlig scarfs.", from: "Yrrol" },
+  { moods: ["skratta"], note: "Sjuksköterskor har vita dräkter, jag delar ut sprit. Sprit, här var det sprit, någon vill ha sprit?", from: "Yrrol" },
+  { moods: ["skratta", "trott"], note: "T-röd. För dej som tänkt klart.", from: "Yrrol" },
 ];
