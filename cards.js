@@ -121,7 +121,6 @@ const CARDS = [
   { moods: ["skratta", "trott"], when: "night", note: "Ugglor har inget dåligt samvete för att de är vakna. Det ska inte du heller ha." },
   { moods: ["skratta"], note: "Officiellt besked från de tidszonsvarierades riksförbund: förmiddagar är frivilliga." },
   { moods: ["skratta", "trott"], when: "day", note: "Om du läser det här före lunch: imponerande. Ta det lugnt resten av dagen, du har redan överpresterat." },
-  { moods: ["skratta"], note: "Officiellt besked från Nattugglornas riksförbund: förmiddagar är frivilliga." },
   { moods: ["trott", "knuff"], note: "De första sekunderna skriker hela kroppen. Sedan blir det tyst. Det är där, i tystnaden, det händer något." },
   { moods: ["skratta", "gratt"], note: "November försöker vara kall och otäck. Du går och badar i den. Vem vinner, egentligen?" },
   { moods: ["skratta"], note: "Vinterbadare är de enda som tittar på en termometer som visar två grader och tänker: perfekt." },
