@@ -83,7 +83,7 @@ const CANDIDATES = [
   { moods: ["gratt", "trott"], commons: "8/8b/2005_baking_of_saffron_buns_04.jpg", credit: "Tomhe, CC BY 2.0", title: "Nybakade lussekatter", text: "En hel hög, fortfarande varma. Saffran, smör och ett russin i varje ögla. Mörkret utanför gör ingenting just nu." },
   { moods: ["knuff", "gratt"], commons: "1/16/2005_baking_of_saffron_buns_02.jpg", credit: "Tomhe, CC BY 2.0", title: "Snart i ugnen", text: "Plåten full av gula S, russinen på plats. Om en kvart doftar hela huset jul." },
   { moods: ["gratt", "skratta"], commons: "6/6f/Gullvagn2.jpg", credit: "Matmamman, CC BY-SA 4.0", title: "Lussekatt, avancerad nivå", text: "När ett vanligt S inte räcker längre. Någon har gått all in på degen, och det syns." },
-  { moods: ["gratt", "trott"], note: "Det mörkaste året har ändå en fördel: det är helt okej att äta lussekatter till frukost, lunch och kvällsfika." },
+  { moods: ["gratt", "trott"], note: "Den mörkaste delen av året har ändå en fördel: det är helt okej att äta lussekatter till frukost, lunch och kvällsfika." },
   { moods: ["knuff", "gratt"], title: "Saffransdoft", action: "Baka lussekatter, eller köp några på närmaste bageri. Ät minst en medan den fortfarande är varm." },
   // ---- Yrrol ----
   { moods: ["skratta"], note: "Jag har ätit pannkaka!", from: "Yrrol" },

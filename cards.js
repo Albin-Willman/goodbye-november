@@ -126,6 +126,9 @@ const CARDS = [
   { moods: ["skratta"], note: "Vinterbadare är de enda som tittar på en termometer som visar två grader och tänker: perfekt." },
   { moods: ["trott", "gratt"], note: "Kroppen efter ett vinterdopp: rosa, pirrig, klarvaken och fånigt nöjd. Den känslan finns kvar därute och väntar." },
   { moods: ["gratt", "trott"], note: "Den mörkaste delen av året har ändå en fördel: det är helt okej att äta lussekatter till frukost, lunch och kvällsfika." },
+  { moods: ["skratta"], note: "Blanda inte in mig i vårt förhållande!", from: "Yrrol" },
+  { moods: ["skratta"], note: "Ja man kan ju göra så… Men det är ju inte rätt.", from: "Yrrol" },
+  { moods: ["skratta", "trott"], note: "T-röd. För dej som tänkt klart.", from: "Yrrol" },
 
   // ---- Small actions ----
   { moods: ["gratt", "trott"], when: "day", title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
