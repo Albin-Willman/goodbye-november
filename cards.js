@@ -76,6 +76,7 @@ const CARDS = [
   { moods: ["sommar", "gratt"], commons: "b/bd/Positano_%28Italy%29_03.jpg", credit: "Bernard Gagnon, CC BY 4.0", title: "Positano", text: "Pastellhus som klättrar uppför klippan och ett hav som är för blått för att vara sant." },
   { moods: ["sommar", "knuff"], commons: "8/8d/Bled_Lake_and_Bled_Castle%2C_Slovenia%2C_20240504_1052_8421.jpg", credit: "Jakub Hałun, CC BY 4.0", title: "Kanot på Bledsjön", text: "Turkost vatten, ett slott på klippan och Alperna i bakgrunden." },
   { moods: ["skratta", "knuff"], img: "photos/herrljunga-cider.jpg", title: "Ansvarig ciderflaska", text: "Skyll på flaskan." },
+  { moods: ["skratta", "knuff"], img: "photos/balloon-hedgehog.jpg", title: "Kasta igelkott", text: "Idag är en utmärkt dag för att leta rätta på en ballongaffär och öva på kast." },
   { moods: ["knuff", "sommar"], commons: "a/a5/Clarion_Hotel_Draken_July_2024_01.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Hotel Draken i kvällsljus", text: "Solen går ner och hela glasfasaden lyser i guld och blått. Göteborg från sin bästa sida." },
   { moods: ["knuff", "sommar"], commons: "1/19/Clarion_hotel_Draken_June_2026_02.jpg", credit: "ArildV, CC BY-SA 4.0", title: "Draken över hamnen", text: "Tornet som sticker upp över älven, knallblå himmel och Göteborg som glittrar nedanför." },
   { moods: ["skratta"], commons: "a/a1/Moosheide_im_herbstlichen_Morgenlicht_%281%29.jpg", credit: "GZagatta, CC BY-SA 4.0", title: "Novemberbesvikelse", text: "När du tittar ut i november och solen fortfarande skiner." },
