@@ -73,4 +73,10 @@ const CANDIDATES = [
   { moods: ["skratta"], note: "Vinterbadare är de enda som tittar på en termometer som visar två grader och tänker: perfekt." },
   { moods: ["trott", "gratt"], note: "Kroppen efter ett vinterdopp: rosa, pirrig, klarvaken och fånigt nöjd. Den känslan finns kvar därute och väntar." },
   { moods: ["knuff", "gratt"], title: "Ett dopp", action: "Gå ut i kallt vatten och stanna kvar en stund. Andas lugnt, räkna långsamt och gå upp när du känner dig klarvaken." },
+  // ---- Bohuslän i vinterskrud ----
+  { moods: ["gratt", "knuff"], commons: "4/4e/Vallevik1.jpg", credit: "Mikael Gripsvik, Smögen, CC BY-SA 3.0", title: "Vallevik i snö", text: "Rosa granit under ett tunt lager snö, isen ligger blank ut mot havet. Bohuslän när det är som allra klarast." },
+  { moods: ["trott", "gratt"], commons: "b/bc/%C3%85rets_v%C3%A4xlingar_vid_R%C3%B6ra_Rump%2C_Tj%C3%B6rn%2C_Stigfjorden-43.jpg", credit: "LeffeJ, CC BY-SA 4.0", title: "Vintersol på Tjörn", text: "Solen tittar fram under molnen och lägger guld över isen mellan stenarna. Snart mörkt igen, men just nu: det här." },
+  { moods: ["trott", "sommar"], commons: "8/8e/Sunset_over_the_ice_of_Brofjorden_1.jpg", credit: "W.carter, CC BY-SA 4.0", title: "Solnedgång över Brofjorden", text: "Isiga klippor, en sol som sjunker orange över fjorden. Kallt i luften, varmt i färgerna." },
+  { moods: ["gratt"], commons: "9/9b/%C3%85byfjorden_DSCN3785.jpg", credit: "Geological Survey of Sweden SGU, CC BY 2.0", title: "Åbyfjorden i vitt", text: "Snötäckta berg som stupar ner i en tyst, frusen fjord. Ingenting rör sig, och det är precis det som är så skönt." },
+  { moods: ["gratt", "knuff"], commons: "b/b7/Fj%C3%A4llbacka_in_winter_-_panoramio.jpg", credit: "Olof Lagerkvist, CC BY 3.0", title: "Fjällbacka i vinterljus", text: "Vetteberget med snö i skrevorna, bryggan ut i det isiga vattnet och husen som lyser i solen." },
 ];
