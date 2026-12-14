@@ -94,4 +94,29 @@ const CANDIDATES = [
   { moods: ["skratta"], note: "Trevlig scarfs.", from: "Yrrol" },
   { moods: ["skratta"], note: "Sjuksköterskor har vita dräkter, jag delar ut sprit. Sprit, här var det sprit, någon vill ha sprit?", from: "Yrrol" },
   { moods: ["skratta", "trott"], note: "T-röd. För dej som tänkt klart.", from: "Yrrol" },
+  // ---- Fler texter: skratta ----
+  { moods: ["skratta"], title: "Köksdisco", action: "Sätt på den löjligaste låten du kan komma på och dansa till den. Ensam i köket räknas." },
+  { moods: ["skratta", "gratt"], title: "Ge vädret ett betyg", action: "Titta ut genom fönstret och recensera vädret som en restaurangkritiker. Hur många stjärnor får dagens grå?" },
+  { moods: ["skratta"], title: "Skicka något dumt", action: "Skicka den fånigaste bilden i din telefon till någon som behöver den. Ingen förklaring." },
+  { moods: ["skratta", "trott"], when: "night", note: "Tips: om någon frågar varför du är vaken så sent, svara bara \"forskning\" och titta allvarligt bort." },
+  { moods: ["skratta", "gratt"], note: "December: världens enda månad där det är socialt accepterat att äta pepparkakor till frukost och kalla det tradition." },
+  { moods: ["skratta"], note: "Statistiskt sett har minst en igelkott i världen just nu en sämre dag än du. Den sitter förmodligen fast i en ballongaffär." },
+  // ---- Fler texter: sommar ----
+  { moods: ["sommar"], note: "Någonstans just nu ligger en sommarnatt och väntar. Ljus himmel klockan ett, varma klippor och någon som säger \"bara en halvtimme till\"." },
+  { moods: ["sommar", "trott"], when: "night", note: "Om sex månader kommer du att sitta ute så här dags och det kommer fortfarande vara ljust. Ingen behöver tända något." },
+  { moods: ["sommar", "gratt"], note: "Kom ihåg: första kvällen när man kan gå ut utan jacka. Den kommer, och den är alltid lite oväntad." },
+  { moods: ["sommar"], title: "Sommarlista", action: "Skriv ner tre saker du vill göra nästa sommar. Minst en ska vara något du aldrig gjort förut." },
+  { moods: ["sommar", "trott"], title: "Sommarljud", action: "Sök upp ljudet av vågor mot klippor eller måsar i en hamn, sätt på det och blunda i fem minuter." },
+  { moods: ["sommar", "gratt"], title: "Jordgubbsfusk", action: "Köp något som smakar sommar. Frysta jordgubbar, en glass, en kall cider. Ät det inomhus i strumplästen." },
+  // ---- Fler texter: knuff ----
+  { moods: ["knuff"], note: "Du behöver inte känna för det. Det räcker att du gör det, och så kommer känslan efter. Den är bara lite långsam." },
+  { moods: ["knuff", "trott"], note: "Det är okej att det går långsamt. En promenad i snigelfart är fortfarande en promenad." },
+  { moods: ["knuff"], note: "Kom ihåg hur det kändes att stå i iskallt vatten och ändå stanna kvar. Du är bra mycket tuffare än du tror." },
+  { moods: ["knuff", "gratt"], title: "Fem minuter", action: "Ställ en timer på fem minuter och gör något du skjutit upp. När den ringer får du sluta. (Du kommer inte vilja.)" },
+  { moods: ["knuff", "trott"], title: "Ut och gå", action: "Ta på dig skorna och gå till närmaste hörn. Sedan får du bestämma om du vill gå hem eller vidare." },
+  // ---- Fler texter: trött och grått ----
+  { moods: ["trott", "gratt"], when: "night", title: "Brasa", action: "Tänd en brasa eller några ljus, släck alla lampor och sitt i mörkret en stund. Ingen telefon." },
+  { moods: ["trott"], note: "Vila är inte något man förtjänar. Det är något man behöver, precis som mat och vatten och ibland en lussekatt." },
+  { moods: ["gratt"], note: "Efter den 21 december blir dagarna längre igen. Bara några minuter i veckan, men ändå. Ljuset är alltid på väg tillbaka." },
+  { moods: ["gratt", "trott"], title: "Filt och film", action: "Bädda in dig i soffan och se om en film du redan vet att du gillar. Inga nya, inga risker." },
 ];
