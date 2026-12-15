@@ -107,6 +107,21 @@ const CARDS = [
   { moods: ["gratt", "knuff"], commons: "b/b7/Fj%C3%A4llbacka_in_winter_-_panoramio.jpg", credit: "Olof Lagerkvist, CC BY 3.0", title: "Fjällbacka i vinterljus", text: "Vetteberget med snö i skrevorna, bryggan ut i det isiga vattnet och husen som lyser i solen." },
   { moods: ["gratt", "trott"], commons: "8/8b/2005_baking_of_saffron_buns_04.jpg", credit: "Tomhe, CC BY 2.0", title: "Nybakade lussekatter", text: "En hel hög, fortfarande varma. Saffran, smör och ett russin i varje ögla. Mörkret utanför gör ingenting just nu." },
   { moods: ["knuff", "gratt"], commons: "1/16/2005_baking_of_saffron_buns_02.jpg", credit: "Tomhe, CC BY 2.0", title: "Snart i ugnen", text: "Plåten full av gula S, russinen på plats. Om en kvart doftar hela huset jul." },
+  { moods: ["trott", "gratt"], commons: "a/a5/Oslo_in_the_winter_-_Opera_%28night%29.jpg", credit: "YougoPL, CC BY 2.0", title: "Operan en vinterkväll", text: "Operahuset lyser upp hela viken och ljuset ligger och darrar i det isiga vattnet. Oslo är som finast när det är mörkt." },
+  { moods: ["trott", "knuff"], when: "night", commons: "f/fb/Snowy_night_in_Tuntorp.jpg", credit: "W.carter, CC BY-SA 4.0", title: "Snöig nattpromenad", text: "Gatlyktor, nysnö som knarrar under skorna och flingor som virvlar i ljuset. Ingen annan är ute. Perfekt." },
+  { moods: ["trott", "gratt"], commons: "f/f9/Snow_lanterns.jpg", credit: "H. Pellikka, CC BY-SA 3.0", title: "Snölyktor", text: "Snöbollar staplade på varandra och ett ljus i mitten. Mörkret blir genast lite mysigare." },
+  { moods: ["sommar", "trott"], commons: "3/31/Houses_of_Reine_by_Gravdalsbukta%2C_Moskenes%2C_Nordland%2C_Norway%2C_2022_June.jpg", credit: "Ximonic (Simo Räsänen), CC BY-SA 4.0", title: "Reine i midnattsljus", text: "Röda rorbuer, spetsiga berg och en himmel som glöder fast klockan är mycket. Lofoten i juni." },
+  { moods: ["sommar", "trott"], commons: "1/18/View_towards_Ryten_and_Middagstinden_over_K%C3%A5kersundet_in_Flakstad%2C_Nordland%2C_Norway%2C_2022_June.jpg", credit: "Ximonic (Simo Räsänen), CC BY-SA 4.0", title: "Spegelblankt i Lofoten", text: "Fjällen speglar sig i ett sund helt utan vind. Gyllene ljus mitt i natten." },
+  { moods: ["sommar", "trott"], commons: "7/71/VEIHOLMEN_fiskev%C3%A6r_fishing_village_Sm%C3%B8la_NORWAY_2024-09-11_Indre_havn_Hamna_%28seen_from_Olsens_Pensjonat%29_B%C3%A5ter_hus_brygge_kai_natt_%28Inner_harbor_docks_pier_fishing_vessels_boats_houses_buildings_night%29_Night_IMG_9308.jpg", credit: "Wolfmann, CC BY-SA 4.0", title: "Hamnen på natten", text: "Stilla vatten, båtar som ligger och vilar och fönster som lyser gult. Klockan är sent och det gör ingenting." },
+  { moods: ["skratta"], commons: "3/34/Flickr_-_brewbooks_-_Succulent_pot.jpg", credit: "brewbooks from near Seattle, USA, CC BY-SA 2.0", title: "Dagens succulent", text: "Den taggiga i gänget, omringad av mjuka små rosetter. Alla har en sådan vän, och ingen vill byta bort den." },
+  { moods: ["skratta"], commons: "e/e2/Potted_Succulents_%28Unsplash%29.jpg", credit: "Noom Peerapong imnoom, CC0", title: "Dagens succulent", text: "Randig, stilig och kräver nästan ingenting. Ungefär så man vill vara en måndag." },
+  { moods: ["skratta"], commons: "0/09/Potted_succulent_plant_with_the_ocean_in_the_background%2C_Tinos%2C_Greece_julesvernex2.jpg", credit: "Jules Verne Times Two, CC BY-SA 4.0", title: "Dagens succulent", text: "Har ordnat sig en egen havsutsikt i Grekland och tänker inte flytta. Respekt." },
+  { moods: ["skratta"], commons: "8/81/Lithops%2C_living_stones%2C_at_Nuthurst%2C_West_Sussex%2C_England_2.jpg", credit: "Acabashi, CC BY-SA 4.0", title: "Dagens succulent", text: "Levande stenar. Allt i korgen utom den stora i mitten är växter, vilket är lite för mycket att ta in en vardag." },
+  { moods: ["skratta"], commons: "b/be/Lithops_hookeri.png", credit: "Kelvinsong, CC0", title: "Dagens succulent", text: "Har listat ut att bästa sättet att klara sig är att låtsas vara en sten. En strategi som funkar i december också." },
+  { moods: ["skratta"], commons: "a/a3/Lithops_lesliei_ssp._lesliei_v._mariae_Cole_141_05.jpg", credit: "Michael Wolf, CC BY-SA 3.0", title: "Dagens succulent", text: "Två stenar som plötsligt slog ut i blom. Det är aldrig för sent." },
+  { moods: ["skratta"], commons: "5/5a/Lithops_localis.jpg", credit: "PTKS, CC BY 2.0", title: "Dagens succulent", text: "Ett gäng som kurat ihop sig och väntar på bättre tider. Igenkänning." },
+  { moods: ["skratta"], commons: "5/5c/Echeveria_elegans_Edinburg_botanical_garden_02.jpg", credit: "Syrio, CC BY-SA 4.0", title: "Dagens succulent", text: "Perfekt symmetrisk, helt utan ansträngning. Lite irriterande, faktiskt." },
+  { moods: ["skratta"], commons: "9/92/Succulents_-_Photo_by_Giovanni_Ussi_5.jpg", credit: "Giovanni Ussi, CC BY-SA 4.0", title: "Dagens succulent", text: "Hittade en springa vid en gammal trappa och bestämde sig för att bo där. Man får börja någonstans." },
 
   // ---- Notes ----
   { moods: ["trott"], note: "Du behöver inte göra något mer idag. Det räcker precis som det är." },
@@ -130,6 +145,9 @@ const CARDS = [
   { moods: ["skratta"], note: "Blanda inte in mig i vårt förhållande!", from: "Yrrol" },
   { moods: ["skratta"], note: "Ja man kan ju göra så… Men det är ju inte rätt.", from: "Yrrol" },
   { moods: ["skratta", "trott"], note: "T-röd. För dej som tänkt klart.", from: "Yrrol" },
+  { moods: ["skratta", "trott"], when: "night", note: "Tips: om någon frågar varför du är vaken så sent, svara bara \"forskning\" och titta allvarligt bort." },
+  { moods: ["skratta"], note: "Statistiskt sett har minst en igelkott i världen just nu en sämre dag än du. Den sitter förmodligen fast i en ballongaffär." },
+  { moods: ["sommar", "gratt"], note: "Kom ihåg: första kvällen när man kan gå ut utan jacka. Den kommer, och den är alltid lite oväntad." },
 
   // ---- Small actions ----
   { moods: ["gratt", "trott"], when: "day", title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
@@ -140,4 +158,7 @@ const CARDS = [
   { moods: ["sommar"], title: "Planera", action: "Skriv ner en sak du ska göra nästa sommar. Lägg lappen någonstans där du ser den." },
   { moods: ["knuff", "gratt"], title: "Ett dopp", action: "Gå ut i kallt vatten och stanna kvar en stund. Andas lugnt, räkna långsamt och gå upp när du känner dig klarvaken." },
   { moods: ["knuff", "gratt"], title: "Saffransdoft", action: "Baka lussekatter, eller köp några på närmaste bageri. Ät minst en medan den fortfarande är varm." },
+  { moods: ["skratta", "gratt"], title: "Ge vädret ett betyg", action: "Titta ut genom fönstret och recensera vädret som en restaurangkritiker. Hur många stjärnor får dagens grå?" },
+  { moods: ["skratta"], title: "Skicka något dumt", action: "Skicka den fånigaste bilden i din telefon till någon som behöver den. Ingen förklaring." },
+  { moods: ["trott", "gratt"], when: "night", title: "Brasa", action: "Tänd en brasa eller några ljus, släck alla lampor och sitt i mörkret en stund. Ingen telefon." },
 ];
