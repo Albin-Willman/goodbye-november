@@ -32,8 +32,9 @@
   header { text-align: center; margin-bottom: 30px; }
   h1 { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: clamp(2.4rem, 8vw, 3.8rem); margin: 0 0 8px; }
   .sub { color: var(--muted); margin: 0 auto 18px; font-size: 1.05rem; max-width: 34em; }
+  #weatherText:empty { display: none; }
   .daylight {
-    display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 99px;
+    display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; padding: 9px 16px; border-radius: 99px;
     background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: .92rem;
   }
   .daylight .sun { color: var(--accent); font-size: 1.1rem; }
@@ -152,7 +153,7 @@
   <header>
     <h1>Öppna när…</h1>
     <p class="sub">Välj ett kuvert efter hur dagen känns. Det finns alltid något fint inuti.</p>
-    <div class="daylight" id="daylight"><span class="sun">☀</span><span id="daylightText"></span></div>
+    <div class="daylight" id="daylight"><span class="sun">☀</span><span id="daylightText"></span><span id="weatherText"></span></div>
     <div class="toolbar"><button class="chip" id="savedBtn">♥ Sparade</button></div>
   </header>
 
@@ -208,13 +209,14 @@ function pool(mood) { return CARDS.filter(c => mood === "alla" || c.moods.includ
 // cards existed when it was dealt, so cards added later go straight to the top and show up soon.
 // Day/night cards stay in the pile and are just skipped while they don't fit the time of day.
 let lastShown = null;
+const topIndex = (b, ok) => { for (let i = b.length - 1; i >= 0; i--) if (ok(b[i])) return i; return -1; };
 function draw(mood) {
   const all = pool(mood), allSet = new Set(all), key = "oppna-pile-" + mood;
   const saved = store.get(key, null) || { bag: [], known: [] };
   const known = new Set(saved.known);
   const bag = saved.bag.filter(id => allSet.has(id));
   bag.push(...shuffle(all.filter(id => !known.has(id) && !bag.includes(id)).filter(id => known.size)));
-  const topFitting = b => { for (let i = b.length - 1; i >= 0; i--) if (fitsNow(byId[b[i]])) return i; return -1; };
+  const topFitting = b => topIndex(b, id => fitsNow(byId[id]));
   let pile = bag, i = topFitting(pile);
   if (i < 0) { // pile used up (for this time of day): deal a fresh one
     pile = shuffle([...all]);
@@ -224,6 +226,10 @@ function draw(mood) {
       if (j >= 0) i = j;
     }
     if (i < 0) i = pile.length - 1;
+  }
+  if (Math.random() < WEATHER_PULL) { // lean towards cards that fit the weather in Oslo right now
+    const w = topIndex(pile, id => fitsNow(byId[id]) && fitsWeather(byId[id]) && id !== lastShown);
+    if (w >= 0) i = w;
   }
   const id = pile.splice(i, 1)[0];
   store.set(key, { bag: pile, known: all });
@@ -343,19 +349,67 @@ function updateDaylight() {
   $("daylightText").textContent = text;
 }
 
+// ---------- weather in Oslo (Open-Meteo, no key; cached for 30 min) ----------
+// Cards can say which weather they suit: weather: ["regn", "sno", "klart", "gratt", "kallt"].
+// When the weather in Oslo matches, those cards are drawn more often (?vader=sno,kallt overrides, for testing).
+const WEATHER_PULL = 0.5; // chance that a draw picks a weather-fitting card when there is one left in the pile
+let weatherTags = new Set();
+const fitsWeather = c => (c.weather || []).some(t => weatherTags.has(t));
+function weatherOf(code, temp) {
+  const [tag, label] =
+    code <= 1 ? ["klart", "klart"] : code === 2 ? [null, "halvklart"] : code === 3 ? ["gratt", "mulet"] :
+    code === 45 || code === 48 ? ["gratt", "dimma"] : code >= 51 && code <= 57 ? ["regn", "duggregn"] :
+    (code >= 71 && code <= 77) || code === 85 || code === 86 ? ["sno", "snö"] : code >= 95 ? ["regn", "åska"] :
+    code >= 61 && code <= 82 ? ["regn", "regn"] : [null, null];
+  const tags = new Set(tag ? [tag] : []);
+  if (temp <= -3) tags.add("kallt");
+  return { tags, label };
+}
+async function loadWeather() {
+  const o = new URLSearchParams(location.search).get("vader");
+  if (o) { weatherTags = new Set(o.split(",")); setSnow(weatherTags.has("sno")); return; }
+  let w = store.get("oppna-weather", null);
+  if (!w || Date.now() - w.at > 30 * 60e3) {
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LATITUDE}&longitude=${LONGITUDE}&current=temperature_2m,weather_code&timezone=Europe%2FOslo`);
+      const j = await r.json();
+      w = { at: Date.now(), code: j.current.weather_code, temp: j.current.temperature_2m };
+      store.set("oppna-weather", w);
+    } catch { return; } // no weather: everything works as before
+  }
+  const { tags, label } = weatherOf(w.code, w.temp);
+  weatherTags = tags;
+  setSnow(tags.has("sno"));
+  const t = Math.round(w.temp);
+  $("weatherText").textContent = ` Oslo just nu: ${t < 0 ? "−" + -t : t}°${label ? ", " + label : ""}.`;
+}
+
 // ---------- rain that clears for a while each time a card is opened ----------
 const cv = $("rain"), ctx = cv.getContext("2d");
 let drops = [], intensity = 0.55, target = 0.55, clearUntil = 0;
 function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
 addEventListener("resize", resize); resize();
 function clearSkies() { clearUntil = Date.now() + 25000; }
+let snowing = false;
+function setSnow(on) { if (on !== snowing) { snowing = on; drops = []; } }
 function rainLoop() {
   target = Date.now() < clearUntil ? 0 : 0.55;
   intensity += (target - intensity) * (target < intensity ? 0.03 : 0.004);
   const want = Math.round(160 * intensity);
-  while (drops.length < want) drops.push({ x: Math.random() * cv.width, y: Math.random() * -cv.height, v: 7 + Math.random() * 7, l: 10 + Math.random() * 14 });
+  while (drops.length < want) drops.push({ x: Math.random() * cv.width, y: Math.random() * (snowing ? cv.height : -cv.height), v: 7 + Math.random() * 7, l: 10 + Math.random() * 14, r: 1 + Math.random() * 2, p: Math.random() * 6.3 });
   if (drops.length > want) drops.length = want;
   ctx.clearRect(0, 0, cv.width, cv.height);
+  if (snowing) { // slow flakes that sway, instead of rain
+    ctx.fillStyle = "rgba(235,240,248,0.55)";
+    ctx.beginPath();
+    for (const d of drops) {
+      ctx.moveTo(d.x, d.y); ctx.arc(d.x, d.y, d.r * devicePixelRatio, 0, 6.3);
+      d.y += d.v * 0.12 * devicePixelRatio; d.p += 0.02; d.x += Math.sin(d.p) * 0.5 * devicePixelRatio;
+      if (d.y > cv.height) { d.y = -10; d.x = Math.random() * cv.width; }
+    }
+    ctx.fill();
+    return requestAnimationFrame(rainLoop);
+  }
   ctx.strokeStyle = "rgba(180,195,215,0.28)"; ctx.lineWidth = devicePixelRatio;
   ctx.beginPath();
   for (const d of drops) {
@@ -370,6 +424,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) rainLoop();
 
 updateDaylight();
 updateSavedBtn();
+loadWeather();
 </script>
 </body>
 </html>

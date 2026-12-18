@@ -279,8 +279,10 @@ function tile(c, i) {
     </div></div>`;
 }
 const WHEN = [["", "Alltid"], ["day", "☀ Dag"], ["night", "☾ Natt"]];
+const WEATHER = [["regn", "🌧 regn"], ["sno", "❄ snö"], ["klart", "✧ klart"], ["gratt", "☁ grått"], ["kallt", "🥶 kallt"]];
 function moodAndVerdict(c, v) {
   return `<div class="moods when"><span>När:</span>${WHEN.map(([w, l]) => `<button class="${(c.when || "") === w ? "on" : ""}" data-when="${w}">${l}</button>`).join("")}</div>
+      <div class="moods when"><span>Väder:</span>${WEATHER.map(([w, l]) => `<button class="${(c.weather || []).includes(w) ? "on" : ""}" data-weather="${w}" title="Visas oftare när det är ${l.split(" ")[1]} i Oslo">${l}</button>`).join("")}</div>
       <div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
       <div class="verdict">
         <button data-v="keep" class="${v === "keep" ? "on" : ""}">✓ ${c.isSuggestion ? "Ta med" : "Behåll"}</button>
@@ -295,6 +297,8 @@ $("grid").onclick = e => {
   if (pic) return preview(+pic.dataset.i);
   const wb = e.target.closest("[data-when]");
   if (wb) { edit(id, { when: wb.dataset.when }); return render(); }
+  const xb = e.target.closest("[data-weather]");
+  if (xb) { const w = xb.dataset.weather, cur = c.weather || []; edit(id, { weather: cur.includes(w) ? cur.filter(x => x !== w) : [...cur, w] }); return render(); }
   const mb = e.target.closest("[data-mood]");
   if (mb) {
     const m = mb.dataset.mood;
@@ -435,7 +439,7 @@ $("writeAdd").onclick = () => {
 // ---------- export ----------
 const J = JSON.stringify;
 function line(c) {
-  const moods = `moods: [${c.moods.map(m => J(m)).join(", ")}]` + (c.when ? `, when: ${J(c.when)}` : "");
+  const moods = `moods: [${c.moods.map(m => J(m)).join(", ")}]` + (c.when ? `, when: ${J(c.when)}` : "") + (c.weather && c.weather.length ? `, weather: [${c.weather.map(w => J(w)).join(", ")}]` : "");
   if (kind(c) === "note") return `  { ${moods}, note: ${J(c.note)}${c.from ? `, from: ${J(c.from)}` : ""} },`;
   if (kind(c) === "action") return `  { ${moods}, ${c.title ? `title: ${J(c.title)}, ` : ""}action: ${J(c.action)} },`;
   const src = c.commons ? `commons: ${J(c.commons)}, credit: ${J(c.credit || "")}` : `img: ${J(c.img)}`;
@@ -453,6 +457,7 @@ $("exportBtn").onclick = () => {
     else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${nameOf(o)}`);
     else {
       FIELDS[kind(c)].forEach(([f, l]) => { if ((c[f] || "") !== (o[f] || "")) changes.push(`${l}: ${nameOf(c)}`); });
+      if ((c.weather || []).join() !== (o.weather || []).join()) changes.push(`Väder: ${nameOf(c)} (${(c.weather || []).join(", ") || "inget"})`);
       if ((c.when || "") !== (o.when || "")) changes.push(`När: ${nameOf(c)} (${c.when === "day" ? "bara dag" : c.when === "night" ? "bara natt" : "alltid"})`);
       if (c.moods.join() !== o.moods.join()) changes.push(`Stämningar: ${nameOf(c)} (${c.moods.join(", ")})`);
     }
