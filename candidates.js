@@ -80,7 +80,6 @@ const CANDIDATES = [
   { moods: ["skratta", "trott"], note: "T-röd. För dej som tänkt klart.", from: "Yrrol" },
   // ---- Fler texter: skratta ----
   { moods: ["skratta", "gratt"], title: "Ge vädret ett betyg", action: "Titta ut genom fönstret och recensera vädret som en restaurangkritiker. Hur många stjärnor får dagens grå?" },
-  { moods: ["skratta"], title: "Skicka något dumt", action: "Skicka den fånigaste bilden i din telefon till någon som behöver den. Ingen förklaring." },
   { moods: ["skratta", "trott"], when: "night", note: "Tips: om någon frågar varför du är vaken så sent, svara bara \"forskning\" och titta allvarligt bort." },
   { moods: ["skratta"], note: "Statistiskt sett har minst en igelkott i världen just nu en sämre dag än du. Den sitter förmodligen fast i en ballongaffär." },
   // ---- Fler texter: sommar ----
