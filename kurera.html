@@ -218,7 +218,7 @@ function edit(id, patch) {
   save();
 }
 const verdictOf = c => c.verdict || (c.isSuggestion ? "pending" : "keep");
-const inSite = c => ["keep", "maybe"].includes(verdictOf(c)); // what the export will contain
+const inSite = c => verdictOf(c) === "keep"; // what the export will contain ("kanske" stays off the site)
 
 // ---------- filters + balance ----------
 let filter = "alla", source = "alla", type = "alla";
@@ -457,13 +457,13 @@ $("exportBtn").onclick = () => {
       if (c.moods.join() !== o.moods.join()) changes.push(`Stämningar: ${nameOf(c)} (${c.moods.join(", ")})`);
     }
   });
-  const maybes = kept.filter(c => verdictOf(c) === "maybe").map(nameOf);
+  const maybes = all.filter(c => verdictOf(c) === "maybe").map(nameOf);
   const section = (k, head) => { const l = kept.filter(c => kind(c) === k); return l.length ? `  // ---- ${head} ----\n` + l.map(line).join("\n") : ""; };
   const code = "const CARDS = [\n" + [section("photo", "Photos"), section("note", "Notes"), section("action", "Small actions")].filter(Boolean).join("\n\n") + "\n];";
   $("overlayContent").innerHTML = `<div class="export">
     <h2>Exportera</h2>
     <p>Ersätt hela <code>const CARDS = [ … ];</code> i <code>cards.js</code> med texten nedan. Eller klistra in den till Claude.</p>
-    <ul>${changes.length ? changes.map(x => `<li>${esc(x)}</li>`).join("") : "<li>Inga ändringar än.</li>"}${maybes.length ? `<li>Fortfarande ”kanske” (följer med): ${esc(maybes.map(m => m.length > 40 ? m.slice(0, 40) + "…" : m).join(", "))}</li>` : ""}</ul>
+    <ul>${changes.length ? changes.map(x => `<li>${esc(x)}</li>`).join("") : "<li>Inga ändringar än.</li>"}${maybes.length ? `<li>”Kanske” (följer inte med, inte på sidan): ${esc(maybes.map(m => m.length > 40 ? m.slice(0, 40) + "…" : m).join(", "))}</li>` : ""}</ul>
     <textarea readonly id="exportText">${esc(code)}</textarea>
     <div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="copyBtn">Kopiera</button></div></div>`;
   ["prevBtn", "nextBtn"].forEach(b => $(b).style.display = "none");
