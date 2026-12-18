@@ -186,6 +186,5 @@ const CARDS = [
   { moods: ["knuff", "gratt"], title: "Ett dopp", action: "Gå ut i kallt vatten och stanna kvar en stund. Andas lugnt, räkna långsamt och gå upp när du känner dig klarvaken." },
   { moods: ["knuff", "gratt"], title: "Saffransdoft", action: "Baka lussekatter, eller köp några på närmaste bageri. Ät minst en medan den fortfarande är varm." },
   { moods: ["skratta", "gratt"], title: "Ge vädret ett betyg", action: "Titta ut genom fönstret och recensera vädret som en restaurangkritiker. Hur många stjärnor får dagens grå?" },
-  { moods: ["skratta"], title: "Skicka något dumt", action: "Skicka den fånigaste bilden i din telefon till någon som behöver den. Ingen förklaring." },
   { moods: ["trott", "gratt"], when: "night", title: "Brasa", action: "Tänd en brasa eller några ljus, släck alla lampor och sitt i mörkret en stund. Ingen telefon." },
 ];
