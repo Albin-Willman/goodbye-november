@@ -449,7 +449,7 @@ $("exportBtn").onclick = () => {
   all.forEach(c => {
     const o = originals.find(x => x.id === c.id);
     if (c.isNew) changes.push(`Ny: ${nameOf(c)}`);
-    else if (c.isSuggestion) { if (inSite(c)) changes.push(`Nytt förslag med: ${c.title}`); }
+    else if (c.isSuggestion) { if (inSite(c)) changes.push(`Nytt förslag med: ${c.title}`); else if (verdictOf(c) === "drop") changes.push(`Nej (tas bort ur förslagen): ${nameOf(c)}`); }
     else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${nameOf(o)}`);
     else {
       FIELDS[kind(c)].forEach(([f, l]) => { if ((c[f] || "") !== (o[f] || "")) changes.push(`${l}: ${nameOf(c)}`); });
@@ -459,7 +459,9 @@ $("exportBtn").onclick = () => {
   });
   const maybes = all.filter(c => verdictOf(c) === "maybe").map(nameOf);
   const section = (k, head) => { const l = kept.filter(c => kind(c) === k); return l.length ? `  // ---- ${head} ----\n` + l.map(line).join("\n") : ""; };
-  const code = "const CARDS = [\n" + [section("photo", "Photos"), section("note", "Notes"), section("action", "Small actions")].filter(Boolean).join("\n\n") + "\n];";
+  const nej = all.filter(c => c.isSuggestion && verdictOf(c) === "drop");
+  const code = "const CARDS = [\n" + [section("photo", "Photos"), section("note", "Notes"), section("action", "Small actions")].filter(Boolean).join("\n\n") + "\n];"
+    + (nej.length ? "\n\n// Nej (förslag att ta bort ur candidates.js):\n" + nej.map(c => "// NEJ " + J(c.commons || c.img || c.note || c.action) + " " + nameOf(c)).join("\n") : "");
   $("overlayContent").innerHTML = `<div class="export">
     <h2>Exportera</h2>
     <p>Ersätt hela <code>const CARDS = [ … ];</code> i <code>cards.js</code> med texten nedan. Eller klistra in den till Claude.</p>
