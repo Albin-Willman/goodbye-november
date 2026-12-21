@@ -9,7 +9,7 @@ Nuuk ligger tre timmar efter Oslo året om, så klockan kan räknas fram i webbl
 
 ## Datumkort
 Kort som bara kan dras från ett visst datum, till exempel vintersolståndet eller Lucia.
-Ett fält som `from: "12-21"` på kortet, och `draw()` hoppar över det innan dess.
+Ett fält som `start: "12-21"` på kortet (inte `from`, det är redan signaturen på tankar), och `draw()` hoppar över det innan dess.
 
 ## Installera på telefonen
 En `manifest.json` och en ikon, så att sidan kan läggas på hemskärmen och öppnas i helskärm som en app.
