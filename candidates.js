@@ -49,8 +49,8 @@ const CANDIDATES = [
   { id: "c1u1xftc", moods: ["knuff", "sommar"], commons: "c/c6/RioChillar3.JPG", credit: "Er Komandante, CC BY 2.5", title: "Río Chíllar", text: "Vandra upp genom floden med vattnet till knäna, mellan höga klippväggar. Svalt och vackert." },
   { id: "c1g0ao17", moods: ["trott", "sommar"], commons: "8/88/Playa_de_la_Caleta_Maro.jpg", credit: "BjørnN, CC BY-SA 4.0", title: "Playa de la Caleta, Maro", text: "En nästan tom strand, vågor som rullar in och klippor på rad mot horisonten." },
 
-  // Nattuggle-humor (text cards). when: "night" = only drawn after sunset in Göteborg.
-  { id: "c1yn53u8", moods: ["skratta"], when: "night", note: "Dagens horoskop för nattugglor: Klockan är mycket. Du har rätt ändå." },
+  // Nattuggle-humor (text cards). when: "night" = only drawn after sunset in Oslo.
+  { id: "c1yn53u8", moods: ["skratta"], when: "night", note: "Dagens horoskop för nattugglor: Natten är din. Du har rätt, som vanligt." },
   { id: "c1uin2dq", moods: ["skratta"], when: "night", note: "Det är mitt i natten. Perfekt tid att ha väldigt starka åsikter om saker som inte spelar någon roll." },
   { id: "c6igtyl", moods: ["skratta", "trott"], note: "Morgonmänniskor tror att de vinner något på att gå upp tidigt. De har aldrig sett hur fint det är klockan två på natten." },
   { id: "c1t653dc", moods: ["skratta", "trott"], when: "night", note: "Ugglor har inget dåligt samvete för att de är vakna. Det ska inte du heller ha." },
@@ -80,7 +80,7 @@ const CANDIDATES = [
   { id: "c1axoea9", moods: ["skratta", "trott"], note: "T-röd. För dej som tänkt klart.", from: "Yrrol" },
   // ---- Fler texter: skratta ----
   { id: "cwoqrex", moods: ["skratta", "gratt"], title: "Ge vädret ett betyg", action: "Titta ut genom fönstret och recensera vädret som en restaurangkritiker. Hur många stjärnor får dagens grå?" },
-  { id: "cgttvc1", moods: ["skratta", "trott"], when: "night", note: "Tips: om någon frågar varför du är vaken så sent, svara bara \"forskning\" och titta allvarligt bort." },
+  { id: "cgttvc1", moods: ["skratta", "trott"], when: "night", note: "Tips: om någon frågar vad du gör vaken just nu, svara bara \"forskning\" och titta allvarligt bort." },
   { id: "cdyag81", moods: ["skratta"], note: "Statistiskt sett har minst en igelkott i världen just nu en sämre dag än du. Den sitter förmodligen fast i en ballongaffär." },
   // ---- Fler texter: sommar ----
   { id: "c11nryj9", moods: ["sommar", "gratt"], note: "Kom ihåg: första kvällen när man kan gå ut utan jacka. Den kommer, och den är alltid lite oväntad." },
@@ -93,7 +93,7 @@ const CANDIDATES = [
   { id: "cedjp9j", moods: ["trott", "gratt"], commons: "f/f9/Snow_lanterns.jpg", credit: "H. Pellikka, CC BY-SA 3.0", title: "Snölyktor", text: "Snöbollar staplade på varandra och ett ljus i mitten. Mörkret blir genast lite mysigare." },
   { id: "cjw8tnl", moods: ["sommar", "trott"], commons: "3/31/Houses_of_Reine_by_Gravdalsbukta%2C_Moskenes%2C_Nordland%2C_Norway%2C_2022_June.jpg", credit: "Ximonic (Simo Räsänen), CC BY-SA 4.0", title: "Reine i midnattsljus", text: "Röda rorbuer, spetsiga berg och en himmel som glöder fast klockan är mycket. Lofoten i juni." },
   { id: "c1p7plkd", moods: ["sommar", "trott"], commons: "1/18/View_towards_Ryten_and_Middagstinden_over_K%C3%A5kersundet_in_Flakstad%2C_Nordland%2C_Norway%2C_2022_June.jpg", credit: "Ximonic (Simo Räsänen), CC BY-SA 4.0", title: "Spegelblankt i Lofoten", text: "Fjällen speglar sig i ett sund helt utan vind. Gyllene ljus mitt i natten." },
-  { id: "c31csx2", moods: ["sommar", "trott"], commons: "7/71/VEIHOLMEN_fiskev%C3%A6r_fishing_village_Sm%C3%B8la_NORWAY_2024-09-11_Indre_havn_Hamna_%28seen_from_Olsens_Pensjonat%29_B%C3%A5ter_hus_brygge_kai_natt_%28Inner_harbor_docks_pier_fishing_vessels_boats_houses_buildings_night%29_Night_IMG_9308.jpg", credit: "Wolfmann, CC BY-SA 4.0", title: "Hamnen på natten", text: "Stilla vatten, båtar som ligger och vilar och fönster som lyser gult. Klockan är sent och det gör ingenting." },
+  { id: "c31csx2", moods: ["sommar", "trott"], commons: "7/71/VEIHOLMEN_fiskev%C3%A6r_fishing_village_Sm%C3%B8la_NORWAY_2024-09-11_Indre_havn_Hamna_%28seen_from_Olsens_Pensjonat%29_B%C3%A5ter_hus_brygge_kai_natt_%28Inner_harbor_docks_pier_fishing_vessels_boats_houses_buildings_night%29_Night_IMG_9308.jpg", credit: "Wolfmann, CC BY-SA 4.0", title: "Hamnen på natten", text: "Stilla vatten, båtar som ligger och vilar och fönster som lyser gult. Dygnets bästa timmar." },
   // ---- Skratta: svenska jättar ----
   // ---- Skratta: Dagens succulent ----
   { id: "cij88ja", moods: ["skratta"], commons: "3/34/Flickr_-_brewbooks_-_Succulent_pot.jpg", credit: "brewbooks from near Seattle, USA, CC BY-SA 2.0", title: "Dagens succulent", text: "Den taggiga i gänget, omringad av mjuka små rosetter. Alla har en sådan vän, och ingen vill byta bort den." },
@@ -196,7 +196,7 @@ const CANDIDATES = [
   { id: "c5fdrfv", moods: ["skratta", "gratt"], weather: ["sno", "kallt"], commons: "8/8f/Hedgehog_in_Snow.jpg", credit: "CainieB, CC BY-SA 4.0", title: "Första snön", text: "Nosen i vädret och tassarna i snön. Den har inte bestämt sig än." },
 
   // ---- Tidszonsvarierad (Nuuk ligger tre timmar efter Oslo, året om) ----
-  { id: "c1qzbnby", moods: ["skratta"], when: "night", note: "Du är inte uppe för sent. Du är uppe i helt normal tid, på Grönland." },
+  { id: "c1qzbnby", moods: ["skratta"], when: "night", note: "I Nuuk har kvällen knappt börjat. Bara så du vet." },
   { id: "cgkukgw", moods: ["skratta", "trott"], note: "Klockan elva i Oslo är klockan åtta i Nuuk. Att sova till elva är alltså att gå upp tidigt." },
   { id: "ctycssc", moods: ["skratta", "knuff"], title: "Tala grönländsk tid", action: "Nästa gång någon frågar varför du är trött: titta på klockan, dra bort tre timmar och säg \"för mig är det faktiskt fortfarande natt\"." },
 
@@ -205,5 +205,5 @@ const CANDIDATES = [
   { id: "c1vp8a5h", moods: ["trott", "knuff"], weather: ["klart", "kallt"], commons: "8/8a/Northern_lights_in_Greenland_%2814990374447%29.jpg", credit: "Greenland Travel, CC BY 2.0", title: "Grönländsk kväll", text: "Himlen flammar i grönt och lila över husen. Lätt att förstå varför ingen går och lägger sig." },
   { id: "cvop3yr", moods: ["sommar", "trott"], weather: ["regn", "gratt"], commons: "5/59/Midnight_sun_in_the_Disko_Bay%2C_Greenland_%2854067257281%29.jpg", credit: "Christoph Strässler, CC BY-SA 2.0", title: "Midnattssol i Diskobukten", text: "Solen står kvar över havet mitt i natten. Äntligen ett ställe som förstår dig." },
   { id: "c15ig7vc", moods: ["knuff", "sommar"], commons: "2/24/Paddling_in_the_Midnight_Sun_with_the_Broken_Engine_-_panoramio.jpg", credit: "Petr Kraumann, CC BY 3.0", title: "Liten båt, stort isberg", text: "Paddeltur i midnattssol framför en vägg av is. Motorn hade gått sönder, men titta vilken plats." },
-  { id: "c1xokcu5", moods: ["sommar", "trott"], commons: "c/c9/Qaarsut_at_midnight.jpg", credit: "Eyewall, CC BY-SA 3.0", title: "Midnatt i Qaarsut", text: "Klockan är tolv på natten och hela byn ligger i solsken. Ingen är uppe för sent här." },
+  { id: "c1xokcu5", moods: ["sommar", "trott"], commons: "c/c9/Qaarsut_at_midnight.jpg", credit: "Eyewall, CC BY-SA 3.0", title: "Midnatt i Qaarsut", text: "Klockan är tolv på natten och hela byn ligger i solsken. Natten kan vara den bästa delen av dygnet." },
 ];
