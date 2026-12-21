@@ -169,19 +169,10 @@ const CANDIDATES = [
   // ---- Ugglor ----
   { moods: ["skratta"], commons: "0/03/Burrowing_Owl_4212.jpg", credit: "Dori, CC BY-SA 3.0", title: "Mötet kunde ha varit ett mejl", text: "Den säger ingenting. Den behöver inte säga något." },
   { moods: ["skratta", "trott"], commons: "1/13/Burrowing_Owl_Preening.jpg", credit: "DoctorCondor, CC BY 4.0", title: "Inte hemma", text: "Ansiktet nerborrat i fjädrarna. Lämna ett meddelande efter tonen." },
-  { moods: ["skratta", "knuff"], commons: "4/47/Burrowing_Owl_R1_4849.jpg", credit: "Quejaytee, CC BY-SA 4.0", title: "På väg till kylskåpet", text: "Klockan är två på natten och någon har bestämt sig." },
-  { moods: ["skratta"], commons: "d/d6/Burrowing_Owl_R1_5580.jpg", credit: "Quejaytee, CC BY-SA 4.0", title: "VA?!", text: "Någon nämnde ett möte klockan åtta." },
-  { moods: ["knuff", "trott"], commons: "c/cd/Great_Grey_Owl_-_geograph.org.uk_-_8037932.jpg", credit: "Andy Stephenson, CC BY-SA 2.0", title: "Lappuggla på ingång", text: "Ljudlös, fokuserad och rakt mot dig. Så rör sig en riktig nattuggla." },
-  { moods: ["skratta"], commons: "a/ac/Great_Grey_Owl_R1_6057.jpg", credit: "Quejaytee, CC BY-SA 4.0", title: "Lappugglans blick", text: "Två runda ögon och en uppsyn som säger att du borde ha ringt först." },
-  { moods: ["trott", "gratt"], weather: ["sno", "kallt"], commons: "6/69/Strix_nebulosa_aka_the_Great_Grey_Owl_in_Tallinn_zoo_02.jpg", credit: "Loomahuviline69, CC BY 4.0", title: "Lappuggla i snön", text: "Mörkt bakom, snö framför och en uggla som trivs precis där den är." },
-  { moods: ["skratta"], commons: "9/94/Spotted_Owlet_in_Rabindra_Sarobar_November_2025_by_Tisha_Mukherjee_02.jpg", credit: "Tisha Mukherjee, CC BY-SA 4.0", title: "Perfekt gömställe", text: "Den är helt säker på att du inte ser den. Säg ingenting." },
 
   // ---- Mer Nerja ----
-  { moods: ["sommar", "gratt"], weather: ["gratt", "regn"], commons: "c/cb/BurrianaD03_%286993113983%29.jpg", credit: "michael clarke stuff, CC BY-SA 2.0", title: "Båtarna på Burriana", text: "Fiskebåtar uppdragna på sanden, bergen i dis och en strand som nästan är tom." },
-  { moods: ["trott", "sommar"], weather: ["regn"], commons: "3/38/Burriana_%286861858288%29.jpg", credit: "michael clarke stuff, CC BY-SA 2.0", title: "Under palmerna i Nerja", text: "Klippor, palmblad och vågor som rullar in i sin egen takt." },
   { moods: ["sommar", "gratt"], weather: ["gratt"], commons: "7/79/%C2%AE_NERJA_PLAYA_BURRIANA_URB._CAPISTRANO_PLAYA_-_panoramio_-_Concepcion_AMAT_ORTA%E2%80%A6.jpg", credit: "Concepcion AMAT ORTA, CC BY 3.0", title: "Vita hus ner mot havet", text: "Capistrano Playa i Nerja: terrasser, tegeltak och Medelhavet längst ner i backen." },
   { moods: ["sommar", "gratt"], weather: ["gratt", "kallt"], commons: "8/89/%C2%AE_NERJA_PLAYA_BURRIANA_URB._CAPISTRANO_PLAYA_-_panoramio_-_Concepcion_AMAT_ORTA%E2%80%A6_%288%29.jpg", credit: "Concepcion AMAT ORTA, CC BY 3.0", title: "Palmträdgård i Nerja", text: "Så grönt att man nästan glömmer hur november såg ut." },
-  { moods: ["sommar"], commons: "8/87/Nerja%2C_balcony_over_the_street_%22Calle_Almirante_Ferr%C3%A1ndiz%22.jpg", credit: "Dguendel, CC BY 3.0", title: "Balkongen i Nerja", text: "Smidesräcke, blomkrukor på rad och sol på väggen. Där skulle man kunna dricka kaffe väldigt länge." },
   { moods: ["sommar", "trott"], weather: ["regn"], commons: "1/1a/Nerja%2C_restaurant_on_the_street_%22Calle_M%C3%A1laga%22.jpg", credit: "Dguendel, CC BY 3.0", title: "Middag i Nerja", text: "Vita väggar, gröna fönsterbågar och en meny som väntar. Ingen äter före nio ändå." },
   { moods: ["sommar", "knuff"], weather: ["gratt"], commons: "1/17/Nerja%2C_the_street_%22Calle_Pintada%22%2C_middle_part.jpg", credit: "Dguendel, CC BY 3.0", title: "Calle Pintada", text: "Gå mitt i gatan med bergen framför dig och havet i ryggen. Glass på vägen." },
   { moods: ["trott", "knuff"], weather: ["regn"], commons: "8/83/Cueva_de_Nerja_02.jpg", credit: "Millars, CC BY-SA 4.0", title: "Grottan i Nerja", text: "Droppstenar i gyllene ljus, djupt under marken. Här är det alltid natt, på ett bra sätt." },
@@ -189,7 +180,6 @@ const CANDIDATES = [
   // ---- Fler succulenter ----
   { moods: ["skratta"], commons: "9/9d/Indoor_Potted_Succulents.jpg", credit: "Monicakashtam108, CC BY-SA 4.0", title: "Dagens succulent", text: "Tre kaktusar i samma skål. De kommer överens så länge ingen vänder sig om." },
   { moods: ["skratta"], commons: "a/ad/Potted_Succulent_%28Unsplash%29.jpg", credit: "Scott Webb scottwebb, CC0", title: "Dagens succulent", text: "Minimalist. Har slängt allt som inte ger glädje, inklusive resten av bilden." },
-  { moods: ["skratta"], commons: "8/82/Rooster_%26_Succulents%2C_Adigrat_%2811815313405%29.jpg", credit: "Rod Waddington, CC BY-SA 2.0", title: "Dagens succulent", text: "Succulenterna poserar perfekt. Tuppen fick panik och gömde ansiktet." },
   { moods: ["skratta"], commons: "6/68/Unidentified_Succulents_%286034783302%29.jpg", credit: "stephen boisvert, CC BY 2.0", title: "Dagens succulent", text: "Alla har satt sig längs kanten och låtsas att de inte såg den tomma platsen i mitten." },
   { moods: ["skratta"], commons: "a/ad/Echeveria_chihuahuaensis_rosette.png", credit: "WidmerBotanicals, CC BY-SA 4.0", title: "Dagens succulent", text: "Har målat naglarna röda, varenda en. Det är insatsen som räknas." },
   { moods: ["skratta"], commons: "6/60/Echeveria_derenbergii.jpg", credit: "Saishreyaswiki, CC BY-SA 4.0", title: "Dagens succulent", text: "Störst i familjen och ser till att hamna i mitten på varje gruppfoto." },
@@ -197,20 +187,11 @@ const CANDIDATES = [
   { moods: ["skratta"], commons: "3/3f/Aloe_polyphylla_%28spiral_aloe%29%2C_flowering_plant_in_a_rock_garden_%28SaatPilot%29.jpg", credit: "Steffen Bauer SaatPilot, CC BY 4.0", title: "Dagens succulent", text: "Växer i en perfekt spiral och har dessutom satt blommor i håret. Lite väl mycket för en vardag." },
 
   // ---- Fler röda skor ----
-  { moods: ["knuff", "gratt"], commons: "1/17/Red_point-toe_high-heeled_shoes_%2820210403151821%29.jpg", credit: "N509FZ, CC BY-SA 4.0", title: "Kanske en röd sko?", text: "Knallröd lack och en klack som hörs i hela trapphuset. Ingen missar att du har kommit." },
-  { moods: ["sommar"], weather: ["regn"], commons: "7/74/Michael_Kors_Kayden_Thong_Dianetten_-_Zehentrenner_40S4KDFA4Q_Lackoptik_hellrot_%28mandarin_red%29_%283%29_%2816504149468%29.jpg", credit: "SPERA.de Designerschuhe, Taschen und Accessoires from Deutschland, CC BY 2.0", title: "Kanske en röd sko?", text: "Platta, blanka och med rosett. Kräver bara tjugofem grader till." },
   { moods: ["gratt", "knuff"], commons: "2/29/1947_shoes_by_Newton_Elkin_of_Philadelphia.jpg", credit: "Laura Blanchard, CC BY-SA 2.0", title: "Kanske en röd sko?", text: "Från 1947, med korsade remmar runt vristen. Gjorda för någon som tänkte dansa." },
   { moods: ["knuff", "skratta"], commons: "5/53/Bordeauxrode_su%C3%A8de_laars%2C_cowboy-model%2C_met_siergesp%2C_objectnr_69483-1-2.JPG", credit: "Museum Rotterdam, CC BY-SA 3.0", title: "Kanske en röd sko?", text: "Cowboyboots i röd mocka. Hästen ingår inte." },
-  { moods: ["gratt"], commons: "0/06/Paar_rode_su%C3%A8de_damesschoenen_met_hoge_hak_en_knopen%2C_%E2%80%9CCorbeau%E2%80%9D%2C_objectnr_87260-1-2.JPG", credit: "Corbeau, CC BY-SA 3.0", title: "Kanske en röd sko?", text: "Röd mocka med två blanka knappar, som körsbär. Det är detaljerna som gör det." },
-  { moods: ["knuff"], commons: "f/f9/Rode_met_donkerblauwe_su%C3%A8de_sportschoenen%2C_rubberen_zool%2C_gestikte_rand%2C_objectnr_68986-1-2.JPG", credit: "Museum Rotterdam, CC BY-SA 3.0", title: "Kanske en röd sko?", text: "Röda mockaskor med blå snören. Redo för promenad, helst en lång." },
-  { moods: ["gratt", "knuff"], commons: "0/00/Rode_su%C3%A8de_damesschoenen_met_donkerblauwe_leren_biezen%2C_objectnr_69380-1-2%281%29.JPG", credit: "Museum Rotterdam, CC BY-SA 3.0", title: "Kanske en röd sko?", text: "Röd mocka med mörkblå kanter och öppen tå. De har varit på fler fester än vi." },
 
   // ---- Igelkottar ----
-  { moods: ["sommar", "skratta"], weather: ["gratt"], commons: "c/cb/Erinaceus_europaeus_%28Linnaeus%2C_1758%29.jpg", credit: "Michael Gäbler, CC BY-SA 3.0", title: "Igelkott bland violer", text: "Har hittat det finaste stället i trädgården och tänker inte dela med sig." },
-  { moods: ["skratta", "gratt"], weather: ["gratt"], commons: "e/e1/Erinaceus_europaeus_LC0119.jpg", credit: "Jörg Hempel, CC BY-SA 2.0 de", title: "Höstigelkott", text: "Letar efter en lövhög att sova i till april. Enda vettiga novemberstrategin." },
-  { moods: ["skratta", "knuff"], commons: "9/9a/Erinaceus_europaeus_in_Avesta_07.jpg", credit: "Calle Eklund/V-wolf, CC BY-SA 3.0", title: "Igelkott i Avesta", text: "Mitt på asfalten med bestämda steg. Den har ett ärende." },
   { moods: ["skratta"], commons: "a/ad/Baby_Hedgehog.jpg", credit: "LazyDaisie, CC BY-SA 3.0", title: "Mycket liten igelkott", text: "Rund, taggig och fortfarande lite osäker på hur allt fungerar." },
   { moods: ["skratta"], commons: "1/10/Atelerix_albiventris_-_female_five_months.jpg", credit: "PePeEfe, CC BY-SA 4.0", title: "Googlar sig själv", text: "En igelkott framför Wikipediaartikeln om igelkottar. Den har några synpunkter." },
-  { moods: ["skratta", "gratt"], commons: "1/1b/Atelerix_albiventris_in_Spain.jpg", credit: "Nacaru, CC BY-SA 4.0", title: "Nyfiken i en strut", text: "Stora öron, spetsig nos och en frisyr som håller hela dagen." },
   { moods: ["skratta", "gratt"], weather: ["sno", "kallt"], commons: "8/8f/Hedgehog_in_Snow.jpg", credit: "CainieB, CC BY-SA 4.0", title: "Första snön", text: "Nosen i vädret och tassarna i snön. Den har inte bestämt sig än." },
 ];
