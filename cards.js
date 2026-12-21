@@ -184,6 +184,11 @@ const CARDS = [
   { moods: ["skratta"], commons: "a/ad/Baby_Hedgehog.jpg", credit: "LazyDaisie, CC BY-SA 3.0", title: "Mycket liten igelkott", text: "Rund, taggig och fortfarande lite osäker på hur allt fungerar." },
   { moods: ["skratta"], commons: "1/10/Atelerix_albiventris_-_female_five_months.jpg", credit: "PePeEfe, CC BY-SA 4.0", title: "Googlar sig själv", text: "En igelkott framför Wikipediaartikeln om igelkottar. Den har några synpunkter." },
   { moods: ["skratta", "gratt"], weather: ["sno", "kallt"], commons: "8/8f/Hedgehog_in_Snow.jpg", credit: "CainieB, CC BY-SA 4.0", title: "Första snön", text: "Nosen i vädret och tassarna i snön. Den har inte bestämt sig än." },
+  { moods: ["trott", "skratta"], weather: ["klart"], commons: "7/75/Nuuk%2C_Greenland_skyline_at_night_under_the_northern_lights_%28Quintin_Soloviev%29.png", credit: "Quintin Soloviev, CC BY-SA 4.0", title: "Hemma i Nuuk", text: "Norrsken över stan och ljus i fönstren. Här är du inte tidszonsvarierad, här är du i fas." },
+  { moods: ["trott", "knuff"], weather: ["klart", "kallt"], commons: "8/8a/Northern_lights_in_Greenland_%2814990374447%29.jpg", credit: "Greenland Travel, CC BY 2.0", title: "Grönländsk kväll", text: "Himlen flammar i grönt och lila över husen. Lätt att förstå varför ingen går och lägger sig." },
+  { moods: ["sommar", "trott"], weather: ["regn", "gratt"], commons: "5/59/Midnight_sun_in_the_Disko_Bay%2C_Greenland_%2854067257281%29.jpg", credit: "Christoph Strässler, CC BY-SA 2.0", title: "Midnattssol i Diskobukten", text: "Solen står kvar över havet mitt i natten. Äntligen ett ställe som förstår dig." },
+  { moods: ["knuff", "sommar"], commons: "2/24/Paddling_in_the_Midnight_Sun_with_the_Broken_Engine_-_panoramio.jpg", credit: "Petr Kraumann, CC BY 3.0", title: "Liten båt, stort isberg", text: "Paddeltur i midnattssol framför en vägg av is. Motorn hade gått sönder, men titta vilken plats." },
+  { moods: ["sommar", "trott"], commons: "c/c9/Qaarsut_at_midnight.jpg", credit: "Eyewall, CC BY-SA 3.0", title: "Midnatt i Qaarsut", text: "Klockan är tolv på natten och hela byn ligger i solsken. Ingen är uppe för sent här." },
 
   // ---- Notes ----
   { moods: ["trott"], note: "Du behöver inte göra något mer idag. Det räcker precis som det är." },
@@ -214,6 +219,8 @@ const CARDS = [
   { moods: ["skratta"], weather: ["sno"], note: "Snö: vatten som har klätt upp sig." },
   { moods: ["skratta", "knuff"], weather: ["kallt"], note: "Det är inte för kallt. Det är precis lagom för den som badar frivilligt i december." },
   { moods: ["skratta", "trott"], when: "day", note: "Klockan är fortfarande dag. Håll ut, snart är det din tid på dygnet." },
+  { moods: ["skratta"], when: "night", note: "Du är inte uppe för sent. Du är uppe i helt normal tid, på Grönland." },
+  { moods: ["skratta", "trott"], note: "Klockan elva i Oslo är klockan åtta i Nuuk. Att sova till elva är alltså att gå upp tidigt." },
 
   // ---- Small actions ----
   { moods: ["gratt", "trott"], when: "day", weather: ["klart"], title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
@@ -230,4 +237,5 @@ const CARDS = [
   { moods: ["skratta", "knuff"], title: "Döp något", action: "Ge en krukväxt, en cykel eller en brödrost ett namn. Hälsa på den i morgon också." },
   { moods: ["sommar", "trott"], title: "Sommarbilder", action: "Bläddra tillbaka till juli i telefonen och stanna vid den första bilden som gör dig glad." },
   { moods: ["trott", "gratt"], when: "night", weather: ["klart"], title: "Titta upp", action: "Gå ut dit det är som mörkast och titta upp i en minut. Ögonen behöver lite tid, sedan kommer stjärnorna." },
+  { moods: ["skratta", "knuff"], title: "Tala grönländsk tid", action: "Nästa gång någon frågar varför du är trött: titta på klockan, dra bort tre timmar och säg \"för mig är det faktiskt fortfarande natt\"." },
 ];

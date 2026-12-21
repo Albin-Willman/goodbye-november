@@ -197,30 +197,13 @@ const CANDIDATES = [
 
   // ---- Tidszonsvarierad (Nuuk ligger tre timmar efter Oslo, året om) ----
   { moods: ["skratta"], when: "night", note: "Du är inte uppe för sent. Du är uppe i helt normal tid, på Grönland." },
-  { moods: ["skratta", "trott"], when: "day", note: "Trött? Självklart. Kroppen är kvar i Nuuk, och där är klockan tre timmar mindre." },
-  { moods: ["skratta"], note: "Diagnos: tidszonsvarierad. Orsak: född tre timmar för långt österut. Behandling: Grönland." },
-  { moods: ["skratta", "knuff"], note: "Du är aldrig sen. Du är punktlig i Nuuk." },
   { moods: ["skratta", "trott"], note: "Klockan elva i Oslo är klockan åtta i Nuuk. Att sova till elva är alltså att gå upp tidigt." },
-  { moods: ["skratta"], when: "night", note: "Klockan två på natten i Oslo är klockan elva på kvällen i Nuuk. En fullt respektabel tid att vara vaken." },
-  { moods: ["skratta", "gratt"], note: "De tidszonsvarierades riksförbund kallar till årsmöte i Nuuk. Mötet börjar när alla har vaknat." },
-  { moods: ["skratta", "gratt"], weather: ["sno", "kallt"], note: "Snö, kallt vatten och tre timmars sovmorgon. Vi borde ha fötts på Grönland." },
   { moods: ["skratta", "knuff"], title: "Tala grönländsk tid", action: "Nästa gång någon frågar varför du är trött: titta på klockan, dra bort tre timmar och säg \"för mig är det faktiskt fortfarande natt\"." },
-  { moods: ["skratta", "trott"], title: "Ställ om klockan", action: "Lägg till Nuuk i världsklockan på telefonen. Titta på den varje gång du får dåligt samvete för dygnsrytmen." },
 
   // ---- Grönland ----
   { moods: ["trott", "skratta"], weather: ["klart"], commons: "7/75/Nuuk%2C_Greenland_skyline_at_night_under_the_northern_lights_%28Quintin_Soloviev%29.png", credit: "Quintin Soloviev, CC BY-SA 4.0", title: "Hemma i Nuuk", text: "Norrsken över stan och ljus i fönstren. Här är du inte tidszonsvarierad, här är du i fas." },
   { moods: ["trott", "knuff"], weather: ["klart", "kallt"], commons: "8/8a/Northern_lights_in_Greenland_%2814990374447%29.jpg", credit: "Greenland Travel, CC BY 2.0", title: "Grönländsk kväll", text: "Himlen flammar i grönt och lila över husen. Lätt att förstå varför ingen går och lägger sig." },
-  { moods: ["skratta", "gratt"], weather: ["gratt"], commons: "d/d6/Tasiilaq_14.jpg", credit: "Clemens Stockner, CC BY-SA 4.0", title: "Vårt hus på Grönland", text: "Gult, lagom stort och med isberg i utsikten. Tre timmars sovmorgon ingår." },
-  { moods: ["sommar", "gratt"], weather: ["gratt"], commons: "5/55/Village_of_Tasiilaq%3B_View_from_Hotel_Angmagsallik_%285563135178%29.jpg", credit: "Christine Zenino, CC BY 2.0", title: "Tasiilaq", text: "Röda, blå och gröna hus runt en vik full av is. En bra plats för den som är född i fel tidszon." },
-  { moods: ["gratt", "knuff"], weather: ["sno", "kallt"], commons: "c/c0/Church_in_Ilulissat_with_Icebergs.jpg", credit: "Ekrem Canli, CC BY-SA 4.0", title: "Kyrkan i Ilulissat", text: "Ett rött hus, en liten kyrka och ett hav fullt av isberg. Utsikt på riktigt." },
-  { moods: ["skratta"], weather: ["sno"], commons: "2/2e/Beware_of_Dog_Sleds.jpg", credit: "Pamela Hathaway, CC BY-SA 3.0", title: "Varning för hundsläde", text: "Rosa himmel och en helt vanlig vägskylt. Helt vanlig på Grönland, alltså." },
-  { moods: ["knuff", "gratt"], weather: ["kallt", "klart"], commons: "b/b3/Dog_sled_in_Tasiilaq_Greenland.jpg", credit: "Christine Zenino, CC BY 2.0", title: "Parkerad släde", text: "Isberg på vattnet, snö på topparna och släden redo för nästa säsong." },
-  { moods: ["skratta", "knuff"], weather: ["sno", "kallt"], commons: "0/04/Greenland_467_%2835130903436%29.jpg", credit: "Markus Trienke, CC BY-SA 2.0", title: "På väg till mötet", text: "Tungorna ute, tassarna i snön och ingen som vet vad klockan är." },
-  { moods: ["skratta"], commons: "7/74/Greenland_dogs_upernavik_2007-06-19.jpg", credit: "Kim Hansen, CC BY-SA 3.0", title: "Riksförbundets styrelse", text: "De tidszonsvarierades styrelse samlad i Upernavik. Beslut: förmiddagen skjuts upp." },
-  { moods: ["skratta", "gratt"], weather: ["gratt"], commons: "3/31/Greenland_sled_dogs_puppies_ilulissat.jpg", credit: "Buiobuione, CC BY-SA 4.0", title: "Nya medlemmar", text: "Slädhundsvalpar i Ilulissat. Redan nu emot att gå upp tidigt." },
-  { moods: ["skratta", "trott"], commons: "e/ed/Ilulissat_sled_dog_Greenlander_buiobuione.jpg", credit: "Buiobuione, CC BY-SA 4.0", title: "Någon sa åtta noll noll", text: "En slädhund med tassen för ansiktet. Den räknar om till grönländsk tid." },
   { moods: ["sommar", "trott"], weather: ["regn", "gratt"], commons: "5/59/Midnight_sun_in_the_Disko_Bay%2C_Greenland_%2854067257281%29.jpg", credit: "Christoph Strässler, CC BY-SA 2.0", title: "Midnattssol i Diskobukten", text: "Solen står kvar över havet mitt i natten. Äntligen ett ställe som förstår dig." },
   { moods: ["knuff", "sommar"], commons: "2/24/Paddling_in_the_Midnight_Sun_with_the_Broken_Engine_-_panoramio.jpg", credit: "Petr Kraumann, CC BY 3.0", title: "Liten båt, stort isberg", text: "Paddeltur i midnattssol framför en vägg av is. Motorn hade gått sönder, men titta vilken plats." },
   { moods: ["sommar", "trott"], commons: "c/c9/Qaarsut_at_midnight.jpg", credit: "Eyewall, CC BY-SA 3.0", title: "Midnatt i Qaarsut", text: "Klockan är tolv på natten och hela byn ligger i solsken. Ingen är uppe för sent här." },
-  { moods: ["sommar", "trott"], weather: ["gratt"], commons: "c/c1/Emanuel_A._Petersen_-_Midnatsol.png", credit: "Emanuel Petersen, Public domain", title: "Midnattssol i olja", text: "Emanuel A. Petersen målade Grönland så här. Alla är ute, ingen sover." },
 ];
