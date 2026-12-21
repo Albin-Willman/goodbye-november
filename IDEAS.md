@@ -13,11 +13,3 @@ Ett fält som `from: "12-21"` på kortet, och `draw()` hoppar över det innan de
 
 ## Installera på telefonen
 En `manifest.json` och en ikon, så att sidan kan läggas på hemskärmen och öppnas i helskärm som en app.
-
-## Sparade kort som byter rubrik
-Ett sparat (♥) kort känns igen bland annat på sin rubrik. Byts rubriken försvinner kortet ur
-"Sparade" utan att märkas. Det går att lösa genom att känna igen kort på bilden eller texten i stället.
-
-## kurera: omformulerade förslag
-Om ett förslag ändras i `candidates.js` (till exempel ny rubrik) räknas det som ett nytt förslag,
-och tidigare Ja/Nej/Kanske för det försvinner.

@@ -69,6 +69,10 @@
   .tile .textcard .act { font-size: .95rem; line-height: 1.45; outline: none; border-radius: 4px; }
   .tile .textcard .from { font-style: italic; color: #8a7b5a; font-size: .85rem; outline: none; border-radius: 4px; }
   .tile .textcard [contenteditable]:focus { background: #fff; box-shadow: 0 0 0 4px #fff; color: #2b2b2b; }
+  .tile .meta { display: flex; gap: 8px; align-items: baseline; margin: 2px 0 6px; font-size: .75rem; color: var(--muted); }
+  .tile .meta .cid { font-family: ui-monospace, monospace; opacity: .7; user-select: all; }
+  .tile .meta .comment { flex: 1; outline: none; border-radius: 4px; font-style: italic; }
+  .tile .meta .comment:empty::before { content: attr(data-ph); opacity: .55; }
   .tile .textcard [contenteditable]:empty::before { content: attr(data-ph); color: #b3a88f; }
   .tile .textcard .badge { background: #4a3b1d; color: #f7f3ea; border-radius: 6px; padding: 1px 6px; }
   .card .note-text { font-family: Fraunces, Georgia, serif; font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.35; color: #2b2b2b; padding: 26px 4px 10px; }
@@ -203,9 +207,9 @@ const SHORT = { trott: "trött", gratt: "grått", sommar: "sommar", skratta: "sk
 const moodLabel = id => (MOODS.find(m => m.id === id) || {}).label || id;
 
 // All cards (ids from the untouched content) + suggested photos + locally added cards
-const originals = CARDS.map(c => ({ ...c, id: cardId(c) }));
+const originals = CARDS.map(c => ({ ...c, id: c.id || cardId(c) }));
 const known = new Set(originals.map(c => c.id));
-const suggestions = (typeof CANDIDATES === "undefined" ? [] : CANDIDATES).map(c => ({ ...c, id: cardId(c) })).filter(c => !known.has(c.id));
+const suggestions = (typeof CANDIDATES === "undefined" ? [] : CANDIDATES).map(c => ({ ...c, id: c.id || cardId(c) })).filter(c => !known.has(c.id));
 function cards() {
   const withEdits = (c, extra) => ({ ...c, ...(state.edits[c.id] || {}), id: c.id, ...extra });
   return originals.map(c => withEdits(c, { isNew: false }))
@@ -281,7 +285,8 @@ function tile(c, i) {
 const WHEN = [["", "Alltid"], ["day", "☀ Dag"], ["night", "☾ Natt"]];
 const WEATHER = [["regn", "🌧 regn"], ["sno", "❄ snö"], ["klart", "✧ klart"], ["gratt", "☁ grått"], ["kallt", "🥶 kallt"]];
 function moodAndVerdict(c, v) {
-  return `<div class="moods when"><span>När:</span>${WHEN.map(([w, l]) => `<button class="${(c.when || "") === w ? "on" : ""}" data-when="${w}">${l}</button>`).join("")}</div>
+  return `<div class="meta"><span class="cid" title="Kortets id">${esc(c.id)}</span>${ed("comment", "comment", c.comment, "Kommentar (syns inte på sidan)")}</div>
+      <div class="moods when"><span>När:</span>${WHEN.map(([w, l]) => `<button class="${(c.when || "") === w ? "on" : ""}" data-when="${w}">${l}</button>`).join("")}</div>
       <div class="moods when"><span>Väder:</span>${WEATHER.map(([w, l]) => `<button class="${(c.weather || []).includes(w) ? "on" : ""}" data-weather="${w}" title="Visas oftare när det är ${l.split(" ")[1]} i Oslo">${l}</button>`).join("")}</div>
       <div class="moods">${MOODS.map(m => `<button class="${c.moods.includes(m.id) ? "on" : ""}" data-mood="${m.id}" title="${esc(m.label)}">${m.icon} ${esc(SHORT[m.id] || m.id)}</button>`).join("")}</div>
       <div class="verdict">
@@ -319,7 +324,7 @@ $("grid").addEventListener("focusout", e => {
   const c = cards().find(x => x.id === id);
   if (val !== (c[f] || "")) edit(id, { [f]: val });
 });
-$("grid").addEventListener("keydown", e => { if (e.key === "Enter" && ["title", "from"].includes(e.target.dataset.field)) { e.preventDefault(); e.target.blur(); } });
+$("grid").addEventListener("keydown", e => { if (e.key === "Enter" && ["title", "from", "comment"].includes(e.target.dataset.field)) { e.preventDefault(); e.target.blur(); } });
 
 // ---------- preview, looks like the real card ----------
 let cur = 0;
@@ -439,6 +444,10 @@ $("writeAdd").onclick = () => {
 // ---------- export ----------
 const J = JSON.stringify;
 function line(c) {
+  const out = line0(c), id = `id: ${J(c.id)}, `, cm = c.comment ? `, comment: ${J(c.comment)}` : "";
+  return out.replace(/^  \{ /, "  { " + id).replace(/ \},$/, cm + " },");
+}
+function line0(c) {
   const moods = `moods: [${c.moods.map(m => J(m)).join(", ")}]` + (c.when ? `, when: ${J(c.when)}` : "") + (c.weather && c.weather.length ? `, weather: [${c.weather.map(w => J(w)).join(", ")}]` : "");
   if (kind(c) === "note") return `  { ${moods}, note: ${J(c.note)}${c.from ? `, from: ${J(c.from)}` : ""} },`;
   if (kind(c) === "action") return `  { ${moods}, ${c.title ? `title: ${J(c.title)}, ` : ""}action: ${J(c.action)} },`;
@@ -457,6 +466,7 @@ $("exportBtn").onclick = () => {
     else if (verdictOf(c) === "drop") changes.push(`Tas bort: ${nameOf(o)}`);
     else {
       FIELDS[kind(c)].forEach(([f, l]) => { if ((c[f] || "") !== (o[f] || "")) changes.push(`${l}: ${nameOf(c)}`); });
+      if ((c.comment || "") !== (o.comment || "")) changes.push(`Kommentar: ${nameOf(c)}`);
       if ((c.weather || []).join() !== (o.weather || []).join()) changes.push(`Väder: ${nameOf(c)} (${(c.weather || []).join(", ") || "inget"})`);
       if ((c.when || "") !== (o.when || "")) changes.push(`När: ${nameOf(c)} (${c.when === "day" ? "bara dag" : c.when === "night" ? "bara natt" : "alltid"})`);
       if (c.moods.join() !== o.moods.join()) changes.push(`Stämningar: ${nameOf(c)} (${c.moods.join(", ")})`);

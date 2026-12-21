@@ -188,7 +188,7 @@ function cardId(c) { // stable id from content, so editing the list doesn't need
   let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
   return "c" + (h >>> 0).toString(36);
 }
-CARDS.forEach(c => c.id = cardId(c));
+CARDS.forEach(c => c.id = c.id || cardId(c)); // cards carry a fixed id; older ones were computed from their content
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 
 function imgUrl(c, w) {
