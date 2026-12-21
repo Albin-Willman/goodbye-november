@@ -198,7 +198,7 @@ const CARDS = [
   { id: "cmgodfl", moods: ["knuff"], note: "Det behöver inte bli bra. Det räcker att det blir gjort. Börja med det minsta lilla steget." },
   { id: "c4anof6", moods: ["skratta"], note: "November är slut. Officiellt. Du vann." },
   { id: "c5uyjhq", moods: ["sommar"], weather: ["sno", "gratt"], note: "Om ungefär sex månader är det midsommarafton. Sill, jordgubbar och en blomkrans som kliar lite." },
-  { id: "c1yn53u8", moods: ["skratta"], when: "night", note: "Dagens horoskop för nattugglor: Natten är din. Du har rätt, som vanligt." },
+  { id: "c1yn53u8", moods: ["skratta"], when: "night", note: "Dagens horoskop för nattugglor: Klockan är mycket. Du har rätt ändå." },
   { id: "c1uin2dq", moods: ["skratta"], when: "night", note: "Det är mitt i natten. Perfekt tid att ha väldigt starka åsikter om saker som inte spelar någon roll." },
   { id: "c6igtyl", moods: ["skratta", "trott"], note: "Morgonmänniskor tror att de vinner något på att gå upp tidigt. De har aldrig sett hur fint det är klockan två på natten." },
   { id: "c1t653dc", moods: ["skratta", "trott"], when: "night", note: "Ugglor har inget dåligt samvete för att de är vakna. Det ska inte du heller ha." },
@@ -219,7 +219,7 @@ const CARDS = [
   { id: "c15sz0fz", moods: ["skratta"], weather: ["sno"], note: "Snö: vatten som har klätt upp sig." },
   { id: "c3ll37n", moods: ["skratta", "knuff"], weather: ["kallt"], note: "Det är inte för kallt. Det är precis lagom för den som badar frivilligt i december." },
   { id: "c1c6bt6b", moods: ["skratta", "trott"], when: "day", note: "Klockan är fortfarande dag. Håll ut, snart är det din tid på dygnet." },
-  { id: "c1qzbnby", moods: ["skratta"], when: "night", note: "I Nuuk har kvällen knappt börjat. Bara så du vet." },
+  { id: "c1qzbnby", moods: ["skratta"], when: "night", note: "Du är inte uppe för sent. Du är uppe i helt normal tid, på Grönland." },
   { id: "cgkukgw", moods: ["skratta", "trott"], note: "Klockan elva i Oslo är klockan åtta i Nuuk. Att sova till elva är alltså att gå upp tidigt." },
 
   // ---- Small actions ----

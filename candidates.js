@@ -50,7 +50,7 @@ const CANDIDATES = [
   { id: "c1g0ao17", moods: ["trott", "sommar"], commons: "8/88/Playa_de_la_Caleta_Maro.jpg", credit: "BjørnN, CC BY-SA 4.0", title: "Playa de la Caleta, Maro", text: "En nästan tom strand, vågor som rullar in och klippor på rad mot horisonten." },
 
   // Nattuggle-humor (text cards). when: "night" = only drawn after sunset in Oslo.
-  { id: "c1yn53u8", moods: ["skratta"], when: "night", note: "Dagens horoskop för nattugglor: Natten är din. Du har rätt, som vanligt." },
+  { id: "c1yn53u8", moods: ["skratta"], when: "night", note: "Dagens horoskop för nattugglor: Klockan är mycket. Du har rätt ändå." },
   { id: "c1uin2dq", moods: ["skratta"], when: "night", note: "Det är mitt i natten. Perfekt tid att ha väldigt starka åsikter om saker som inte spelar någon roll." },
   { id: "c6igtyl", moods: ["skratta", "trott"], note: "Morgonmänniskor tror att de vinner något på att gå upp tidigt. De har aldrig sett hur fint det är klockan två på natten." },
   { id: "c1t653dc", moods: ["skratta", "trott"], when: "night", note: "Ugglor har inget dåligt samvete för att de är vakna. Det ska inte du heller ha." },
@@ -196,7 +196,7 @@ const CANDIDATES = [
   { id: "c5fdrfv", moods: ["skratta", "gratt"], weather: ["sno", "kallt"], commons: "8/8f/Hedgehog_in_Snow.jpg", credit: "CainieB, CC BY-SA 4.0", title: "Första snön", text: "Nosen i vädret och tassarna i snön. Den har inte bestämt sig än." },
 
   // ---- Tidszonsvarierad (Nuuk ligger tre timmar efter Oslo, året om) ----
-  { id: "c1qzbnby", moods: ["skratta"], when: "night", note: "I Nuuk har kvällen knappt börjat. Bara så du vet." },
+  { id: "c1qzbnby", moods: ["skratta"], when: "night", note: "Du är inte uppe för sent. Du är uppe i helt normal tid, på Grönland." },
   { id: "cgkukgw", moods: ["skratta", "trott"], note: "Klockan elva i Oslo är klockan åtta i Nuuk. Att sova till elva är alltså att gå upp tidigt." },
   { id: "ctycssc", moods: ["skratta", "knuff"], title: "Tala grönländsk tid", action: "Nästa gång någon frågar varför du är trött: titta på klockan, dra bort tre timmar och säg \"för mig är det faktiskt fortfarande natt\"." },
 
