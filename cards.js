@@ -26,7 +26,7 @@ const MOODS = [
 const CARDS = [
   // ---- Photos ----
   { moods: ["gratt", "sommar"], weather: ["regn", "gratt"], img: "1613395877344-13d4a8e0d49e", title: "Santorinis blå", text: "Vita väggar, blå kupoler och ett hav som aldrig tar slut. Inte ett grått moln i sikte." },
-  { moods: ["gratt", "sommar"], weather: ["regn", "gratt"], img: "1515238152791-8216bfdf89a7", title: "Palmstrand", text: "Kritvit sand, turkost vatten och en palm som ger lagom med skugga." },
+  { moods: ["gratt", "sommar"], weather: ["regn", "gratt", "kallt"], img: "1515238152791-8216bfdf89a7", title: "Palmstrand", text: "Kritvit sand, turkost vatten och en palm som ger lagom med skugga." },
   { moods: ["knuff", "gratt"], weather: ["sno", "klart"], img: "1551524559-8af4e6624178", title: "Puderdag", text: "Snö som faktiskt förblir vit, under en knallblå himmel." },
   { moods: ["sommar", "trott"], img: "1473116763249-2faaef81ccda", title: "Sommarkväll vid havet", text: "Den där sena sommarkvällen när solen inte vill gå ner och vattnet fortfarande är varmt efter dagen." },
   { moods: ["gratt"], weather: ["gratt"], img: "1462275646964-a0e3386b89fa", title: "Körsbärsblom", text: "Våren kommer. Det gör den alltid. Rosa kronblad överallt." },
@@ -149,6 +149,22 @@ const CARDS = [
   { moods: ["sommar", "knuff"], commons: "7/77/Horses_grazing_at_Trunkol_meadow%2C_Jammu_and_Kashmir%2C_India_%28crop%29.jpg", credit: "UnpetitproleX, CC BY 4.0", title: "Bergsäng", text: "En häst som betar på en solig sluttning, och bakom den en hel dalgång med barrskog och berg. Luften ser kall och klar ut." },
   { moods: ["trott", "knuff"], commons: "8/85/Misty_morning_%2830086110540%29.jpg", credit: "Susanne Nilsson, CC BY-SA 2.0", title: "Dimmig morgon", text: "Solen har just gått upp, dimman ligger kvar över hagen och hästarna står i det rosa ljuset. Värt att gå upp för, en gång." },
   { moods: ["trott", "gratt"], commons: "a/a2/Misty_morning_%2830171902396%29.jpg", credit: "Susanne Nilsson, CC BY-SA 2.0", title: "Morgonljus", text: "En häst som tittar rakt mot kameran med soluppgångens färger bakom sig och dimma runt hovarna." },
+  { moods: ["trott", "skratta"], commons: "9/97/Fennec_Fox_%28Vulpes_zerda%29_-sleeping_-Wilhelma_Zoo-8.jpg", credit: "dierk schaefer, CC BY 2.0", title: "Hör allt, bryr sig inte", text: "En ökenräv med världens största öron och noll intresse av att vakna." },
+  { moods: ["trott", "skratta"], commons: "b/b0/Fox_sleeping_%2851901324463%29.jpg", credit: "Raita Futo from Tokyo, Japan, CC BY 2.0", title: "Fem minuter till", text: "Tassen över kanten och ögonen stängda. Rör den inte." },
+  { moods: ["skratta", "trott"], commons: "6/67/An_owl_portrait_%2852264733713%29.jpg", credit: "Ted Moravec, CC0", title: "Före kaffet", text: "En fjälluggla som har blivit väckt på förmiddagen. Du vet känslan." },
+  { moods: ["skratta"], commons: "9/90/Portrait_of_an_owl_%286785773058%29.jpg", credit: "Alias 0591 from the Netherlands, CC BY 2.0", title: "Sa du god morgon?", text: "Säg det en gång till. Långsamt." },
+  { moods: ["skratta", "gratt"], commons: "f/fe/Hedgehog_on_grass_in_the_morning.jpg", credit: "byapryl, CC0", title: "Igelkott på väg", text: "Morgonpromenad i gräset. Ska inte kastas." },
+  { moods: ["trott", "knuff"], weather: ["klart", "kallt"], commons: "e/ea/Aurora_over_Paniqsigvik_shelter_cabin_at_Selawik_National_Wildlife_Refuge_%2852828616523%29.jpg", credit: "USFWSAlaska, Public domain", title: "Norrsken över stugan", text: "Ljus i fönstret, ett spår i snön och grönt sken över hela himlen." },
+  { moods: ["trott", "gratt"], weather: ["sno", "kallt"], commons: "8/84/Cozy_cabin_at_night_%2851080375076%29.jpg", credit: "USFWSAlaska, Public domain", title: "Ljus i stugan", text: "Mörk skog, djup snö och två fönster som lyser. Någon är hemma." },
+  { moods: ["gratt", "trott"], weather: ["sno"], commons: "9/94/Light_-_natural_or_man-made_-_cheers_up_the_night._%288af05139-1dd8-b71c-0736-ed2066478317%29.jpg", credit: "NPS Photo, Public domain", title: "Snöfall och ljusslingor", text: "Ett timmerhus med röda ljus längs trappan och stora flingor i luften." },
+  { moods: ["sommar", "trott"], commons: "0/0c/Yellow_%28Unsplash_wdTEHCq1mRo%29.jpg", credit: "Alan Chen chzenan, CC0", title: "Eld på stranden", text: "Alla sitter kvar runt elden fast det har blivit mörkt. Havet hörs precis bakom." },
+  { moods: ["trott", "knuff"], weather: ["sno"], commons: "2/2c/Tiilliruukinlahti_%286741303487%29.jpg", credit: "Timo Newton-Syms, CC BY-SA 2.0", title: "Gatlyktan i parken", text: "Snön ligger tung på grenarna och hela skogen blir guld av en enda lampa. Kvällspromenad i Finland." },
+  { moods: ["sommar"], weather: ["gratt", "regn"], commons: "4/48/Verdens_Ende%2C_F%C3%A6rder_fyr_lighthouse%2C_Oslofjorden%2C_Norway%2C_sommernatt%2C_summer_evening%2C_twilight%2C_svaberg%2C_etc_taken_by_John_Christian_Fjellestad_2025-07-19_-_Havvind-73.jpg", credit: "John Christian Fjellestad, CC BY 4.0", title: "Sommarkväll vid Verdens Ende", text: "Svaberg, ett gäng som inte vill gå hem och Færder fyr som blinkar längst ut i Oslofjorden." },
+  { moods: ["trott", "sommar"], weather: ["regn"], commons: "4/47/Andaman_Sea_at_night%2C_Moonset%2C_Moonlight.jpg", credit: "Vyacheslav Argenberg, CC BY 4.0", title: "Mångata", text: "Månen över Andamansjön och en silvergata hela vägen in till stranden." },
+  { moods: ["trott", "knuff"], weather: ["klart"], commons: "6/6d/2017-04_Circumpolar_trails_sunset_at_La_Hague_lighthouse.jpg", credit: "Antoine Lamielle, CC BY-SA 4.0", title: "Stjärnspår", text: "Kameran stod kvar tills stjärnorna hade ritat streck över himlen. Det lönar sig att vara uppe sent." },
+  { moods: ["trott", "sommar"], weather: ["klart"], commons: "4/40/Stars_Over_La_Palma_%28262622955%29.jpeg", credit: "Evgeni Tcherkasski, CC BY 3.0", title: "Natt på La Palma", text: "Vintergatan över Atlanten och en liten fyr som lyser i mörkret nedanför." },
+  { moods: ["gratt", "knuff"], weather: ["klart", "kallt"], commons: "1/1c/D%C3%BClmen%2C_Kirchspiel%2C_Dernekamp%2C_Baumgruppe_im_Sonnenaufgang_--_2023_--_6343-7.jpg", credit: "Dietmar Rabich, CC BY-SA 4.0", title: "Vintersol mellan träden", text: "Solen kommer sent, men titta vilken entré." },
+  { moods: ["trott", "gratt"], weather: ["kallt", "gratt"], commons: "f/f8/Mro%C5%BAny_poranek.jpg", credit: "Ferb1972, CC BY-SA 3.0 pl", title: "Frost och dimma", text: "Gamla ekar, rimfrost i gräset och en sol som knappt orkar igenom." },
 
   // ---- Notes ----
   { moods: ["trott"], note: "Du behöver inte göra något mer idag. Det räcker precis som det är." },
@@ -175,6 +191,10 @@ const CARDS = [
   { moods: ["skratta", "trott"], when: "night", note: "Tips: om någon frågar varför du är vaken så sent, svara bara \"forskning\" och titta allvarligt bort." },
   { moods: ["skratta"], note: "Statistiskt sett har minst en igelkott i världen just nu en sämre dag än du. Den sitter förmodligen fast i en ballongaffär." },
   { moods: ["sommar", "gratt"], weather: ["regn", "gratt"], note: "Kom ihåg: första kvällen när man kan gå ut utan jacka. Den kommer, och den är alltid lite oväntad." },
+  { moods: ["skratta"], when: "night", note: "Det finns två sorters människor: de som sover nu och de som har roligt." },
+  { moods: ["skratta"], weather: ["sno"], note: "Snö: vatten som har klätt upp sig." },
+  { moods: ["skratta", "knuff"], weather: ["kallt"], note: "Det är inte för kallt. Det är precis lagom för den som badar frivilligt i december." },
+  { moods: ["skratta", "trott"], when: "day", note: "Klockan är fortfarande dag. Håll ut, snart är det din tid på dygnet." },
 
   // ---- Small actions ----
   { moods: ["gratt", "trott"], when: "day", weather: ["klart"], title: "Dagsljus", action: "Gå ut i tio minuter medan det fortfarande är ljust. Inget mål, bara ut." },
@@ -187,4 +207,8 @@ const CARDS = [
   { moods: ["knuff", "gratt"], weather: ["regn"], title: "Saffransdoft", action: "Baka lussekatter, eller köp några på närmaste bageri. Ät minst en medan den fortfarande är varm." },
   { moods: ["skratta", "gratt"], weather: ["regn", "gratt", "sno"], title: "Ge vädret ett betyg", action: "Titta ut genom fönstret och recensera vädret som en restaurangkritiker. Hur många stjärnor får dagens grå?" },
   { moods: ["trott", "gratt"], when: "night", weather: ["regn", "kallt", "sno"], title: "Brasa", action: "Tänd en brasa eller några ljus, släck alla lampor och sitt i mörkret en stund. Ingen telefon." },
+  { moods: ["skratta"], weather: ["sno"], title: "Minsta snögubben", action: "Bygg en snögubbe som är högst tio centimeter hög. Ställ den där någon oväntat får syn på den." },
+  { moods: ["skratta", "knuff"], title: "Döp något", action: "Ge en krukväxt, en cykel eller en brödrost ett namn. Hälsa på den i morgon också." },
+  { moods: ["sommar", "trott"], title: "Sommarbilder", action: "Bläddra tillbaka till juli i telefonen och stanna vid den första bilden som gör dig glad." },
+  { moods: ["trott", "gratt"], when: "night", weather: ["klart"], title: "Titta upp", action: "Gå ut dit det är som mörkast och titta upp i en minut. Ögonen behöver lite tid, sedan kommer stjärnorna." },
 ];
