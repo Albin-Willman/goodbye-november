@@ -206,4 +206,18 @@ const CANDIDATES = [
   { id: "cvop3yr", moods: ["sommar", "trott"], weather: ["regn", "gratt"], commons: "5/59/Midnight_sun_in_the_Disko_Bay%2C_Greenland_%2854067257281%29.jpg", credit: "Christoph Strässler, CC BY-SA 2.0", title: "Midnattssol i Diskobukten", text: "Solen står kvar över havet mitt i natten. Äntligen ett ställe som förstår dig." },
   { id: "c15ig7vc", moods: ["knuff", "sommar"], commons: "2/24/Paddling_in_the_Midnight_Sun_with_the_Broken_Engine_-_panoramio.jpg", credit: "Petr Kraumann, CC BY 3.0", title: "Liten båt, stort isberg", text: "Paddeltur i midnattssol framför en vägg av is. Motorn hade gått sönder, men titta vilken plats." },
   { id: "c1xokcu5", moods: ["sommar", "trott"], commons: "c/c9/Qaarsut_at_midnight.jpg", credit: "Eyewall, CC BY-SA 3.0", title: "Midnatt i Qaarsut", text: "Klockan är tolv på natten och hela byn ligger i solsken. Natten kan vara den bästa delen av dygnet." },
+
+  // ---- Sommar, knuff och grått (text) ----
+  { id: "cjkh3nv", moods: ["sommar"], note: "Sommarens regler: middag när man blir hungrig, bad när man blir varm, sova när man blir trött. Ingen klocka inblandad." },
+  { id: "c8ctkcw", moods: ["sommar", "skratta"], note: "Om ungefär hundrafemtio dagar klagar någon på att det är för varmt. Det blir inte du." },
+  { id: "cqm3ciq", moods: ["sommar", "gratt"], weather: ["gratt", "regn"], note: "Någonstans ligger en badbrygga och väntar på dig. Den har inte rört sig sedan i augusti." },
+  { id: "cs0tz9k", moods: ["sommar", "trott"], when: "night", note: "Snart kommer nätterna då det aldrig blir mörkt på riktigt, och hela världen är vaken lika länge som du." },
+  { id: "cx2ks2v", moods: ["sommar", "knuff"], title: "Första badet", action: "Bestäm datum och plats för årets första utomhusbad. Skriv in det i kalendern, det är ett möte." },
+  { id: "c17c7igv", moods: ["sommar", "gratt"], weather: ["regn", "gratt"], title: "Sommarlåten", action: "Sätt på den låt som låter mest som juli. Högt. Gärna med fönstret på glänt." },
+  { id: "cj4xvt3", moods: ["knuff", "gratt"], weather: ["gratt"], title: "Ut innan det blir mörkt", action: "Kolla när solen går ner i dag och var ute en stund innan dess. Det är en dejt med dagsljuset." },
+  { id: "chv9nef", moods: ["gratt", "skratta"], weather: ["gratt"], note: "Grått är också en färg. Den är bara väldigt säker på sig själv." },
+  { id: "c10i9u0n", moods: ["gratt", "trott"], weather: ["regn"], note: "Regn mot fönstret, en filt och ingenstans man måste. Det finns sämre sätt att ha en dag." },
+  { id: "c94zn4h", moods: ["gratt"], title: "Färg", action: "Ta på dig det mest färgglada du äger. Strumpor räknas." },
+  { id: "c1s5hk11", moods: ["skratta", "trott"], when: "night", note: "Nattugglor uppfann inte natten. De är bara de enda som faktiskt använder den." },
+  { id: "c14c95lm", moods: ["skratta"], when: "day", note: "Förmiddagen är en teori. Ingen nattuggla har kunnat bekräfta den." },
 ];
